@@ -24,6 +24,154 @@ pub fn polygon_area(pts: &[[f64; 2]]) -> f64 {
     0.5 * sum.abs()
 }
 
+/// Compute perimeter of a closed polygon.
+pub fn polygon_perimeter(pts: &[[f64; 2]]) -> f64 {
+    let n = pts.len();
+    if n < 2 {
+        return 0.0;
+    }
+    let mut sum = 0.0;
+    for i in 0..n {
+        let a = pts[i];
+        let b = pts[(i + 1) % n];
+        let dx = b[0] - a[0];
+        let dy = b[1] - a[1];
+        sum += (dx * dx + dy * dy).sqrt();
+    }
+    sum
+}
+
+/// Compute the 2D convex hull (CCW, without repeated endpoint) using Andrew's monotone chain.
+pub fn convex_hull(pts: &[[f64; 2]]) -> Vec<[f64; 2]> {
+    if pts.len() <= 3 {
+        return pts.to_vec();
+    }
+    let mut sorted = pts.to_vec();
+    sorted.sort_by(|a, b| a[0].total_cmp(&b[0]).then_with(|| a[1].total_cmp(&b[1])));
+    sorted.dedup_by(|a, b| (a[0] - b[0]).abs() < 1e-12 && (a[1] - b[1]).abs() < 1e-12);
+    if sorted.len() <= 2 {
+        return sorted;
+    }
+
+    let mut lower: Vec<[f64; 2]> = Vec::with_capacity(sorted.len());
+    for &p in &sorted {
+        while lower.len() >= 2 {
+            let a = lower[lower.len() - 2];
+            let b = lower[lower.len() - 1];
+            if cross(b[0] - a[0], b[1] - a[1], p[0] - a[0], p[1] - a[1]) <= 0.0 {
+                lower.pop();
+            } else {
+                break;
+            }
+        }
+        lower.push(p);
+    }
+
+    let mut upper: Vec<[f64; 2]> = Vec::with_capacity(sorted.len());
+    for &p in sorted.iter().rev() {
+        while upper.len() >= 2 {
+            let a = upper[upper.len() - 2];
+            let b = upper[upper.len() - 1];
+            if cross(b[0] - a[0], b[1] - a[1], p[0] - a[0], p[1] - a[1]) <= 0.0 {
+                upper.pop();
+            } else {
+                break;
+            }
+        }
+        upper.push(p);
+    }
+
+    lower.pop();
+    upper.pop();
+    lower.extend(upper);
+    lower
+}
+
+/// Normalize angle in degrees into `[0, 360)`.
+#[inline]
+pub fn norm_deg(deg: f64) -> f64 {
+    let m = deg.rem_euclid(360.0);
+    if (m - 360.0).abs() < 1e-12 {
+        0.0
+    } else {
+        m
+    }
+}
+
+/// Compute `(mbr_angle_deg, longest_edge_angle_deg)` for a polygon.
+/// Rotating by either angle aligns the minimum-area bounding rectangle or the longest edge
+/// with the coordinate axes.
+pub fn piece_special_angles(pts: &[[f64; 2]]) -> (f64, f64) {
+    let n = pts.len();
+    if n < 2 {
+        return (0.0, 0.0);
+    }
+
+    // Longest edge of the polygon.
+    let mut best_len_sq = -1.0_f64;
+    let mut longest_deg = 0.0_f64;
+    for i in 0..n {
+        let a = pts[i];
+        let b = pts[(i + 1) % n];
+        let dx = b[0] - a[0];
+        let dy = b[1] - a[1];
+        let len_sq = dx * dx + dy * dy;
+        if len_sq > best_len_sq {
+            best_len_sq = len_sq;
+            longest_deg = norm_deg(-dy.atan2(dx).to_degrees());
+        }
+    }
+
+    // Minimum-area bounding rectangle over convex hull edge orientations.
+    let hull = convex_hull(pts);
+    if hull.len() < 3 {
+        return (longest_deg, longest_deg);
+    }
+    let mut best_area = f64::INFINITY;
+    let mut best_mbr_deg = 0.0_f64;
+    let hn = hull.len();
+    for i in 0..hn {
+        let a = hull[i];
+        let b = hull[(i + 1) % hn];
+        let dx = b[0] - a[0];
+        let dy = b[1] - a[1];
+        if dx * dx + dy * dy < 1e-18 {
+            continue;
+        }
+        let deg = norm_deg(-dy.atan2(dx).to_degrees());
+        let rad = deg.to_radians();
+        let c = rad.cos();
+        let s = rad.sin();
+        let mut min_x = f64::INFINITY;
+        let mut min_y = f64::INFINITY;
+        let mut max_x = f64::NEG_INFINITY;
+        let mut max_y = f64::NEG_INFINITY;
+        for &[hx, hy] in &hull {
+            let rx = hx * c - hy * s;
+            let ry = hx * s + hy * c;
+            if rx < min_x {
+                min_x = rx;
+            }
+            if ry < min_y {
+                min_y = ry;
+            }
+            if rx > max_x {
+                max_x = rx;
+            }
+            if ry > max_y {
+                max_y = ry;
+            }
+        }
+        let area = (max_x - min_x) * (max_y - min_y);
+        if area < best_area {
+            best_area = area;
+            best_mbr_deg = deg;
+        }
+    }
+
+    (best_mbr_deg, longest_deg)
+}
+
 /// Rotate polygon CCW by `deg` degrees and shift so its bounding box starts at (0, 0).
 /// Preserves vertex count and vertex order (no flipping).
 /// Returns `(shifted_vertices, width, height)`.
@@ -352,5 +500,17 @@ mod tests {
         assert!(poly_within_dist(
             &sq, 40.0, 40.0, 10.0, 10.0, &big, &big_bb, &big_eb, 1.001, 1.001 * 1.001, &mut scratch
         ));
+    }
+
+    #[test]
+    fn test_special_angles_tilted_rect() {
+        // 20x4 rectangle rotated +30 degrees
+        let rect = vec![[0.0, 0.0], [20.0, 0.0], [20.0, 4.0], [0.0, 4.0]];
+        let (tilted, _, _) = rotate_and_normalize(&rect, 30.0);
+        let (mbr_deg, le_deg) = piece_special_angles(&tilted);
+        let (_, w_mbr, h_mbr) = rotate_and_normalize(&tilted, mbr_deg);
+        let (_, w_le, h_le) = rotate_and_normalize(&tilted, le_deg);
+        assert!((w_mbr * h_mbr - 80.0).abs() < 1e-6);
+        assert!((w_le * h_le - 80.0).abs() < 1e-6);
     }
 }

@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 use std::process;
 use std::time::Instant;
 
-use packer::{pack_data, InputData, PackConfig};
+use packer::{pack_data, InputData, RunMode, SearchConfig};
 
 fn resolve_input_path(p: &str) -> PathBuf {
     let direct = PathBuf::from(p);
@@ -35,30 +35,91 @@ fn resolve_input_path(p: &str) -> PathBuf {
     direct
 }
 
-fn parse_args() -> Result<(String, String, Option<f64>), String> {
+struct CliOpts {
+    in_arg: String,
+    out_arg: String,
+    config_path: Option<String>,
+    mode: Option<RunMode>,
+    time_limit: Option<f64>,
+    safety_margin: Option<f64>,
+    threads: Option<usize>,
+    seed: Option<u64>,
+    stats: bool,
+}
+
+fn usage() -> &'static str {
+    "Usage: xep_rust <in.json> <out.json> [--mode default|deep] [--time-limit SEC] [--safety-margin SEC] [--threads N] [--seed N] [--config PATH] [--stats]"
+}
+
+fn next_val(args: &[String], i: &mut usize, flag: &str) -> Result<String, String> {
+    *i += 1;
+    if *i >= args.len() {
+        return Err(format!("Missing value after {flag}"));
+    }
+    Ok(args[*i].clone())
+}
+
+fn parse_mode(s: &str) -> Result<RunMode, String> {
+    match s {
+        "default" | "fast" => Ok(RunMode::Default),
+        "deep" => Ok(RunMode::Deep),
+        _ => Err(format!("Invalid --mode value: {s} (expected default or deep)")),
+    }
+}
+
+fn parse_args() -> Result<CliOpts, String> {
     let args: Vec<String> = env::args().skip(1).collect();
     let mut positional = Vec::new();
-    let mut time_limit: Option<f64> = None;
-    let mut i = 0usize;
+    let mut opts = CliOpts {
+        in_arg: String::new(),
+        out_arg: String::new(),
+        config_path: None,
+        mode: None,
+        time_limit: None,
+        safety_margin: None,
+        threads: None,
+        seed: None,
+        stats: false,
+    };
 
+    let mut i = 0usize;
     while i < args.len() {
         let arg = &args[i];
         if arg == "--time-limit" {
-            i += 1;
-            if i >= args.len() {
-                return Err("Missing value after --time-limit".to_string());
-            }
-            let v: f64 = args[i]
-                .parse()
-                .map_err(|_| format!("Invalid --time-limit value: {}", args[i]))?;
-            time_limit = Some(v);
-        } else if let Some(val) = arg.strip_prefix("--time-limit=") {
-            let v: f64 = val
-                .parse()
-                .map_err(|_| format!("Invalid --time-limit value: {val}"))?;
-            time_limit = Some(v);
+            let v = next_val(&args, &mut i, arg)?;
+            opts.time_limit = Some(v.parse().map_err(|_| format!("Invalid --time-limit: {v}"))?);
+        } else if let Some(v) = arg.strip_prefix("--time-limit=") {
+            opts.time_limit = Some(v.parse().map_err(|_| format!("Invalid --time-limit: {v}"))?);
+        } else if arg == "--safety-margin" {
+            let v = next_val(&args, &mut i, arg)?;
+            opts.safety_margin =
+                Some(v.parse().map_err(|_| format!("Invalid --safety-margin: {v}"))?);
+        } else if let Some(v) = arg.strip_prefix("--safety-margin=") {
+            opts.safety_margin =
+                Some(v.parse().map_err(|_| format!("Invalid --safety-margin: {v}"))?);
+        } else if arg == "--threads" {
+            let v = next_val(&args, &mut i, arg)?;
+            opts.threads = Some(v.parse().map_err(|_| format!("Invalid --threads: {v}"))?);
+        } else if let Some(v) = arg.strip_prefix("--threads=") {
+            opts.threads = Some(v.parse().map_err(|_| format!("Invalid --threads: {v}"))?);
+        } else if arg == "--seed" {
+            let v = next_val(&args, &mut i, arg)?;
+            opts.seed = Some(v.parse().map_err(|_| format!("Invalid --seed: {v}"))?);
+        } else if let Some(v) = arg.strip_prefix("--seed=") {
+            opts.seed = Some(v.parse().map_err(|_| format!("Invalid --seed: {v}"))?);
+        } else if arg == "--mode" {
+            let v = next_val(&args, &mut i, arg)?;
+            opts.mode = Some(parse_mode(&v)?);
+        } else if let Some(v) = arg.strip_prefix("--mode=") {
+            opts.mode = Some(parse_mode(v)?);
+        } else if arg == "--config" {
+            opts.config_path = Some(next_val(&args, &mut i, arg)?);
+        } else if let Some(v) = arg.strip_prefix("--config=") {
+            opts.config_path = Some(v.to_string());
+        } else if arg == "--stats" {
+            opts.stats = true;
         } else if arg == "-h" || arg == "--help" {
-            return Err("Usage: xep_rust <in.json> <out.json> [--time-limit SECONDS]".to_string());
+            return Err(usage().to_string());
         } else if arg.starts_with('-') {
             return Err(format!("Unknown option: {arg}"));
         } else {
@@ -68,19 +129,17 @@ fn parse_args() -> Result<(String, String, Option<f64>), String> {
     }
 
     if positional.len() != 2 {
-        return Err("Usage: xep_rust <in.json> <out.json> [--time-limit SECONDS]".to_string());
+        return Err(usage().to_string());
     }
-    Ok((
-        positional.remove(0),
-        positional.remove(0),
-        time_limit,
-    ))
+    opts.in_arg = positional.remove(0);
+    opts.out_arg = positional.remove(0);
+    Ok(opts)
 }
 
 fn main() {
     let t_proc = Instant::now();
 
-    let (in_arg, out_arg, cli_time_limit) = match parse_args() {
+    let opts = match parse_args() {
         Ok(v) => v,
         Err(msg) => {
             eprintln!("{msg}");
@@ -88,19 +147,48 @@ fn main() {
         }
     };
 
-    let mut cfg = PackConfig::default();
-    if let Some(limit) = cli_time_limit {
+    let mut cfg = if let Some(ref cfg_path) = opts.config_path {
+        let f = match File::open(cfg_path) {
+            Ok(f) => f,
+            Err(e) => {
+                eprintln!("Failed to open config {cfg_path}: {e}");
+                process::exit(1);
+            }
+        };
+        match serde_json::from_reader(BufReader::new(f)) {
+            Ok(c) => c,
+            Err(e) => {
+                eprintln!("Failed to parse config {cfg_path}: {e}");
+                process::exit(1);
+            }
+        }
+    } else {
+        SearchConfig::default()
+    };
+
+    if let Some(m) = opts.mode {
+        cfg.mode = m;
+    }
+    if let Some(limit) = opts.time_limit {
         cfg.time_limit = limit;
-    } else if let Ok(env_limit) = env::var("XEP_HAN_GIO") {
-        if let Ok(v) = env_limit.parse::<f64>() {
-            cfg.time_limit = v;
+    } else if opts.config_path.is_none() {
+        if let Ok(env_limit) = env::var("XEP_HAN_GIO") {
+            if let Ok(v) = env_limit.parse::<f64>() {
+                cfg.time_limit = v;
+            }
         }
     }
-    if env::var("XEP_GIAM_CUOI").as_deref() == Ok("0") {
-        cfg.late_reduce = false;
+    if let Some(margin) = opts.safety_margin {
+        cfg.safety_margin = margin;
+    }
+    if let Some(t) = opts.threads {
+        cfg.threads = t.max(1);
+    }
+    if let Some(s) = opts.seed {
+        cfg.seed = s;
     }
 
-    let in_path = resolve_input_path(&in_arg);
+    let in_path = resolve_input_path(&opts.in_arg);
     let in_file = match File::open(&in_path) {
         Ok(f) => f,
         Err(e) => {
@@ -118,7 +206,7 @@ fn main() {
 
     let res = pack_data(&data, &cfg, t_proc);
 
-    let out_path = Path::new(&out_arg);
+    let out_path = Path::new(&opts.out_arg);
     if let Some(parent) = out_path.parent() {
         if !parent.as_os_str().is_empty() {
             let _ = fs::create_dir_all(parent);
@@ -137,7 +225,18 @@ fn main() {
     }
 
     println!("So bo xep duoc: {}", res.sets);
-    if res.timed_out {
+    if opts.stats {
+        eprintln!(
+            "STATS={{\"sets\":{},\"used_len\":{:.3},\"attempts\":{},\"tail_attempts\":{},\"best_attempt\":{:?},\"elapsed\":{:.4},\"timed_out\":{}}}",
+            res.sets,
+            res.used_len,
+            res.attempts_run,
+            res.tail_attempts_run,
+            res.best_attempt,
+            t_proc.elapsed().as_secs_f64(),
+            res.timed_out
+        );
+    } else if res.timed_out && matches!(cfg.mode, RunMode::Default) {
         eprintln!("HET_GIO");
     }
 }
