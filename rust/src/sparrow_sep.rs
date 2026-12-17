@@ -701,6 +701,7 @@ impl CollisionTracker {
         s
     }
 
+    #[allow(dead_code)]
     fn total_weighted_loss(&self) -> f64 {
         let mut s: f64 = self.cont.iter().map(|c| c.loss * c.weight).sum();
         let n = self.n;
@@ -1202,7 +1203,8 @@ fn refine_coord_desc(
             ],
         };
         let e0 = evaluator.evaluate(cands[0], None, Some(eval));
-        let e1 = evaluator.evaluate(cands[1], None, Some(eval));
+        let bound1 = if e0 < eval { e0 } else { eval };
+        let e1 = evaluator.evaluate(cands[1], None, Some(bound1));
         let (best_c, best_e) = if e0 <= e1 { (cands[0], e0) } else { (cands[1], e1) };
 
         let better = best_e < eval;
@@ -1531,11 +1533,15 @@ fn separate_until_feasible_or_stuck(
     let mut order: Vec<usize> = (0..n).collect();
     let mut n_strikes = 0usize;
 
+    let dbg = std::env::var_os("XEP_DEBUG_SEP").is_some();
+    let mut n_iter_total = 0usize;
+
     while n_strikes < cfg.strike_limit && t_start.elapsed().as_secs_f64() < deadline {
         let mut n_no_imprv = 0usize;
         let initial_strike_loss = ct.total_loss();
 
         while n_no_imprv < cfg.iter_no_imprv_limit && t_start.elapsed().as_secs_f64() < deadline {
+            n_iter_total += 1;
             rng.shuffle(&mut order);
             let mut moved_any = false;
 
@@ -1558,6 +1564,9 @@ fn separate_until_feasible_or_stuck(
 
             let loss = ct.total_loss();
             if loss == 0.0 {
+                if dbg {
+                    eprintln!("[SEP] solved at iter={n_iter_total} strike={n_strikes} t={:.2}s", t_start.elapsed().as_secs_f64());
+                }
                 return (layout.snapshot(), 0.0);
             } else if loss < min_loss {
                 if loss < min_loss * 0.98 {
@@ -1573,6 +1582,12 @@ fn separate_until_feasible_or_stuck(
                 break;
             }
             ct.update_weights();
+        }
+        if dbg {
+            eprintln!(
+                "[SEP] strike_end strike={n_strikes} iters={n_iter_total} min_loss={min_loss:.2} t={:.2}s",
+                t_start.elapsed().as_secs_f64()
+            );
         }
 
         if initial_strike_loss * 0.98 <= min_loss {
@@ -1788,6 +1803,13 @@ where
                     break;
                 }
             }
+            if std::env::var_os("XEP_DEBUG_SEP").is_some() {
+                eprintln!(
+                    "[EXPL] target_k={target_sets} round={round} min_loss={min_loss:.2} pool={} t={:.2}s",
+                    pool.len() + 1,
+                    t_start.elapsed().as_secs_f64()
+                );
+            }
 
             let pos = pool.partition_point(|(_, l)| *l <= min_loss);
             pool.insert(pos, (cand_snap, min_loss));
@@ -1813,4 +1835,52 @@ where
     }
 
     best_outcome
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::geom::polygon_area;
+
+    #[test]
+    fn test_sep_push_apart_rectangles() {
+        let rect = vec![[0.0, 0.0], [40.0, 0.0], [40.0, 20.0], [0.0, 20.0]];
+        let area = polygon_area(&rect);
+        let surr = Surrogate::from_polygon(&rect, area);
+        let proto = SepItemProto::new_poly(
+            0,
+            PieceId::Int(0),
+            2,
+            &rect,
+            &surr,
+            0.0,
+            0.0,
+            8,
+            100.0,
+            60.0,
+        );
+        let protos = vec![proto];
+        // Place two identical rectangles completely overlapping at the center.
+        let init = vec![
+            (0usize, Transform2D { rot_rad: 0.0, tx: 30.0, ty: 30.0 }),
+            (0usize, Transform2D { rot_rad: 0.0, tx: 30.0, ty: 30.0 }),
+        ];
+        let cfg = SparrowSepConfig::default();
+        let mut rng = SepRng::new(123);
+        let mut layout = SepLayout::new(100.0, 60.0, 1.003, &protos, &init);
+        let mut ct = CollisionTracker::new(&layout, &protos);
+        assert!(ct.total_loss() > 0.0);
+        let (snap, loss) = separate_until_feasible_or_stuck(
+            &mut layout,
+            &mut ct,
+            &protos,
+            &cfg,
+            &mut rng,
+            5.0,
+            Instant::now(),
+        );
+        assert_eq!(loss, 0.0);
+        layout.restore(&protos, &snap);
+        assert!(verify_exact_feasible(&layout, &protos));
+    }
 }

@@ -43,3 +43,13 @@ python python/kiem_tra.py ITHackathon/train/set_000000.json results/kq_000.json
 | `rust-core` | Rust + Deep Search | `rust/` crate. 72.52% mean utilization on 200 held-out files. |
 | `typescript` | TypeScript | `typescript/` port of the baseline packer. |
 | `sparrow-baseline` | Sparrow (`jagua-rs`) | `sparrow_adapter.py` and 5-file held-out comparison. |
+| `rust-sparrow-hybrid` | Rust + Sparrow hybrid | `rust/` crate with `jagua-rs` CD and Sparrow separation. |
+
+## Credits and licenses
+
+The `rust-sparrow-hybrid` solver adapts algorithms from two open-source projects:
+
+- **Sparrow** (`https://github.com/JeroenGar/sparrow`, commit `6186a79ecc33ba74a4b559b74eb68910c830e073`, MIT License, Copyright (c) 2025 Jeroen Gardeyn, KU Leuven): overlap-proxy separation, GLS collision weights, uniform/focussed sampling, coordinate descent with continuous rotation, and solution disruption in `rust/src/sparrow_sep.rs`.
+- **jagua-rs** (`https://github.com/JeroenGar/jagua-rs`, v2.0.0, commit `783a1f27171c3ee64c0ac7282d961ff210bb97ee`, MPL-2.0 License): `HazardIndex`, `EdgeBoxes`, and inscribed surrogate poles in `rust/src/jagua_cd.rs`, which remains licensed under MPL-2.0.
+
+See `NOTICE` and `THIRD_PARTY.md` for complete notices and full license texts.

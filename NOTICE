@@ -1,0 +1,13 @@
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+
+This project adapts components from the following open-source projects.
+See THIRD_PARTY.md for complete license texts and file-level details.
+
+1. Sparrow (https://github.com/JeroenGar/sparrow, commit 6186a79ecc33ba74a4b559b74eb68910c830e073)
+   Copyright (c) 2025 Jeroen Gardeyn, KU Leuven
+   License: MIT (adapted in rust/src/sparrow_sep.rs)
+
+2. jagua-rs (https://github.com/JeroenGar/jagua-rs, v2.0.0, commit 783a1f27171c3ee64c0ac7282d961ff210bb97ee)
+   Author: Jeroen Gardeyn
+   License: Mozilla Public License Version 2.0 (MPL-2.0)
+   Derived file remaining under MPL-2.0: rust/src/jagua_cd.rs
