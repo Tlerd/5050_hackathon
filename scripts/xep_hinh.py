@@ -1,3 +1,6 @@
+# Ghi mốc giờ ngay khi tiến trình bắt đầu, trước các import nặng (numpy, shapely), để hạn giờ tính từ đầu tiến trình
+import time as _time_dau
+T_PROC = _time_dau.time()
 # json để đọc ghi file, sys để lấy tên file trên dòng lệnh, time để canh giới hạn 2 phút
 import json, sys, time
 # math để đổi độ sang radian khi xoay mảnh
@@ -38,6 +41,11 @@ DEFAULT_CFG = {
     "check_gap": 1.001,
     # Dừng ở 110 giây, dưới giới hạn 2 phút của đề
     "time_limit": 110.0,
+    # Chừa 5 giây cuối cho bước ghi file và thoát tiến trình: bố cục dừng xếp ở time_limit - bien_an_toan
+    "bien_an_toan": 5.0,
+    # Khi còn dưới 25% thời gian thì chỉ thử nửa số góc xoay cho các mảnh còn lại, để vẫn xếp thêm được bộ
+    "giam_cuoi": True,
+    "giam_cuoi_ty_le": 0.25,
 }
 
 
@@ -116,6 +124,15 @@ def _khoa_sap_xep(p, bt, ordering):
 NHO_MAX = 50.0
 
 
+# Trạng thái lần chạy gần nhất, để dòng lệnh báo có chạm hạn giờ hay không (không đưa vào file kết quả)
+TRANG_THAI = {"het_gio": False}
+
+
+class _HetGio(Exception):
+    # Báo hết giờ từ sâu trong vòng đặt mảnh, để hàm gọi bỏ bộ dở dang và trả về các bộ đã xong
+    pass
+
+
 def _hop_bao_nho(bt):
     # Chọn bản xoay có hộp bao nhỏ nhất. Trả về (chỉ số bản xoay, rộng, cao) nếu mảnh rất nhỏ, ngược lại trả None
     if not bt:
@@ -182,8 +199,14 @@ def pack_data(data, cfg=None):
     check_gap = float(c["check_gap"])
     time_limit = float(c["time_limit"])
 
-    # Ghi lại giờ bắt đầu để biết còn bao nhiêu thời gian
-    t_dau = time.time()
+    # Mốc giờ bắt đầu: nếu hàm gọi truyền t_start (giờ bắt đầu tiến trình) thì tính từ đó, gồm cả bước đọc file
+    t_dau = c.get("t_start") or time.time()
+    # Hạn dừng xếp = giới hạn trừ biên an toàn cho bước ghi file
+    han = time_limit - float(c["bien_an_toan"])
+    giam_cuoi = bool(c["giam_cuoi"])
+    # Điểm bắt đầu giảm góc xoay: khi thời gian đã dùng vượt (1 - tỉ lệ) của hạn
+    moc_giam = han * (1.0 - float(c["giam_cuoi_ty_le"]))
+    TRANG_THAI["het_gio"] = False
     # Lấy kích thước vải, file không ghi thì dùng 6000 x 1500
     L, W = data.get("L", 6000), data.get("W", 1500)
 
@@ -204,7 +227,7 @@ def pack_data(data, cfg=None):
     # Cách xếp chung theo hình thật có chi phí tăng theo số mảnh đã đặt, nên chậm khi một bộ có hàng chục mảnh bé
     # và vải chứa hàng nghìn bộ. Lưới chỉ tốn thời gian hằng số cho mỗi mảnh
     if mau and all(_hop_bao_nho(bt) is not None for _, bt, _, _ in mau):
-        return _xep_luoi(mau, L, W, gap, time_limit, t_dau)
+        return _xep_luoi(mau, L, W, gap, han, t_dau)
 
     # Các mảnh đã đặt (Polygon thật ở vị trí cuối cùng), và cây tìm kiếm của chúng
     da_dat = []
@@ -226,6 +249,9 @@ def pack_data(data, cfg=None):
         # Đẩy mảnh sang trái rồi xuống dưới cho tới khi chạm: đây là phần "bottom-left"
         di = True
         while di:
+            # Hết giờ thì bỏ ngay, không ép sát tiếp
+            if time.time() - t_dau > han:
+                raise _HetGio()
             di = False
             for dx, dy in ((-1, 0), (0, -1)):
                 # Bước lớn trước cho nhanh, rồi chia đôi bước để tiến sát mảnh bên cạnh
@@ -270,7 +296,11 @@ def pack_data(data, cfg=None):
     def dat_manh(pid, bt):
         # Tìm vị trí tốt nhất của một mảnh trong mọi góc xoay, trả về (Polygon đã đặt, x, y) hoặc None
         tot = None
+        # Gần hết giờ (và có nhiều hơn một góc xoay) thì bỏ qua các góc xoay lẻ
+        giam = giam_cuoi and len(bt) > 1 and (time.time() - t_dau) > moc_giam
         for k, (goc, w, h, _) in enumerate(bt):
+            if giam and k % 2:
+                continue
             # Danh sách điểm neo còn sống của cặp (loại, góc). Lần đầu thì lấy mọi điểm neo hiện có
             lst = vivos.get((pid, k))
             if lst is None:
@@ -278,6 +308,9 @@ def pack_data(data, cfg=None):
             i, n = 0, len(lst)
             while i < n:
                 x, y = lst[i]
+                # Hết giờ giữa chừng thì ném lỗi để bỏ bộ dở
+                if time.time() - t_dau > han:
+                    raise _HetGio()
                 # Hộp bao vượt vải hoặc vướng mảnh khác thì điểm này hỏng mãi mãi (mảnh chỉ được thêm, không gỡ)
                 if x + w > L or y + h > W or not hop_le(translate(goc, x, y)):
                     i += 1
@@ -310,11 +343,17 @@ def pack_data(data, cfg=None):
         du_cho = True
         for pid, bt, _, r in mau:
             # Quá giới hạn thời gian thì dừng, bộ này coi như không xong
-            if time.time() - t_dau > time_limit:
+            if time.time() - t_dau > han:
                 het_gio = True
                 du_cho = False
                 break
-            kq = dat_manh(pid, bt)
+            try:
+                kq = dat_manh(pid, bt)
+            except _HetGio:
+                # Hết giờ giữa lúc đặt một mảnh: bỏ cả bộ dở, các bộ đã xong vẫn nguyên
+                het_gio = True
+                du_cho = False
+                break
             if kq is None:
                 # Không còn chỗ cho mảnh này: cả bộ hỏng
                 du_cho = False
@@ -339,20 +378,31 @@ def pack_data(data, cfg=None):
         so_bo += 1
         ket_qua.extend(tam)
 
+    # Ghi nhận có bị cắt giờ không
+    TRANG_THAI["het_gio"] = het_gio
     # Trả về đúng cấu trúc JSON mà kiem_tra.py mong đợi
     return {"placements": ket_qua}
 
 
-if __name__ == "__main__":
-    # Đọc file đề (tên thứ nhất trên dòng lệnh)
-    with open(tim_file(sys.argv[1]), encoding="utf-8") as f:
+def chay_cli(vao, ra, cfg=None):
+    # Đọc, xếp, ghi. Hạn giờ tính từ đầu tiến trình (T_PROC), nên gồm cả import, đọc JSON; còn ghi file nằm trong biên an toàn
+    with open(tim_file(vao), encoding="utf-8") as f:
         de = json.load(f)
-    # Chạy xếp hình với cấu hình mặc định
-    ket_qua = pack_data(de)
-    # Ghi file kết quả (tên thứ hai trên dòng lệnh) đúng dạng kiem_tra.py đọc
-    with open(sys.argv[2], "w", encoding="utf-8") as f:
+    ket_qua = pack_data(de, {**(cfg or {}), "t_start": T_PROC})
+    with open(ra, "w", encoding="utf-8") as f:
         json.dump(ket_qua, f)
     # Đếm số bộ xếp trọn để giữ nguyên dòng in trên CLI
     so_bo = len({m["set_id"] for m in ket_qua["placements"]})
-    # In số bộ
     print("So bo xep duoc:", so_bo)
+    # Báo qua stderr khi bị cắt giờ, không đụng tới dòng in chuẩn
+    if TRANG_THAI["het_gio"]:
+        print("HET_GIO", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    import os
+    # XEP_HAN_GIO chỉ để giả lập máy chậm khi đo thử; không đặt thì dùng 110 giây mặc định
+    cfg = {"time_limit": float(os.environ["XEP_HAN_GIO"])} if os.environ.get("XEP_HAN_GIO") else None
+    if os.environ.get("XEP_GIAM_CUOI") == "0":
+        cfg = {**(cfg or {}), "giam_cuoi": False}
+    chay_cli(sys.argv[1], sys.argv[2], cfg)
