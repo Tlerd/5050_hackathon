@@ -23,7 +23,22 @@ rust/target/release/xep_rust.exe <in.json> <out.json> [--mode default|deep] [--t
 - Default mode is `deep`, `--time-limit` is `85` seconds from process start, `--safety-margin` is `3` seconds, and `--threads` is `1`.
 - Use `--mode default` to run only the fast single-pass baseline (~0.3 s).
 
-## Anytime Deep Search
+## Hybrid Search (`rust-sparrow-hybrid`)
+
+When `--mode deep` is active (default):
+1. **Safe baseline (`0` to `25%` of active budget)**: runs the fast default layout first, then portfolio + tail squeeze using `jagua-rs`-derived `HazardIndex`, `EdgeBoxes`, and inscribed `Surrogate` fail-fast poles (`1.82x` faster than `rstar::RTree` on 20 `rung1` files).
+2. **Sparrow-style `n+1` / `n+2` separation (`25%` to `100%` of active budget)**: places `n+1` complete sets inside `[0, L] x [0, W]` allowing overlap (warm-started from the best `n`-set layout or compressed LBF restarts), then runs GLS-weighted overlap-proxy separation with uniform/focussed sampling and coordinate descent with continuous rotation (`Wiggle`) until zero overlap with `gap >= 1.003`. Whenever `n+1` succeeds, it saves the layout and repeats for `n+2`.
+
+### Tuning & Held-Out Results (`split_seed42.json`, `--threads 1`)
+
+- Tuned on `tuning_pool` subsets (`tools/chinh_hybrid.py`: 6 configs on `rung1` -> 4 configs on `rung2` -> 2 configs on 100 stratified `tuning_pool` files at 85 s); frozen config `h09_rust25_a4_std` (`78.10%`, `100/100` valid).
+- Collision detection benchmark (`cargo run --release --bin bench_cd` on 20 `rung1` files): `rstar` `6853.8 ms` -> `jagua_nopole` `4240.4 ms` (`1.62x`) -> `jagua_poles` `3765.4 ms` (`1.82x`, `surr_init` `815.0 ms` total).
+- Held-out evaluation (`tools/danh_gia_hybrid.py`, 200 unseen files, `--time-limit 85 --safety-margin 3 --threads 1`):
+  - **Hybrid (`h09_rust25_a4_std`)**: `200/200` valid, `200/200` under 90 s, mean `77.98%` (median `82.02 s`, p95 `82.03 s`, max `82.05 s`).
+  - **Paired gain vs Rust deep (`72.52%`)**: `+5.46 pp` (95% CI `[+5.01, +5.92] pp`), `168` improved (`+1`: 107, `+2`: 52, `+3`: 8, `+5`: 1) / `32` equal / `0` worse.
+  - **Paired gain vs Rust default (`70.63%`)**: `+7.35 pp` (95% CI `[+6.92, +7.78] pp`), `188` improved / `12` equal / `0` worse.
+
+## Anytime Deep Search (Prior `rust-core` Baseline)
 
 When `--mode deep` is active:
 1. **Safe baseline**: runs the fast default layout first (`8` angles, `area_desc`, `6pt`, `1.003/1.001`) and keeps it as the initial best solution.

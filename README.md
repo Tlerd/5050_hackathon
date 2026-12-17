@@ -29,6 +29,7 @@ python python/kiem_tra.py ITHackathon/train/set_000000.json results/kq_000.json
 
 ## Headline Results
 
+- **Rust + Sparrow hybrid (`rust-sparrow-hybrid`)**: 77.98% mean utilization on 200 held-out files (`200/200` valid, `+5.46 pp` over Rust deep, `82.02 s` median, `results/hybrid_eval_summary.json`).
 - **Rust (`rust-core`, deep search)**: 72.52% mean utilization on 200 held-out files (`200/200` valid, `results/rust_sau_eval_summary.json`).
 - **Rust (`rust-core`, default)**: 70.63% mean utilization on 200 held-out files (`0.29 s` median).
 - **Python (`main`, `python`)**: 71.04% mean fabric utilization across all 1000 training files (`1000/1000` valid, median wall time `23.78 s`).
@@ -43,7 +44,7 @@ python python/kiem_tra.py ITHackathon/train/set_000000.json results/kq_000.json
 | `rust-core` | Rust + Deep Search | `rust/` crate. 72.52% mean utilization on 200 held-out files. |
 | `typescript` | TypeScript | `typescript/` port of the baseline packer. |
 | `sparrow-baseline` | Sparrow (`jagua-rs`) | `sparrow_adapter.py` and 5-file held-out comparison. |
-| `rust-sparrow-hybrid` | Rust + Sparrow hybrid | `rust/` crate with `jagua-rs` CD and Sparrow separation. |
+| `rust-sparrow-hybrid` | Rust + Sparrow hybrid | `rust/` crate with `jagua-rs` CD and Sparrow separation. 77.98% on 200 held-out files. |
 
 ## Credits and licenses
 
