@@ -4,6 +4,7 @@ This project solves a 2D irregular fabric cutting problem. It packs full sets of
 
 ## Folder Map
 
+- `typescript/` contains the TypeScript port (`src/`, `dist/`, `package.json`, `tsconfig.json`, and `typescript/README.md`).
 - `python/` contains the core Python packer (`xep_hinh.py`), the judge (`kiem_tra.py`), and the problem reader (`doc_de.py`).
 - `tools/` contains batch evaluation, tuning, and timing scripts.
 - `tests/` contains unit fixtures and circle test cases (`tests/test_tron/`).
@@ -28,6 +29,7 @@ python python/kiem_tra.py ITHackathon/train/set_000000.json results/kq_000.json
 
 ## Headline Results
 
+- **TypeScript (`typescript`)**: 70.63% mean utilization on 200 held-out files (`200/200` valid, median `0.51 s`, max `2.16 s`, vs Python `70.05%`). On the 20-file held-out subset: `70.63%` vs Python `69.55%`.
 - **Python (`main`, `python`)**: 71.04% mean fabric utilization across all 1000 training files (`1000/1000` valid, median wall time `23.78 s`).
 - **Python on 200 held-out files**: 70.05% mean utilization (`200/200` valid, `results/eval_heldout.json`).
 
@@ -38,5 +40,5 @@ python python/kiem_tra.py ITHackathon/train/set_000000.json results/kq_000.json
 | `main` | Python | Active default branch. 71.04% on 1000 train files. |
 | `python` | Python | Same commit as reorganized `main`. |
 | `rust-core` | Rust + Deep Search | `rust/` crate. 72.52% mean utilization on 200 held-out files. |
-| `typescript` | TypeScript | `typescript/` port of the baseline packer. |
+| `typescript` | TypeScript | `typescript/` port. 70.63% on 200 held-out (vs Python 70.05%), max 2.16 s. |
 | `sparrow-baseline` | Sparrow (`jagua-rs`) | `sparrow_adapter.py` and 5-file held-out comparison. |
