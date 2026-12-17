@@ -1,0 +1,1362 @@
+{
+  "sparrow_commit": "6186a79ecc33ba74a4b559b74eb68910c830e073",
+  "settings": {
+    "time_limit_sec": 90,
+    "gap_mm": 1.003,
+    "rotation_modes": [
+      "discrete4",
+      "discrete8",
+      "discrete16",
+      "continuous"
+    ],
+    "seed": 42,
+    "confirm_seed": 123,
+    "sparrow_workers": 1,
+    "parallel_files": 5
+  },
+  "mean_util": {
+    "sparrow": 0.8012681773769111,
+    "rust_default": 0.7130128434714333,
+    "rust_deep": 0.7555364855162334
+  },
+  "batch_wall_sec": 1552.612438699929,
+  "sum_file_wall_sec": 6499.287460600375,
+  "files": [
+    {
+      "file": "set_000951",
+      "set_area": 992504.9398545005,
+      "sparrow_sets": 7,
+      "sparrow_util": 0.7719482865535002,
+      "sparrow_valid": true,
+      "sparrow_best_mode": "discrete4",
+      "sparrow_span_x": 5599.6928032999995,
+      "sparrow_span_y": 1499.997074,
+      "sparrow_wall_sec": 1096.534823500202,
+      "layout_path": "D:\\idea\\hackathon2026-sparrow\\results\\sparrow_layouts\\sparrow_set_000951.json",
+      "rust_default": {
+        "sets": 6,
+        "util": 0.6616699599030003,
+        "sec": 0.1665,
+        "valid": true
+      },
+      "rust_deep": {
+        "sets": 7,
+        "util": 0.7719482865535002,
+        "sec": 82.0197,
+        "valid": true
+      },
+      "mode_runs": [
+        {
+          "rotation_mode": "discrete4",
+          "time_limit_sec": 90,
+          "gap_mm": 1.003,
+          "k_start": 7,
+          "k_area_max": 9,
+          "best_sets": 7,
+          "best_util": 0.7719482865535002,
+          "best_valid": true,
+          "best_span_x": 5599.6928032999995,
+          "best_span_y": 1499.997074,
+          "total_wall_sec": 273.60129360004794,
+          "history": [
+            {
+              "k": 7,
+              "seed": 42,
+              "valid": true,
+              "sets": 7,
+              "util": 0.7719482865535002,
+              "wall_sec": 91.455,
+              "span_x": 5599.693,
+              "span_y": 1499.997,
+              "errors": []
+            },
+            {
+              "k": 8,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 90.908,
+              "span_x": 6415.559,
+              "span_y": 1499.992,
+              "errors": [
+                "Manh 12: nam ngoai vai",
+                "Manh 15: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 8,
+              "seed": 123,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.239,
+              "span_x": 6454.896,
+              "span_y": 1499.995,
+              "errors": [
+                "Manh 8: nam ngoai vai",
+                "Manh 13: nam ngoai vai"
+              ]
+            }
+          ]
+        },
+        {
+          "rotation_mode": "discrete8",
+          "time_limit_sec": 90,
+          "gap_mm": 1.003,
+          "k_start": 7,
+          "k_area_max": 9,
+          "best_sets": 7,
+          "best_util": 0.7719482865535002,
+          "best_valid": true,
+          "best_span_x": 5703.503855999999,
+          "best_span_y": 1499.98408,
+          "total_wall_sec": 273.0194283000892,
+          "history": [
+            {
+              "k": 7,
+              "seed": 42,
+              "valid": true,
+              "sets": 7,
+              "util": 0.7719482865535002,
+              "wall_sec": 90.923,
+              "span_x": 5703.504,
+              "span_y": 1499.984,
+              "errors": []
+            },
+            {
+              "k": 8,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.589,
+              "span_x": 6589.225,
+              "span_y": 1499.994,
+              "errors": [
+                "Manh 8: nam ngoai vai",
+                "Manh 14: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 8,
+              "seed": 123,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 90.507,
+              "span_x": 6563.075,
+              "span_y": 1499.989,
+              "errors": [
+                "Manh 8: nam ngoai vai",
+                "Manh 14: nam ngoai vai"
+              ]
+            }
+          ]
+        },
+        {
+          "rotation_mode": "discrete16",
+          "time_limit_sec": 90,
+          "gap_mm": 1.003,
+          "k_start": 7,
+          "k_area_max": 9,
+          "best_sets": 7,
+          "best_util": 0.7719482865535002,
+          "best_valid": true,
+          "best_span_x": 5871.4510863000005,
+          "best_span_y": 1499.99374,
+          "total_wall_sec": 273.60128940001596,
+          "history": [
+            {
+              "k": 7,
+              "seed": 42,
+              "valid": true,
+              "sets": 7,
+              "util": 0.7719482865535002,
+              "wall_sec": 90.455,
+              "span_x": 5871.451,
+              "span_y": 1499.994,
+              "errors": []
+            },
+            {
+              "k": 8,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 90.833,
+              "span_x": 6750.048,
+              "span_y": 1499.994,
+              "errors": [
+                "Manh 0: nam ngoai vai",
+                "Manh 8: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 8,
+              "seed": 123,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 92.313,
+              "span_x": 6691.672,
+              "span_y": 1499.997,
+              "errors": [
+                "Manh 0: nam ngoai vai",
+                "Manh 3: nam ngoai vai"
+              ]
+            }
+          ]
+        },
+        {
+          "rotation_mode": "continuous",
+          "time_limit_sec": 90,
+          "gap_mm": 1.003,
+          "k_start": 7,
+          "k_area_max": 9,
+          "best_sets": 7,
+          "best_util": 0.7719482865535002,
+          "best_valid": true,
+          "best_span_x": 5797.327869560642,
+          "best_span_y": 1499.940596282588,
+          "total_wall_sec": 276.31281220004894,
+          "history": [
+            {
+              "k": 7,
+              "seed": 42,
+              "valid": true,
+              "sets": 7,
+              "util": 0.7719482865535002,
+              "wall_sec": 92.047,
+              "span_x": 5797.328,
+              "span_y": 1499.941,
+              "errors": []
+            },
+            {
+              "k": 8,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.473,
+              "span_x": 6667.421,
+              "span_y": 1499.997,
+              "errors": [
+                "Manh 1: nam ngoai vai",
+                "Manh 14: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 8,
+              "seed": 123,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 92.793,
+              "span_x": 6569.777,
+              "span_y": 1499.966,
+              "errors": [
+                "Manh 0: nam ngoai vai",
+                "Manh 4: nam ngoai vai"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "set_000707",
+      "set_area": 223681.5539885,
+      "sparrow_sets": 34,
+      "sparrow_util": 0.8450192039565556,
+      "sparrow_valid": true,
+      "sparrow_best_mode": "discrete4",
+      "sparrow_span_x": 5883.461333,
+      "sparrow_span_y": 1499.9998360000002,
+      "sparrow_wall_sec": 1290.0634468999924,
+      "layout_path": "D:\\idea\\hackathon2026-sparrow\\results\\sparrow_layouts\\sparrow_set_000707.json",
+      "rust_default": {
+        "sets": 32,
+        "util": 0.7953121919591111,
+        "sec": 0.6561,
+        "valid": true
+      },
+      "rust_deep": {
+        "sets": 33,
+        "util": 0.8201656979578333,
+        "sec": 82.0237,
+        "valid": true
+      },
+      "mode_runs": [
+        {
+          "rotation_mode": "discrete4",
+          "time_limit_sec": 90,
+          "gap_mm": 1.003,
+          "k_start": 33,
+          "k_area_max": 40,
+          "best_sets": 34,
+          "best_util": 0.8450192039565556,
+          "best_valid": true,
+          "best_span_x": 5883.461333,
+          "best_span_y": 1499.9998360000002,
+          "total_wall_sec": 368.2055955999531,
+          "history": [
+            {
+              "k": 33,
+              "seed": 42,
+              "valid": true,
+              "sets": 33,
+              "util": 0.8201656979578333,
+              "wall_sec": 92.426,
+              "span_x": 5758.129,
+              "span_y": 1499.998,
+              "errors": []
+            },
+            {
+              "k": 34,
+              "seed": 42,
+              "valid": true,
+              "sets": 34,
+              "util": 0.8450192039565556,
+              "wall_sec": 91.338,
+              "span_x": 5883.461,
+              "span_y": 1500.0,
+              "errors": []
+            },
+            {
+              "k": 35,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 93.046,
+              "span_x": 6132.432,
+              "span_y": 1500.0,
+              "errors": [
+                "Manh 9: nam ngoai vai",
+                "Manh 10: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 35,
+              "seed": 123,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.396,
+              "span_x": 6095.868,
+              "span_y": 1499.999,
+              "errors": [
+                "Manh 9: nam ngoai vai",
+                "Manh 10: nam ngoai vai"
+              ]
+            }
+          ]
+        },
+        {
+          "rotation_mode": "discrete8",
+          "time_limit_sec": 90,
+          "gap_mm": 1.003,
+          "k_start": 33,
+          "k_area_max": 40,
+          "best_sets": 33,
+          "best_util": 0.8201656979578333,
+          "best_valid": true,
+          "best_span_x": 5917.8127384,
+          "best_span_y": 1499.9962387,
+          "total_wall_sec": 368.42746760020964,
+          "history": [
+            {
+              "k": 33,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.709,
+              "span_x": 5966.489,
+              "span_y": 1500.0,
+              "errors": [
+                "Manh 699: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 33,
+              "seed": 123,
+              "valid": true,
+              "sets": 33,
+              "util": 0.8201656979578333,
+              "wall_sec": 92.7,
+              "span_x": 5917.813,
+              "span_y": 1499.996,
+              "errors": []
+            },
+            {
+              "k": 34,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.65,
+              "span_x": 6138.456,
+              "span_y": 1499.998,
+              "errors": [
+                "Manh 13: nam ngoai vai",
+                "Manh 31: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 34,
+              "seed": 123,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 92.369,
+              "span_x": 6102.78,
+              "span_y": 1499.999,
+              "errors": [
+                "Manh 8: nam ngoai vai",
+                "Manh 13: nam ngoai vai"
+              ]
+            }
+          ]
+        },
+        {
+          "rotation_mode": "discrete16",
+          "time_limit_sec": 90,
+          "gap_mm": 1.003,
+          "k_start": 33,
+          "k_area_max": 40,
+          "best_sets": 32,
+          "best_util": 0.7953121919591111,
+          "best_valid": true,
+          "best_span_x": 5827.251457999999,
+          "best_span_y": 1499.9988500000002,
+          "total_wall_sec": 275.3809789000079,
+          "history": [
+            {
+              "k": 33,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.012,
+              "span_x": 6021.321,
+              "span_y": 1499.997,
+              "errors": [
+                "Manh 4: nam ngoai vai",
+                "Manh 53: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 33,
+              "seed": 123,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 93.667,
+              "span_x": 6086.747,
+              "span_y": 1499.997,
+              "errors": [
+                "Manh 3: nam ngoai vai",
+                "Manh 30: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 32,
+              "seed": 42,
+              "valid": true,
+              "sets": 32,
+              "util": 0.7953121919591111,
+              "wall_sec": 90.701,
+              "span_x": 5827.251,
+              "span_y": 1499.999,
+              "errors": []
+            }
+          ]
+        },
+        {
+          "rotation_mode": "continuous",
+          "time_limit_sec": 90,
+          "gap_mm": 1.003,
+          "k_start": 33,
+          "k_area_max": 40,
+          "best_sets": 33,
+          "best_util": 0.8201656979578333,
+          "best_valid": true,
+          "best_span_x": 5880.456823993574,
+          "best_span_y": 1499.999504186072,
+          "total_wall_sec": 278.0494047998218,
+          "history": [
+            {
+              "k": 33,
+              "seed": 42,
+              "valid": true,
+              "sets": 33,
+              "util": 0.8201656979578333,
+              "wall_sec": 92.031,
+              "span_x": 5880.457,
+              "span_y": 1500.0,
+              "errors": []
+            },
+            {
+              "k": 34,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.86,
+              "span_x": 6031.044,
+              "span_y": 1499.998,
+              "errors": [
+                "Manh 15: nam ngoai vai",
+                "Manh 18: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 34,
+              "seed": 123,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 94.158,
+              "span_x": 6031.696,
+              "span_y": 1499.999,
+              "errors": [
+                "Manh 30: nam ngoai vai",
+                "Manh 36: nam ngoai vai"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "set_000493",
+      "set_area": 1136867.181569,
+      "sparrow_sets": 6,
+      "sparrow_util": 0.7579114543793334,
+      "sparrow_valid": true,
+      "sparrow_best_mode": "continuous",
+      "sparrow_span_x": 5756.018366077199,
+      "sparrow_span_y": 1499.9729468749263,
+      "sparrow_wall_sec": 1549.6080319000175,
+      "layout_path": "D:\\idea\\hackathon2026-sparrow\\results\\sparrow_layouts\\sparrow_set_000493.json",
+      "rust_default": {
+        "sets": 5,
+        "util": 0.6315928786494445,
+        "sec": 0.1218,
+        "valid": true
+      },
+      "rust_deep": {
+        "sets": 5,
+        "util": 0.6315928786494445,
+        "sec": 82.0139,
+        "valid": true
+      },
+      "mode_runs": [
+        {
+          "rotation_mode": "discrete4",
+          "time_limit_sec": 90,
+          "gap_mm": 1.003,
+          "k_start": 5,
+          "k_area_max": 7,
+          "best_sets": 6,
+          "best_util": 0.7579114543793334,
+          "best_valid": true,
+          "best_span_x": 5767.728427099999,
+          "best_span_y": 1499.9996096999998,
+          "total_wall_sec": 363.07857510005124,
+          "history": [
+            {
+              "k": 5,
+              "seed": 42,
+              "valid": true,
+              "sets": 5,
+              "util": 0.6315928786494445,
+              "wall_sec": 90.952,
+              "span_x": 4746.836,
+              "span_y": 1499.993,
+              "errors": []
+            },
+            {
+              "k": 6,
+              "seed": 42,
+              "valid": true,
+              "sets": 6,
+              "util": 0.7579114543793334,
+              "wall_sec": 90.775,
+              "span_x": 5767.728,
+              "span_y": 1500.0,
+              "errors": []
+            },
+            {
+              "k": 7,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 90.904,
+              "span_x": 6677.807,
+              "span_y": 1499.987,
+              "errors": [
+                "Manh 3: nam ngoai vai",
+                "Manh 13: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 7,
+              "seed": 123,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 90.447,
+              "span_x": 6655.845,
+              "span_y": 1499.982,
+              "errors": [
+                "Manh 16: nam ngoai vai",
+                "Manh 21: nam ngoai vai"
+              ]
+            }
+          ]
+        },
+        {
+          "rotation_mode": "discrete8",
+          "time_limit_sec": 90,
+          "gap_mm": 1.003,
+          "k_start": 5,
+          "k_area_max": 7,
+          "best_sets": 6,
+          "best_util": 0.7579114543793334,
+          "best_valid": true,
+          "best_span_x": 5843.4795924,
+          "best_span_y": 1499.9962725,
+          "total_wall_sec": 365.12575440004,
+          "history": [
+            {
+              "k": 5,
+              "seed": 42,
+              "valid": true,
+              "sets": 5,
+              "util": 0.6315928786494445,
+              "wall_sec": 91.093,
+              "span_x": 4736.366,
+              "span_y": 1499.998,
+              "errors": []
+            },
+            {
+              "k": 6,
+              "seed": 42,
+              "valid": true,
+              "sets": 6,
+              "util": 0.7579114543793334,
+              "wall_sec": 91.091,
+              "span_x": 5843.48,
+              "span_y": 1499.996,
+              "errors": []
+            },
+            {
+              "k": 7,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.28,
+              "span_x": 6803.015,
+              "span_y": 1499.996,
+              "errors": [
+                "Manh 0: nam ngoai vai",
+                "Manh 11: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 7,
+              "seed": 123,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.662,
+              "span_x": 6814.773,
+              "span_y": 1499.999,
+              "errors": [
+                "Manh 5: nam ngoai vai",
+                "Manh 14: nam ngoai vai"
+              ]
+            }
+          ]
+        },
+        {
+          "rotation_mode": "discrete16",
+          "time_limit_sec": 90,
+          "gap_mm": 1.003,
+          "k_start": 5,
+          "k_area_max": 7,
+          "best_sets": 6,
+          "best_util": 0.7579114543793334,
+          "best_valid": true,
+          "best_span_x": 5973.1886497,
+          "best_span_y": 1499.99387,
+          "total_wall_sec": 456.35418460005894,
+          "history": [
+            {
+              "k": 5,
+              "seed": 42,
+              "valid": true,
+              "sets": 5,
+              "util": 0.6315928786494445,
+              "wall_sec": 90.832,
+              "span_x": 5034.084,
+              "span_y": 1499.964,
+              "errors": []
+            },
+            {
+              "k": 6,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 90.938,
+              "span_x": 6020.697,
+              "span_y": 1499.989,
+              "errors": [
+                "Manh 7: nam ngoai vai",
+                "Manh 96: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 6,
+              "seed": 123,
+              "valid": true,
+              "sets": 6,
+              "util": 0.7579114543793334,
+              "wall_sec": 91.921,
+              "span_x": 5973.189,
+              "span_y": 1499.994,
+              "errors": []
+            },
+            {
+              "k": 7,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.504,
+              "span_x": 7038.939,
+              "span_y": 1499.998,
+              "errors": [
+                "Manh 2: nam ngoai vai",
+                "Manh 12: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 7,
+              "seed": 123,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.16,
+              "span_x": 6964.076,
+              "span_y": 1499.999,
+              "errors": [
+                "Manh 3: nam ngoai vai",
+                "Manh 6: nam ngoai vai"
+              ]
+            }
+          ]
+        },
+        {
+          "rotation_mode": "continuous",
+          "time_limit_sec": 90,
+          "gap_mm": 1.003,
+          "k_start": 5,
+          "k_area_max": 7,
+          "best_sets": 6,
+          "best_util": 0.7579114543793334,
+          "best_valid": true,
+          "best_span_x": 5756.018366077199,
+          "best_span_y": 1499.9729468749263,
+          "total_wall_sec": 365.0495177998673,
+          "history": [
+            {
+              "k": 5,
+              "seed": 42,
+              "valid": true,
+              "sets": 5,
+              "util": 0.6315928786494445,
+              "wall_sec": 91.096,
+              "span_x": 4864.966,
+              "span_y": 1499.982,
+              "errors": []
+            },
+            {
+              "k": 6,
+              "seed": 42,
+              "valid": true,
+              "sets": 6,
+              "util": 0.7579114543793334,
+              "wall_sec": 91.303,
+              "span_x": 5756.018,
+              "span_y": 1499.973,
+              "errors": []
+            },
+            {
+              "k": 7,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.022,
+              "span_x": 6878.727,
+              "span_y": 1499.985,
+              "errors": [
+                "Manh 2: nam ngoai vai",
+                "Manh 4: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 7,
+              "seed": 123,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.629,
+              "span_x": 6796.519,
+              "span_y": 1499.969,
+              "errors": [
+                "Manh 3: nam ngoai vai",
+                "Manh 12: nam ngoai vai"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "set_000957",
+      "set_area": 272618.32582,
+      "sparrow_sets": 27,
+      "sparrow_util": 0.81785497746,
+      "sparrow_valid": true,
+      "sparrow_best_mode": "discrete4",
+      "sparrow_span_x": 5804.1804218,
+      "sparrow_span_y": 1499.9988207000001,
+      "sparrow_wall_sec": 1011.7275397998746,
+      "layout_path": "D:\\idea\\hackathon2026-sparrow\\results\\sparrow_layouts\\sparrow_set_000957.json",
+      "rust_default": {
+        "sets": 27,
+        "util": 0.81785497746,
+        "sec": 1.3715,
+        "valid": true
+      },
+      "rust_deep": {
+        "sets": 27,
+        "util": 0.81785497746,
+        "sec": 82.0292,
+        "valid": true
+      },
+      "mode_runs": [
+        {
+          "rotation_mode": "discrete4",
+          "time_limit_sec": 90,
+          "gap_mm": 1.003,
+          "k_start": 27,
+          "k_area_max": 33,
+          "best_sets": 27,
+          "best_util": 0.81785497746,
+          "best_valid": true,
+          "best_span_x": 5804.1804218,
+          "best_span_y": 1499.9988207000001,
+          "total_wall_sec": 273.48369129991625,
+          "history": [
+            {
+              "k": 27,
+              "seed": 42,
+              "valid": true,
+              "sets": 27,
+              "util": 0.81785497746,
+              "wall_sec": 91.006,
+              "span_x": 5804.18,
+              "span_y": 1499.999,
+              "errors": []
+            },
+            {
+              "k": 28,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 90.961,
+              "span_x": 6065.427,
+              "span_y": 1499.998,
+              "errors": [
+                "Manh 28: nam ngoai vai",
+                "Manh 57: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 28,
+              "seed": 123,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.517,
+              "span_x": 6038.082,
+              "span_y": 1499.996,
+              "errors": [
+                "Manh 63: nam ngoai vai",
+                "Manh 71: nam ngoai vai"
+              ]
+            }
+          ]
+        },
+        {
+          "rotation_mode": "discrete8",
+          "time_limit_sec": 90,
+          "gap_mm": 1.003,
+          "k_start": 27,
+          "k_area_max": 33,
+          "best_sets": 27,
+          "best_util": 0.81785497746,
+          "best_valid": true,
+          "best_span_x": 5976.653765,
+          "best_span_y": 1499.9994699999997,
+          "total_wall_sec": 277.1459957999177,
+          "history": [
+            {
+              "k": 27,
+              "seed": 42,
+              "valid": true,
+              "sets": 27,
+              "util": 0.81785497746,
+              "wall_sec": 92.261,
+              "span_x": 5976.654,
+              "span_y": 1499.999,
+              "errors": []
+            },
+            {
+              "k": 28,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 93.471,
+              "span_x": 6302.592,
+              "span_y": 1499.999,
+              "errors": [
+                "Manh 16: nam ngoai vai",
+                "Manh 17: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 28,
+              "seed": 123,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.415,
+              "span_x": 6258.003,
+              "span_y": 1500.0,
+              "errors": [
+                "Manh 2: nam ngoai vai",
+                "Manh 6: nam ngoai vai"
+              ]
+            }
+          ]
+        },
+        {
+          "rotation_mode": "discrete16",
+          "time_limit_sec": 90,
+          "gap_mm": 1.003,
+          "k_start": 27,
+          "k_area_max": 33,
+          "best_sets": 26,
+          "best_util": 0.7875640523688889,
+          "best_valid": true,
+          "best_span_x": 5960.698589299999,
+          "best_span_y": 1499.9983599999998,
+          "total_wall_sec": 186.30852580000646,
+          "history": [
+            {
+              "k": 27,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 93.127,
+              "span_x": 6262.01,
+              "span_y": 1499.996,
+              "errors": [
+                "Manh 27: nam ngoai vai",
+                "Manh 28: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 26,
+              "seed": 42,
+              "valid": true,
+              "sets": 26,
+              "util": 0.7875640523688889,
+              "wall_sec": 93.182,
+              "span_x": 5960.699,
+              "span_y": 1499.998,
+              "errors": []
+            }
+          ]
+        },
+        {
+          "rotation_mode": "continuous",
+          "time_limit_sec": 90,
+          "gap_mm": 1.003,
+          "k_start": 27,
+          "k_area_max": 33,
+          "best_sets": 26,
+          "best_util": 0.7875640523688889,
+          "best_valid": true,
+          "best_span_x": 5880.636559140925,
+          "best_span_y": 1499.998230911053,
+          "total_wall_sec": 274.7893269000342,
+          "history": [
+            {
+              "k": 27,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.343,
+              "span_x": 6018.01,
+              "span_y": 1499.991,
+              "errors": [
+                "Manh 27: nam ngoai vai",
+                "Manh 28: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 27,
+              "seed": 123,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 92.622,
+              "span_x": 6068.573,
+              "span_y": 1499.996,
+              "errors": [
+                "Manh 48: nam ngoai vai",
+                "Manh 60: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 26,
+              "seed": 42,
+              "valid": true,
+              "sets": 26,
+              "util": 0.7875640523688889,
+              "wall_sec": 90.824,
+              "span_x": 5880.637,
+              "span_y": 1499.998,
+              "errors": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "set_000095",
+      "set_area": 348688.69908650004,
+      "sparrow_sets": 21,
+      "sparrow_util": 0.8136069645351667,
+      "sparrow_valid": true,
+      "sparrow_best_mode": "discrete4",
+      "sparrow_span_x": 5971.8953234,
+      "sparrow_span_y": 1499.99349,
+      "sparrow_wall_sec": 1551.3536185002886,
+      "layout_path": "D:\\idea\\hackathon2026-sparrow\\results\\sparrow_layouts\\sparrow_set_000095.json",
+      "rust_default": {
+        "sets": 17,
+        "util": 0.6586342093856112,
+        "sec": 0.166,
+        "valid": true
+      },
+      "rust_deep": {
+        "sets": 19,
+        "util": 0.736120586960389,
+        "sec": 82.0212,
+        "valid": true
+      },
+      "mode_runs": [
+        {
+          "rotation_mode": "discrete4",
+          "time_limit_sec": 90,
+          "gap_mm": 1.003,
+          "k_start": 19,
+          "k_area_max": 25,
+          "best_sets": 21,
+          "best_util": 0.8136069645351667,
+          "best_valid": true,
+          "best_span_x": 5971.8953234,
+          "best_span_y": 1499.99349,
+          "total_wall_sec": 545.1099467000458,
+          "history": [
+            {
+              "k": 19,
+              "seed": 42,
+              "valid": true,
+              "sets": 19,
+              "util": 0.736120586960389,
+              "wall_sec": 91.08,
+              "span_x": 5433.192,
+              "span_y": 1499.999,
+              "errors": []
+            },
+            {
+              "k": 20,
+              "seed": 42,
+              "valid": true,
+              "sets": 20,
+              "util": 0.7748637757477779,
+              "wall_sec": 90.829,
+              "span_x": 5731.046,
+              "span_y": 1499.99,
+              "errors": []
+            },
+            {
+              "k": 21,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.074,
+              "span_x": 6035.633,
+              "span_y": 1499.997,
+              "errors": [
+                "Manh 0: nam ngoai vai",
+                "Manh 11: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 21,
+              "seed": 123,
+              "valid": true,
+              "sets": 21,
+              "util": 0.8136069645351667,
+              "wall_sec": 90.69,
+              "span_x": 5971.895,
+              "span_y": 1499.993,
+              "errors": []
+            },
+            {
+              "k": 22,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 90.495,
+              "span_x": 6262.773,
+              "span_y": 1499.998,
+              "errors": [
+                "Manh 0: nam ngoai vai",
+                "Manh 11: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 22,
+              "seed": 123,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 90.943,
+              "span_x": 6296.609,
+              "span_y": 1499.997,
+              "errors": [
+                "Manh 1: nam ngoai vai",
+                "Manh 2: nam ngoai vai"
+              ]
+            }
+          ]
+        },
+        {
+          "rotation_mode": "discrete8",
+          "time_limit_sec": 90,
+          "gap_mm": 1.003,
+          "k_start": 19,
+          "k_area_max": 25,
+          "best_sets": 20,
+          "best_util": 0.7748637757477779,
+          "best_valid": true,
+          "best_span_x": 5865.6781273,
+          "best_span_y": 1499.99278,
+          "total_wall_sec": 366.0265179000562,
+          "history": [
+            {
+              "k": 19,
+              "seed": 42,
+              "valid": true,
+              "sets": 19,
+              "util": 0.736120586960389,
+              "wall_sec": 91.559,
+              "span_x": 5539.407,
+              "span_y": 1499.998,
+              "errors": []
+            },
+            {
+              "k": 20,
+              "seed": 42,
+              "valid": true,
+              "sets": 20,
+              "util": 0.7748637757477779,
+              "wall_sec": 91.031,
+              "span_x": 5865.678,
+              "span_y": 1499.993,
+              "errors": []
+            },
+            {
+              "k": 21,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.142,
+              "span_x": 6110.833,
+              "span_y": 1499.977,
+              "errors": [
+                "Manh 13: nam ngoai vai",
+                "Manh 151: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 21,
+              "seed": 123,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 92.294,
+              "span_x": 6078.262,
+              "span_y": 1499.999,
+              "errors": [
+                "Manh 37: nam ngoai vai",
+                "Manh 57: nam ngoai vai"
+              ]
+            }
+          ]
+        },
+        {
+          "rotation_mode": "discrete16",
+          "time_limit_sec": 90,
+          "gap_mm": 1.003,
+          "k_start": 19,
+          "k_area_max": 25,
+          "best_sets": 19,
+          "best_util": 0.736120586960389,
+          "best_valid": true,
+          "best_span_x": 5701.218860000001,
+          "best_span_y": 1499.989556,
+          "total_wall_sec": 274.2600200000452,
+          "history": [
+            {
+              "k": 19,
+              "seed": 42,
+              "valid": true,
+              "sets": 19,
+              "util": 0.736120586960389,
+              "wall_sec": 92.282,
+              "span_x": 5701.219,
+              "span_y": 1499.99,
+              "errors": []
+            },
+            {
+              "k": 20,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 90.87,
+              "span_x": 6117.961,
+              "span_y": 1499.998,
+              "errors": [
+                "Manh 9: nam ngoai vai",
+                "Manh 86: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 20,
+              "seed": 123,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.108,
+              "span_x": 6111.476,
+              "span_y": 1499.989,
+              "errors": [
+                "Manh 1: nam ngoai vai",
+                "Manh 10: nam ngoai vai"
+              ]
+            }
+          ]
+        },
+        {
+          "rotation_mode": "continuous",
+          "time_limit_sec": 90,
+          "gap_mm": 1.003,
+          "k_start": 19,
+          "k_area_max": 25,
+          "best_sets": 20,
+          "best_util": 0.7748637757477779,
+          "best_valid": true,
+          "best_span_x": 5946.993714295964,
+          "best_span_y": 1499.9903738432333,
+          "total_wall_sec": 365.95713390014134,
+          "history": [
+            {
+              "k": 19,
+              "seed": 42,
+              "valid": true,
+              "sets": 19,
+              "util": 0.736120586960389,
+              "wall_sec": 91.015,
+              "span_x": 5521.814,
+              "span_y": 1500.0,
+              "errors": []
+            },
+            {
+              "k": 20,
+              "seed": 42,
+              "valid": true,
+              "sets": 20,
+              "util": 0.7748637757477779,
+              "wall_sec": 90.954,
+              "span_x": 5946.994,
+              "span_y": 1499.99,
+              "errors": []
+            },
+            {
+              "k": 21,
+              "seed": 42,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 91.689,
+              "span_x": 6262.623,
+              "span_y": 1499.949,
+              "errors": [
+                "Manh 4: nam ngoai vai",
+                "Manh 6: nam ngoai vai"
+              ]
+            },
+            {
+              "k": 21,
+              "seed": 123,
+              "valid": false,
+              "sets": 0,
+              "util": 0.0,
+              "wall_sec": 92.3,
+              "span_x": 6218.205,
+              "span_y": 1499.994,
+              "errors": [
+                "Manh 5: nam ngoai vai",
+                "Manh 6: nam ngoai vai"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

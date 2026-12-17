@@ -18,3 +18,5 @@ results/kq_*.json
 
 # Bộ dữ liệu của đề có repo git riêng bên trong, không đưa vào repo này
 ITHackathon/
+# Mã nguồn bên thứ ba (tải riêng, không commit vào repo)
+third_party/
