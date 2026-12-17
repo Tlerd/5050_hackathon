@@ -257,7 +257,7 @@ impl Default for SearchConfig {
             random_restart_batch2_every: 5,
             max_full_attempts: None,
             enable_sparrow_sep: true,
-            rust_phase_budget_ratio: 0.30,
+            rust_phase_budget_ratio: 0.25,
             sparrow_sep: SparrowSepConfig::default(),
             portfolio: default_portfolio(),
         }
