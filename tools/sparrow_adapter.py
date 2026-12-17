@@ -11,11 +11,11 @@ from pathlib import Path
 
 from shapely.geometry import Polygon
 
-# Thêm thư mục scripts vào sys.path để nhập trực tiếp hàm kiểm tra chuẩn từ main
-SCRIPTS_DIR = Path(__file__).resolve().parent
-ROOT_DIR = SCRIPTS_DIR.parent
-if str(SCRIPTS_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS_DIR))
+# Thêm thư mục python vào sys.path để nhập trực tiếp hàm kiểm tra chuẩn từ main
+ROOT_DIR = Path(__file__).resolve().parent.parent
+PYTHON_DIR = ROOT_DIR / "python"
+if str(PYTHON_DIR) not in sys.path:
+    sys.path.insert(0, str(PYTHON_DIR))
 
 from kiem_tra import validate_layout
 
