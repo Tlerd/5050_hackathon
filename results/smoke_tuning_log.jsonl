@@ -1,0 +1,9 @@
+{"config_id": "a8_max_dim_desc_2pt_g1.003_1.001", "time_limit": 100.0, "file": "ITHackathon/train/set_000871.json", "valid": true, "util": 0.7113080181147222, "sets": 29, "sec": 21.6788, "errors": [], "rung": "rung1"}
+{"config_id": "a8_max_dim_desc_2pt_g1.003_1.001", "time_limit": 100.0, "file": "ITHackathon/train/set_000351.json", "valid": true, "util": 0.678733939153111, "sets": 22, "sec": 24.8523, "errors": [], "rung": "rung1"}
+{"config_id": "a8_max_dim_desc_2pt_g1.003_1.001", "time_limit": 100.0, "file": "ITHackathon/train/set_000404.json", "valid": true, "util": 0.6892204205666668, "sets": 30, "sec": 26.4306, "errors": [], "rung": "rung1"}
+{"config_id": "a12_area_desc_4pt_g1.010_1.005", "time_limit": 100.0, "file": "ITHackathon/train/set_000871.json", "valid": true, "util": 0.7113080181147222, "sets": 29, "sec": 35.9193, "errors": [], "rung": "rung1"}
+{"config_id": "a12_area_desc_4pt_g1.010_1.005", "time_limit": 100.0, "file": "ITHackathon/train/set_000351.json", "valid": true, "util": 0.678733939153111, "sets": 22, "sec": 42.059, "errors": [], "rung": "rung1"}
+{"config_id": "a12_area_desc_4pt_g1.010_1.005", "time_limit": 100.0, "file": "ITHackathon/train/set_000404.json", "valid": true, "util": 0.6892204205666668, "sets": 30, "sec": 44.8794, "errors": [], "rung": "rung1"}
+{"config_id": "a16_bbox_area_desc_6pt_g1.003_1.001", "time_limit": 100.0, "file": "ITHackathon/train/set_000871.json", "valid": true, "util": 0.7358358808083334, "sets": 30, "sec": 54.5081, "errors": [], "rung": "rung1"}
+{"config_id": "a16_bbox_area_desc_6pt_g1.003_1.001", "time_limit": 100.0, "file": "ITHackathon/train/set_000351.json", "valid": true, "util": 0.678733939153111, "sets": 22, "sec": 61.2325, "errors": [], "rung": "rung1"}
+{"config_id": "a16_bbox_area_desc_6pt_g1.003_1.001", "time_limit": 100.0, "file": "ITHackathon/train/set_000404.json", "valid": true, "util": 0.7121944345855556, "sets": 31, "sec": 69.4509, "errors": [], "rung": "rung1"}

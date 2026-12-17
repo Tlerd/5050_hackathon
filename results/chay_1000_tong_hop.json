@@ -1,0 +1,15 @@
+{
+ "workers": 14,
+ "n": 1000,
+ "valid": 1000,
+ "invalid_files": [],
+ "empty_files": [],
+ "util_mean": 0.7080448100475625,
+ "util_min": 0.4918246605148333,
+ "util_max": 0.7985753513812222,
+ "util_min_file": "ITHackathon/train/set_000749.json",
+ "util_max_file": "ITHackathon/train/set_000295.json",
+ "sec_median": 40.596000000000004,
+ "sec_p95": 91.33054999999999,
+ "sec_max": 110.33
+}

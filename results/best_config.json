@@ -1,0 +1,31 @@
+{
+  "config_id": "a8_area_desc_6pt_g1.003_1.001",
+  "angles": [
+    0.0,
+    45.0,
+    90.0,
+    135.0,
+    180.0,
+    225.0,
+    270.0,
+    315.0
+  ],
+  "ordering": "area_desc",
+  "anchors": "6pt",
+  "gap": 1.003,
+  "check_gap": 1.001,
+  "time_limit": 110.0,
+  "rung3_metrics": {
+    "config_id": "a8_area_desc_6pt_g1.003_1.001",
+    "time_limit": 110.0,
+    "n_files": 180,
+    "valid_count": 180,
+    "all_valid": true,
+    "mean_util": 0.705650420037571,
+    "median_util": 0.7042992818217222,
+    "mean_sec": 49.55659388888889,
+    "median_sec": 44.15635,
+    "p95_sec": 99.556545,
+    "max_sec": 110.2458
+  }
+}

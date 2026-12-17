@@ -1,0 +1,66 @@
+Tong 1000 file, da xong 0, con 1000, 14 tien trinh
+20/1000 elapsed=84s last util=0.768 sec=83.401
+40/1000 elapsed=145s last util=0.686 sec=12.025
+60/1000 elapsed=211s last util=0.700 sec=85.738
+80/1000 elapsed=282s last util=0.688 sec=36.275
+100/1000 elapsed=351s last util=0.752 sec=56.099
+120/1000 elapsed=411s last util=0.730 sec=30.267
+140/1000 elapsed=485s last util=0.678 sec=87.27
+160/1000 elapsed=565s last util=0.726 sec=40.176
+180/1000 elapsed=635s last util=0.661 sec=42.317
+200/1000 elapsed=702s last util=0.731 sec=33.966
+220/1000 elapsed=761s last util=0.726 sec=75.546
+240/1000 elapsed=821s last util=0.693 sec=36.925
+260/1000 elapsed=896s last util=0.662 sec=17.76
+280/1000 elapsed=942s last util=0.700 sec=38.023
+300/1000 elapsed=1007s last util=0.634 sec=10.527
+320/1000 elapsed=1075s last util=0.683 sec=52.377
+340/1000 elapsed=1149s last util=0.712 sec=12.665
+360/1000 elapsed=1222s last util=0.672 sec=17.247
+380/1000 elapsed=1276s last util=0.709 sec=22.413
+400/1000 elapsed=1340s last util=0.681 sec=47.858
+420/1000 elapsed=1415s last util=0.789 sec=87.127
+440/1000 elapsed=1481s last util=0.722 sec=55.734
+460/1000 elapsed=1543s last util=0.714 sec=38.302
+480/1000 elapsed=1604s last util=0.673 sec=26.619
+500/1000 elapsed=1671s last util=0.747 sec=29.477
+520/1000 elapsed=1731s last util=0.699 sec=44.991
+540/1000 elapsed=1788s last util=0.733 sec=69.222
+560/1000 elapsed=1857s last util=0.696 sec=68.636
+580/1000 elapsed=1917s last util=0.720 sec=16.922
+600/1000 elapsed=1971s last util=0.699 sec=19.105
+620/1000 elapsed=2030s last util=0.685 sec=39.374
+640/1000 elapsed=2107s last util=0.714 sec=89.618
+660/1000 elapsed=2182s last util=0.719 sec=55.34
+680/1000 elapsed=2237s last util=0.648 sec=22.812
+700/1000 elapsed=2299s last util=0.761 sec=38.633
+720/1000 elapsed=2367s last util=0.680 sec=33.32
+740/1000 elapsed=2426s last util=0.694 sec=45.12
+760/1000 elapsed=2481s last util=0.691 sec=38.131
+780/1000 elapsed=2554s last util=0.740 sec=75.332
+800/1000 elapsed=2621s last util=0.643 sec=22.066
+820/1000 elapsed=2676s last util=0.688 sec=25.831
+840/1000 elapsed=2752s last util=0.695 sec=53.671
+860/1000 elapsed=2816s last util=0.761 sec=96.336
+880/1000 elapsed=2886s last util=0.739 sec=33.976
+900/1000 elapsed=2950s last util=0.683 sec=50.366
+920/1000 elapsed=3007s last util=0.707 sec=67.445
+940/1000 elapsed=3088s last util=0.655 sec=18.139
+960/1000 elapsed=3147s last util=0.719 sec=36.125
+980/1000 elapsed=3216s last util=0.690 sec=31.098
+1000/1000 elapsed=3301s last util=0.713 sec=57.007
+{
+ "workers": 14,
+ "n": 1000,
+ "valid": 1000,
+ "invalid_files": [],
+ "empty_files": [],
+ "util_mean": 0.7080448100475625,
+ "util_min": 0.4918246605148333,
+ "util_max": 0.7985753513812222,
+ "util_min_file": "ITHackathon/train/set_000749.json",
+ "util_max_file": "ITHackathon/train/set_000295.json",
+ "sec_median": 40.596000000000004,
+ "sec_p95": 91.33054999999999,
+ "sec_max": 110.33
+}

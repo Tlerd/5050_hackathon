@@ -1,0 +1,6 @@
+{"label": "baseline", "file": "ITHackathon/train/set_000005.json", "valid": true, "util": 0.7243855893935002, "sets": 19, "waste_mm2": 2480530, "sec": 16.4764, "errors": []}
+{"label": "baseline", "file": "ITHackathon/train/set_000007.json", "valid": true, "util": 0.6526922851339999, "sets": 12, "waste_mm2": 3125769, "sec": 20.7822, "errors": []}
+{"label": "best", "file": "ITHackathon/train/set_000005.json", "valid": true, "util": 0.7625111467300002, "sets": 20, "waste_mm2": 2137400, "sec": 25.0117, "errors": []}
+{"label": "baseline", "file": "ITHackathon/train/set_000015.json", "valid": true, "util": 0.7058455626250001, "sets": 9, "waste_mm2": 2647390, "sec": 30.0148, "errors": []}
+{"label": "best", "file": "ITHackathon/train/set_000007.json", "valid": true, "util": 0.7070833088951666, "sets": 13, "waste_mm2": 2636250, "sec": 37.0347, "errors": []}
+{"label": "best", "file": "ITHackathon/train/set_000015.json", "valid": true, "util": 0.7058455626250001, "sets": 9, "waste_mm2": 2647390, "sec": 52.8789, "errors": []}

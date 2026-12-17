@@ -1,0 +1,10 @@
+You are the EXECUTOR. Work in D:\idea\hackathon2026. Read scripts/plan_orchestrator.md in full and carry out its section 5 tasks 1-4 exactly, then run the whole pipeline, then task 5 only if all section 4 acceptance criteria pass.
+Rules:
+- Back-up already exists: scripts/xep_hinh_v1.py is the current packer (baseline). Keep scripts/xep_hop_bao.py untouched.
+- Keep CLI behavior of xep_hinh.py and kiem_tra.py unchanged (same args, same output line).
+- Code style: every code line or block has a one-sentence Vietnamese "why" comment above it (project convention). Identifiers may stay as in the plan.
+- General parameters only. Never store per-file layouts, never fingerprint files, never return pre-built layouts. A config is global (angles, ordering, anchors, gap, time limit).
+- Use multiprocessing.Pool(14) with OMP_NUM_THREADS=1. Run long steps in the background writing to results/*.log and poll them; do not block on one call longer than 9 minutes.
+- Smoke-test each script on 3 files before the full run. Every layout must pass the exact validator.
+- Write the final numbers (baseline vs best on the 200 held-out files, runtime percentiles, pass/fail per criterion) to results/eval_heldout.json and print a short summary at the end.
+- Do NOT change default constants in scripts/xep_hinh.py unless every acceptance criterion passes; otherwise leave it as is and say which criterion failed.

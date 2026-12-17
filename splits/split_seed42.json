@@ -1,0 +1,6342 @@
+{
+  "seed": 42,
+  "cutoffs": {
+    "piece_count": [
+      21.0,
+      29.0
+    ],
+    "total_set_area": [
+      344159.55108299997,
+      509842.184984
+    ]
+  },
+  "held_out": [
+    "ITHackathon/train/set_000005.json",
+    "ITHackathon/train/set_000007.json",
+    "ITHackathon/train/set_000015.json",
+    "ITHackathon/train/set_000021.json",
+    "ITHackathon/train/set_000028.json",
+    "ITHackathon/train/set_000040.json",
+    "ITHackathon/train/set_000047.json",
+    "ITHackathon/train/set_000062.json",
+    "ITHackathon/train/set_000063.json",
+    "ITHackathon/train/set_000067.json",
+    "ITHackathon/train/set_000068.json",
+    "ITHackathon/train/set_000071.json",
+    "ITHackathon/train/set_000074.json",
+    "ITHackathon/train/set_000076.json",
+    "ITHackathon/train/set_000087.json",
+    "ITHackathon/train/set_000091.json",
+    "ITHackathon/train/set_000093.json",
+    "ITHackathon/train/set_000095.json",
+    "ITHackathon/train/set_000096.json",
+    "ITHackathon/train/set_000113.json",
+    "ITHackathon/train/set_000118.json",
+    "ITHackathon/train/set_000123.json",
+    "ITHackathon/train/set_000138.json",
+    "ITHackathon/train/set_000139.json",
+    "ITHackathon/train/set_000142.json",
+    "ITHackathon/train/set_000146.json",
+    "ITHackathon/train/set_000159.json",
+    "ITHackathon/train/set_000168.json",
+    "ITHackathon/train/set_000176.json",
+    "ITHackathon/train/set_000178.json",
+    "ITHackathon/train/set_000181.json",
+    "ITHackathon/train/set_000182.json",
+    "ITHackathon/train/set_000185.json",
+    "ITHackathon/train/set_000189.json",
+    "ITHackathon/train/set_000198.json",
+    "ITHackathon/train/set_000200.json",
+    "ITHackathon/train/set_000201.json",
+    "ITHackathon/train/set_000205.json",
+    "ITHackathon/train/set_000213.json",
+    "ITHackathon/train/set_000215.json",
+    "ITHackathon/train/set_000216.json",
+    "ITHackathon/train/set_000218.json",
+    "ITHackathon/train/set_000226.json",
+    "ITHackathon/train/set_000230.json",
+    "ITHackathon/train/set_000231.json",
+    "ITHackathon/train/set_000237.json",
+    "ITHackathon/train/set_000241.json",
+    "ITHackathon/train/set_000245.json",
+    "ITHackathon/train/set_000247.json",
+    "ITHackathon/train/set_000257.json",
+    "ITHackathon/train/set_000262.json",
+    "ITHackathon/train/set_000263.json",
+    "ITHackathon/train/set_000275.json",
+    "ITHackathon/train/set_000301.json",
+    "ITHackathon/train/set_000309.json",
+    "ITHackathon/train/set_000311.json",
+    "ITHackathon/train/set_000315.json",
+    "ITHackathon/train/set_000318.json",
+    "ITHackathon/train/set_000319.json",
+    "ITHackathon/train/set_000328.json",
+    "ITHackathon/train/set_000333.json",
+    "ITHackathon/train/set_000338.json",
+    "ITHackathon/train/set_000339.json",
+    "ITHackathon/train/set_000344.json",
+    "ITHackathon/train/set_000353.json",
+    "ITHackathon/train/set_000361.json",
+    "ITHackathon/train/set_000369.json",
+    "ITHackathon/train/set_000371.json",
+    "ITHackathon/train/set_000382.json",
+    "ITHackathon/train/set_000387.json",
+    "ITHackathon/train/set_000388.json",
+    "ITHackathon/train/set_000389.json",
+    "ITHackathon/train/set_000396.json",
+    "ITHackathon/train/set_000410.json",
+    "ITHackathon/train/set_000413.json",
+    "ITHackathon/train/set_000423.json",
+    "ITHackathon/train/set_000430.json",
+    "ITHackathon/train/set_000433.json",
+    "ITHackathon/train/set_000434.json",
+    "ITHackathon/train/set_000440.json",
+    "ITHackathon/train/set_000447.json",
+    "ITHackathon/train/set_000454.json",
+    "ITHackathon/train/set_000457.json",
+    "ITHackathon/train/set_000469.json",
+    "ITHackathon/train/set_000470.json",
+    "ITHackathon/train/set_000472.json",
+    "ITHackathon/train/set_000473.json",
+    "ITHackathon/train/set_000478.json",
+    "ITHackathon/train/set_000489.json",
+    "ITHackathon/train/set_000493.json",
+    "ITHackathon/train/set_000496.json",
+    "ITHackathon/train/set_000499.json",
+    "ITHackathon/train/set_000504.json",
+    "ITHackathon/train/set_000510.json",
+    "ITHackathon/train/set_000512.json",
+    "ITHackathon/train/set_000513.json",
+    "ITHackathon/train/set_000523.json",
+    "ITHackathon/train/set_000528.json",
+    "ITHackathon/train/set_000530.json",
+    "ITHackathon/train/set_000535.json",
+    "ITHackathon/train/set_000536.json",
+    "ITHackathon/train/set_000544.json",
+    "ITHackathon/train/set_000546.json",
+    "ITHackathon/train/set_000547.json",
+    "ITHackathon/train/set_000552.json",
+    "ITHackathon/train/set_000558.json",
+    "ITHackathon/train/set_000564.json",
+    "ITHackathon/train/set_000578.json",
+    "ITHackathon/train/set_000588.json",
+    "ITHackathon/train/set_000589.json",
+    "ITHackathon/train/set_000590.json",
+    "ITHackathon/train/set_000606.json",
+    "ITHackathon/train/set_000618.json",
+    "ITHackathon/train/set_000621.json",
+    "ITHackathon/train/set_000622.json",
+    "ITHackathon/train/set_000634.json",
+    "ITHackathon/train/set_000636.json",
+    "ITHackathon/train/set_000640.json",
+    "ITHackathon/train/set_000641.json",
+    "ITHackathon/train/set_000646.json",
+    "ITHackathon/train/set_000648.json",
+    "ITHackathon/train/set_000657.json",
+    "ITHackathon/train/set_000674.json",
+    "ITHackathon/train/set_000678.json",
+    "ITHackathon/train/set_000683.json",
+    "ITHackathon/train/set_000685.json",
+    "ITHackathon/train/set_000686.json",
+    "ITHackathon/train/set_000689.json",
+    "ITHackathon/train/set_000693.json",
+    "ITHackathon/train/set_000702.json",
+    "ITHackathon/train/set_000707.json",
+    "ITHackathon/train/set_000709.json",
+    "ITHackathon/train/set_000713.json",
+    "ITHackathon/train/set_000714.json",
+    "ITHackathon/train/set_000721.json",
+    "ITHackathon/train/set_000724.json",
+    "ITHackathon/train/set_000729.json",
+    "ITHackathon/train/set_000734.json",
+    "ITHackathon/train/set_000735.json",
+    "ITHackathon/train/set_000742.json",
+    "ITHackathon/train/set_000744.json",
+    "ITHackathon/train/set_000745.json",
+    "ITHackathon/train/set_000746.json",
+    "ITHackathon/train/set_000751.json",
+    "ITHackathon/train/set_000753.json",
+    "ITHackathon/train/set_000755.json",
+    "ITHackathon/train/set_000769.json",
+    "ITHackathon/train/set_000775.json",
+    "ITHackathon/train/set_000776.json",
+    "ITHackathon/train/set_000778.json",
+    "ITHackathon/train/set_000783.json",
+    "ITHackathon/train/set_000790.json",
+    "ITHackathon/train/set_000796.json",
+    "ITHackathon/train/set_000802.json",
+    "ITHackathon/train/set_000805.json",
+    "ITHackathon/train/set_000811.json",
+    "ITHackathon/train/set_000823.json",
+    "ITHackathon/train/set_000827.json",
+    "ITHackathon/train/set_000829.json",
+    "ITHackathon/train/set_000833.json",
+    "ITHackathon/train/set_000835.json",
+    "ITHackathon/train/set_000840.json",
+    "ITHackathon/train/set_000842.json",
+    "ITHackathon/train/set_000843.json",
+    "ITHackathon/train/set_000847.json",
+    "ITHackathon/train/set_000851.json",
+    "ITHackathon/train/set_000853.json",
+    "ITHackathon/train/set_000858.json",
+    "ITHackathon/train/set_000859.json",
+    "ITHackathon/train/set_000864.json",
+    "ITHackathon/train/set_000866.json",
+    "ITHackathon/train/set_000868.json",
+    "ITHackathon/train/set_000870.json",
+    "ITHackathon/train/set_000873.json",
+    "ITHackathon/train/set_000877.json",
+    "ITHackathon/train/set_000878.json",
+    "ITHackathon/train/set_000883.json",
+    "ITHackathon/train/set_000887.json",
+    "ITHackathon/train/set_000907.json",
+    "ITHackathon/train/set_000909.json",
+    "ITHackathon/train/set_000910.json",
+    "ITHackathon/train/set_000922.json",
+    "ITHackathon/train/set_000924.json",
+    "ITHackathon/train/set_000936.json",
+    "ITHackathon/train/set_000937.json",
+    "ITHackathon/train/set_000943.json",
+    "ITHackathon/train/set_000944.json",
+    "ITHackathon/train/set_000947.json",
+    "ITHackathon/train/set_000949.json",
+    "ITHackathon/train/set_000951.json",
+    "ITHackathon/train/set_000953.json",
+    "ITHackathon/train/set_000955.json",
+    "ITHackathon/train/set_000956.json",
+    "ITHackathon/train/set_000957.json",
+    "ITHackathon/train/set_000959.json",
+    "ITHackathon/train/set_000964.json",
+    "ITHackathon/train/set_000970.json",
+    "ITHackathon/train/set_000977.json",
+    "ITHackathon/train/set_000981.json",
+    "ITHackathon/train/set_000982.json"
+  ],
+  "tuning_pool": [
+    "ITHackathon/train/set_000000.json",
+    "ITHackathon/train/set_000001.json",
+    "ITHackathon/train/set_000002.json",
+    "ITHackathon/train/set_000003.json",
+    "ITHackathon/train/set_000004.json",
+    "ITHackathon/train/set_000006.json",
+    "ITHackathon/train/set_000008.json",
+    "ITHackathon/train/set_000009.json",
+    "ITHackathon/train/set_000010.json",
+    "ITHackathon/train/set_000011.json",
+    "ITHackathon/train/set_000012.json",
+    "ITHackathon/train/set_000013.json",
+    "ITHackathon/train/set_000014.json",
+    "ITHackathon/train/set_000016.json",
+    "ITHackathon/train/set_000017.json",
+    "ITHackathon/train/set_000018.json",
+    "ITHackathon/train/set_000019.json",
+    "ITHackathon/train/set_000020.json",
+    "ITHackathon/train/set_000022.json",
+    "ITHackathon/train/set_000023.json",
+    "ITHackathon/train/set_000024.json",
+    "ITHackathon/train/set_000025.json",
+    "ITHackathon/train/set_000026.json",
+    "ITHackathon/train/set_000027.json",
+    "ITHackathon/train/set_000029.json",
+    "ITHackathon/train/set_000030.json",
+    "ITHackathon/train/set_000031.json",
+    "ITHackathon/train/set_000032.json",
+    "ITHackathon/train/set_000033.json",
+    "ITHackathon/train/set_000034.json",
+    "ITHackathon/train/set_000035.json",
+    "ITHackathon/train/set_000036.json",
+    "ITHackathon/train/set_000037.json",
+    "ITHackathon/train/set_000038.json",
+    "ITHackathon/train/set_000039.json",
+    "ITHackathon/train/set_000041.json",
+    "ITHackathon/train/set_000042.json",
+    "ITHackathon/train/set_000043.json",
+    "ITHackathon/train/set_000044.json",
+    "ITHackathon/train/set_000045.json",
+    "ITHackathon/train/set_000046.json",
+    "ITHackathon/train/set_000048.json",
+    "ITHackathon/train/set_000049.json",
+    "ITHackathon/train/set_000050.json",
+    "ITHackathon/train/set_000051.json",
+    "ITHackathon/train/set_000052.json",
+    "ITHackathon/train/set_000053.json",
+    "ITHackathon/train/set_000054.json",
+    "ITHackathon/train/set_000055.json",
+    "ITHackathon/train/set_000056.json",
+    "ITHackathon/train/set_000057.json",
+    "ITHackathon/train/set_000058.json",
+    "ITHackathon/train/set_000059.json",
+    "ITHackathon/train/set_000060.json",
+    "ITHackathon/train/set_000061.json",
+    "ITHackathon/train/set_000064.json",
+    "ITHackathon/train/set_000065.json",
+    "ITHackathon/train/set_000066.json",
+    "ITHackathon/train/set_000069.json",
+    "ITHackathon/train/set_000070.json",
+    "ITHackathon/train/set_000072.json",
+    "ITHackathon/train/set_000073.json",
+    "ITHackathon/train/set_000075.json",
+    "ITHackathon/train/set_000077.json",
+    "ITHackathon/train/set_000078.json",
+    "ITHackathon/train/set_000079.json",
+    "ITHackathon/train/set_000080.json",
+    "ITHackathon/train/set_000081.json",
+    "ITHackathon/train/set_000082.json",
+    "ITHackathon/train/set_000083.json",
+    "ITHackathon/train/set_000084.json",
+    "ITHackathon/train/set_000085.json",
+    "ITHackathon/train/set_000086.json",
+    "ITHackathon/train/set_000088.json",
+    "ITHackathon/train/set_000089.json",
+    "ITHackathon/train/set_000090.json",
+    "ITHackathon/train/set_000092.json",
+    "ITHackathon/train/set_000094.json",
+    "ITHackathon/train/set_000097.json",
+    "ITHackathon/train/set_000098.json",
+    "ITHackathon/train/set_000099.json",
+    "ITHackathon/train/set_000100.json",
+    "ITHackathon/train/set_000101.json",
+    "ITHackathon/train/set_000102.json",
+    "ITHackathon/train/set_000103.json",
+    "ITHackathon/train/set_000104.json",
+    "ITHackathon/train/set_000105.json",
+    "ITHackathon/train/set_000106.json",
+    "ITHackathon/train/set_000107.json",
+    "ITHackathon/train/set_000108.json",
+    "ITHackathon/train/set_000109.json",
+    "ITHackathon/train/set_000110.json",
+    "ITHackathon/train/set_000111.json",
+    "ITHackathon/train/set_000112.json",
+    "ITHackathon/train/set_000114.json",
+    "ITHackathon/train/set_000115.json",
+    "ITHackathon/train/set_000116.json",
+    "ITHackathon/train/set_000117.json",
+    "ITHackathon/train/set_000119.json",
+    "ITHackathon/train/set_000120.json",
+    "ITHackathon/train/set_000121.json",
+    "ITHackathon/train/set_000122.json",
+    "ITHackathon/train/set_000124.json",
+    "ITHackathon/train/set_000125.json",
+    "ITHackathon/train/set_000126.json",
+    "ITHackathon/train/set_000127.json",
+    "ITHackathon/train/set_000128.json",
+    "ITHackathon/train/set_000129.json",
+    "ITHackathon/train/set_000130.json",
+    "ITHackathon/train/set_000131.json",
+    "ITHackathon/train/set_000132.json",
+    "ITHackathon/train/set_000133.json",
+    "ITHackathon/train/set_000134.json",
+    "ITHackathon/train/set_000135.json",
+    "ITHackathon/train/set_000136.json",
+    "ITHackathon/train/set_000137.json",
+    "ITHackathon/train/set_000140.json",
+    "ITHackathon/train/set_000141.json",
+    "ITHackathon/train/set_000143.json",
+    "ITHackathon/train/set_000144.json",
+    "ITHackathon/train/set_000145.json",
+    "ITHackathon/train/set_000147.json",
+    "ITHackathon/train/set_000148.json",
+    "ITHackathon/train/set_000149.json",
+    "ITHackathon/train/set_000150.json",
+    "ITHackathon/train/set_000151.json",
+    "ITHackathon/train/set_000152.json",
+    "ITHackathon/train/set_000153.json",
+    "ITHackathon/train/set_000154.json",
+    "ITHackathon/train/set_000155.json",
+    "ITHackathon/train/set_000156.json",
+    "ITHackathon/train/set_000157.json",
+    "ITHackathon/train/set_000158.json",
+    "ITHackathon/train/set_000160.json",
+    "ITHackathon/train/set_000161.json",
+    "ITHackathon/train/set_000162.json",
+    "ITHackathon/train/set_000163.json",
+    "ITHackathon/train/set_000164.json",
+    "ITHackathon/train/set_000165.json",
+    "ITHackathon/train/set_000166.json",
+    "ITHackathon/train/set_000167.json",
+    "ITHackathon/train/set_000169.json",
+    "ITHackathon/train/set_000170.json",
+    "ITHackathon/train/set_000171.json",
+    "ITHackathon/train/set_000172.json",
+    "ITHackathon/train/set_000173.json",
+    "ITHackathon/train/set_000174.json",
+    "ITHackathon/train/set_000175.json",
+    "ITHackathon/train/set_000177.json",
+    "ITHackathon/train/set_000179.json",
+    "ITHackathon/train/set_000180.json",
+    "ITHackathon/train/set_000183.json",
+    "ITHackathon/train/set_000184.json",
+    "ITHackathon/train/set_000186.json",
+    "ITHackathon/train/set_000187.json",
+    "ITHackathon/train/set_000188.json",
+    "ITHackathon/train/set_000190.json",
+    "ITHackathon/train/set_000191.json",
+    "ITHackathon/train/set_000192.json",
+    "ITHackathon/train/set_000193.json",
+    "ITHackathon/train/set_000194.json",
+    "ITHackathon/train/set_000195.json",
+    "ITHackathon/train/set_000196.json",
+    "ITHackathon/train/set_000197.json",
+    "ITHackathon/train/set_000199.json",
+    "ITHackathon/train/set_000202.json",
+    "ITHackathon/train/set_000203.json",
+    "ITHackathon/train/set_000204.json",
+    "ITHackathon/train/set_000206.json",
+    "ITHackathon/train/set_000207.json",
+    "ITHackathon/train/set_000208.json",
+    "ITHackathon/train/set_000209.json",
+    "ITHackathon/train/set_000210.json",
+    "ITHackathon/train/set_000211.json",
+    "ITHackathon/train/set_000212.json",
+    "ITHackathon/train/set_000214.json",
+    "ITHackathon/train/set_000217.json",
+    "ITHackathon/train/set_000219.json",
+    "ITHackathon/train/set_000220.json",
+    "ITHackathon/train/set_000221.json",
+    "ITHackathon/train/set_000222.json",
+    "ITHackathon/train/set_000223.json",
+    "ITHackathon/train/set_000224.json",
+    "ITHackathon/train/set_000225.json",
+    "ITHackathon/train/set_000227.json",
+    "ITHackathon/train/set_000228.json",
+    "ITHackathon/train/set_000229.json",
+    "ITHackathon/train/set_000232.json",
+    "ITHackathon/train/set_000233.json",
+    "ITHackathon/train/set_000234.json",
+    "ITHackathon/train/set_000235.json",
+    "ITHackathon/train/set_000236.json",
+    "ITHackathon/train/set_000238.json",
+    "ITHackathon/train/set_000239.json",
+    "ITHackathon/train/set_000240.json",
+    "ITHackathon/train/set_000242.json",
+    "ITHackathon/train/set_000243.json",
+    "ITHackathon/train/set_000244.json",
+    "ITHackathon/train/set_000246.json",
+    "ITHackathon/train/set_000248.json",
+    "ITHackathon/train/set_000249.json",
+    "ITHackathon/train/set_000250.json",
+    "ITHackathon/train/set_000251.json",
+    "ITHackathon/train/set_000252.json",
+    "ITHackathon/train/set_000253.json",
+    "ITHackathon/train/set_000254.json",
+    "ITHackathon/train/set_000255.json",
+    "ITHackathon/train/set_000256.json",
+    "ITHackathon/train/set_000258.json",
+    "ITHackathon/train/set_000259.json",
+    "ITHackathon/train/set_000260.json",
+    "ITHackathon/train/set_000261.json",
+    "ITHackathon/train/set_000264.json",
+    "ITHackathon/train/set_000265.json",
+    "ITHackathon/train/set_000266.json",
+    "ITHackathon/train/set_000267.json",
+    "ITHackathon/train/set_000268.json",
+    "ITHackathon/train/set_000269.json",
+    "ITHackathon/train/set_000270.json",
+    "ITHackathon/train/set_000271.json",
+    "ITHackathon/train/set_000272.json",
+    "ITHackathon/train/set_000273.json",
+    "ITHackathon/train/set_000274.json",
+    "ITHackathon/train/set_000276.json",
+    "ITHackathon/train/set_000277.json",
+    "ITHackathon/train/set_000278.json",
+    "ITHackathon/train/set_000279.json",
+    "ITHackathon/train/set_000280.json",
+    "ITHackathon/train/set_000281.json",
+    "ITHackathon/train/set_000282.json",
+    "ITHackathon/train/set_000283.json",
+    "ITHackathon/train/set_000284.json",
+    "ITHackathon/train/set_000285.json",
+    "ITHackathon/train/set_000286.json",
+    "ITHackathon/train/set_000287.json",
+    "ITHackathon/train/set_000288.json",
+    "ITHackathon/train/set_000289.json",
+    "ITHackathon/train/set_000290.json",
+    "ITHackathon/train/set_000291.json",
+    "ITHackathon/train/set_000292.json",
+    "ITHackathon/train/set_000293.json",
+    "ITHackathon/train/set_000294.json",
+    "ITHackathon/train/set_000295.json",
+    "ITHackathon/train/set_000296.json",
+    "ITHackathon/train/set_000297.json",
+    "ITHackathon/train/set_000298.json",
+    "ITHackathon/train/set_000299.json",
+    "ITHackathon/train/set_000300.json",
+    "ITHackathon/train/set_000302.json",
+    "ITHackathon/train/set_000303.json",
+    "ITHackathon/train/set_000304.json",
+    "ITHackathon/train/set_000305.json",
+    "ITHackathon/train/set_000306.json",
+    "ITHackathon/train/set_000307.json",
+    "ITHackathon/train/set_000308.json",
+    "ITHackathon/train/set_000310.json",
+    "ITHackathon/train/set_000312.json",
+    "ITHackathon/train/set_000313.json",
+    "ITHackathon/train/set_000314.json",
+    "ITHackathon/train/set_000316.json",
+    "ITHackathon/train/set_000317.json",
+    "ITHackathon/train/set_000320.json",
+    "ITHackathon/train/set_000321.json",
+    "ITHackathon/train/set_000322.json",
+    "ITHackathon/train/set_000323.json",
+    "ITHackathon/train/set_000324.json",
+    "ITHackathon/train/set_000325.json",
+    "ITHackathon/train/set_000326.json",
+    "ITHackathon/train/set_000327.json",
+    "ITHackathon/train/set_000329.json",
+    "ITHackathon/train/set_000330.json",
+    "ITHackathon/train/set_000331.json",
+    "ITHackathon/train/set_000332.json",
+    "ITHackathon/train/set_000334.json",
+    "ITHackathon/train/set_000335.json",
+    "ITHackathon/train/set_000336.json",
+    "ITHackathon/train/set_000337.json",
+    "ITHackathon/train/set_000340.json",
+    "ITHackathon/train/set_000341.json",
+    "ITHackathon/train/set_000342.json",
+    "ITHackathon/train/set_000343.json",
+    "ITHackathon/train/set_000345.json",
+    "ITHackathon/train/set_000346.json",
+    "ITHackathon/train/set_000347.json",
+    "ITHackathon/train/set_000348.json",
+    "ITHackathon/train/set_000349.json",
+    "ITHackathon/train/set_000350.json",
+    "ITHackathon/train/set_000351.json",
+    "ITHackathon/train/set_000352.json",
+    "ITHackathon/train/set_000354.json",
+    "ITHackathon/train/set_000355.json",
+    "ITHackathon/train/set_000356.json",
+    "ITHackathon/train/set_000357.json",
+    "ITHackathon/train/set_000358.json",
+    "ITHackathon/train/set_000359.json",
+    "ITHackathon/train/set_000360.json",
+    "ITHackathon/train/set_000362.json",
+    "ITHackathon/train/set_000363.json",
+    "ITHackathon/train/set_000364.json",
+    "ITHackathon/train/set_000365.json",
+    "ITHackathon/train/set_000366.json",
+    "ITHackathon/train/set_000367.json",
+    "ITHackathon/train/set_000368.json",
+    "ITHackathon/train/set_000370.json",
+    "ITHackathon/train/set_000372.json",
+    "ITHackathon/train/set_000373.json",
+    "ITHackathon/train/set_000374.json",
+    "ITHackathon/train/set_000375.json",
+    "ITHackathon/train/set_000376.json",
+    "ITHackathon/train/set_000377.json",
+    "ITHackathon/train/set_000378.json",
+    "ITHackathon/train/set_000379.json",
+    "ITHackathon/train/set_000380.json",
+    "ITHackathon/train/set_000381.json",
+    "ITHackathon/train/set_000383.json",
+    "ITHackathon/train/set_000384.json",
+    "ITHackathon/train/set_000385.json",
+    "ITHackathon/train/set_000386.json",
+    "ITHackathon/train/set_000390.json",
+    "ITHackathon/train/set_000391.json",
+    "ITHackathon/train/set_000392.json",
+    "ITHackathon/train/set_000393.json",
+    "ITHackathon/train/set_000394.json",
+    "ITHackathon/train/set_000395.json",
+    "ITHackathon/train/set_000397.json",
+    "ITHackathon/train/set_000398.json",
+    "ITHackathon/train/set_000399.json",
+    "ITHackathon/train/set_000400.json",
+    "ITHackathon/train/set_000401.json",
+    "ITHackathon/train/set_000402.json",
+    "ITHackathon/train/set_000403.json",
+    "ITHackathon/train/set_000404.json",
+    "ITHackathon/train/set_000405.json",
+    "ITHackathon/train/set_000406.json",
+    "ITHackathon/train/set_000407.json",
+    "ITHackathon/train/set_000408.json",
+    "ITHackathon/train/set_000409.json",
+    "ITHackathon/train/set_000411.json",
+    "ITHackathon/train/set_000412.json",
+    "ITHackathon/train/set_000414.json",
+    "ITHackathon/train/set_000415.json",
+    "ITHackathon/train/set_000416.json",
+    "ITHackathon/train/set_000417.json",
+    "ITHackathon/train/set_000418.json",
+    "ITHackathon/train/set_000419.json",
+    "ITHackathon/train/set_000420.json",
+    "ITHackathon/train/set_000421.json",
+    "ITHackathon/train/set_000422.json",
+    "ITHackathon/train/set_000424.json",
+    "ITHackathon/train/set_000425.json",
+    "ITHackathon/train/set_000426.json",
+    "ITHackathon/train/set_000427.json",
+    "ITHackathon/train/set_000428.json",
+    "ITHackathon/train/set_000429.json",
+    "ITHackathon/train/set_000431.json",
+    "ITHackathon/train/set_000432.json",
+    "ITHackathon/train/set_000435.json",
+    "ITHackathon/train/set_000436.json",
+    "ITHackathon/train/set_000437.json",
+    "ITHackathon/train/set_000438.json",
+    "ITHackathon/train/set_000439.json",
+    "ITHackathon/train/set_000441.json",
+    "ITHackathon/train/set_000442.json",
+    "ITHackathon/train/set_000443.json",
+    "ITHackathon/train/set_000444.json",
+    "ITHackathon/train/set_000445.json",
+    "ITHackathon/train/set_000446.json",
+    "ITHackathon/train/set_000448.json",
+    "ITHackathon/train/set_000449.json",
+    "ITHackathon/train/set_000450.json",
+    "ITHackathon/train/set_000451.json",
+    "ITHackathon/train/set_000452.json",
+    "ITHackathon/train/set_000453.json",
+    "ITHackathon/train/set_000455.json",
+    "ITHackathon/train/set_000456.json",
+    "ITHackathon/train/set_000458.json",
+    "ITHackathon/train/set_000459.json",
+    "ITHackathon/train/set_000460.json",
+    "ITHackathon/train/set_000461.json",
+    "ITHackathon/train/set_000462.json",
+    "ITHackathon/train/set_000463.json",
+    "ITHackathon/train/set_000464.json",
+    "ITHackathon/train/set_000465.json",
+    "ITHackathon/train/set_000466.json",
+    "ITHackathon/train/set_000467.json",
+    "ITHackathon/train/set_000468.json",
+    "ITHackathon/train/set_000471.json",
+    "ITHackathon/train/set_000474.json",
+    "ITHackathon/train/set_000475.json",
+    "ITHackathon/train/set_000476.json",
+    "ITHackathon/train/set_000477.json",
+    "ITHackathon/train/set_000479.json",
+    "ITHackathon/train/set_000480.json",
+    "ITHackathon/train/set_000481.json",
+    "ITHackathon/train/set_000482.json",
+    "ITHackathon/train/set_000483.json",
+    "ITHackathon/train/set_000484.json",
+    "ITHackathon/train/set_000485.json",
+    "ITHackathon/train/set_000486.json",
+    "ITHackathon/train/set_000487.json",
+    "ITHackathon/train/set_000488.json",
+    "ITHackathon/train/set_000490.json",
+    "ITHackathon/train/set_000491.json",
+    "ITHackathon/train/set_000492.json",
+    "ITHackathon/train/set_000494.json",
+    "ITHackathon/train/set_000495.json",
+    "ITHackathon/train/set_000497.json",
+    "ITHackathon/train/set_000498.json",
+    "ITHackathon/train/set_000500.json",
+    "ITHackathon/train/set_000501.json",
+    "ITHackathon/train/set_000502.json",
+    "ITHackathon/train/set_000503.json",
+    "ITHackathon/train/set_000505.json",
+    "ITHackathon/train/set_000506.json",
+    "ITHackathon/train/set_000507.json",
+    "ITHackathon/train/set_000508.json",
+    "ITHackathon/train/set_000509.json",
+    "ITHackathon/train/set_000511.json",
+    "ITHackathon/train/set_000514.json",
+    "ITHackathon/train/set_000515.json",
+    "ITHackathon/train/set_000516.json",
+    "ITHackathon/train/set_000517.json",
+    "ITHackathon/train/set_000518.json",
+    "ITHackathon/train/set_000519.json",
+    "ITHackathon/train/set_000520.json",
+    "ITHackathon/train/set_000521.json",
+    "ITHackathon/train/set_000522.json",
+    "ITHackathon/train/set_000524.json",
+    "ITHackathon/train/set_000525.json",
+    "ITHackathon/train/set_000526.json",
+    "ITHackathon/train/set_000527.json",
+    "ITHackathon/train/set_000529.json",
+    "ITHackathon/train/set_000531.json",
+    "ITHackathon/train/set_000532.json",
+    "ITHackathon/train/set_000533.json",
+    "ITHackathon/train/set_000534.json",
+    "ITHackathon/train/set_000537.json",
+    "ITHackathon/train/set_000538.json",
+    "ITHackathon/train/set_000539.json",
+    "ITHackathon/train/set_000540.json",
+    "ITHackathon/train/set_000541.json",
+    "ITHackathon/train/set_000542.json",
+    "ITHackathon/train/set_000543.json",
+    "ITHackathon/train/set_000545.json",
+    "ITHackathon/train/set_000548.json",
+    "ITHackathon/train/set_000549.json",
+    "ITHackathon/train/set_000550.json",
+    "ITHackathon/train/set_000551.json",
+    "ITHackathon/train/set_000553.json",
+    "ITHackathon/train/set_000554.json",
+    "ITHackathon/train/set_000555.json",
+    "ITHackathon/train/set_000556.json",
+    "ITHackathon/train/set_000557.json",
+    "ITHackathon/train/set_000559.json",
+    "ITHackathon/train/set_000560.json",
+    "ITHackathon/train/set_000561.json",
+    "ITHackathon/train/set_000562.json",
+    "ITHackathon/train/set_000563.json",
+    "ITHackathon/train/set_000565.json",
+    "ITHackathon/train/set_000566.json",
+    "ITHackathon/train/set_000567.json",
+    "ITHackathon/train/set_000568.json",
+    "ITHackathon/train/set_000569.json",
+    "ITHackathon/train/set_000570.json",
+    "ITHackathon/train/set_000571.json",
+    "ITHackathon/train/set_000572.json",
+    "ITHackathon/train/set_000573.json",
+    "ITHackathon/train/set_000574.json",
+    "ITHackathon/train/set_000575.json",
+    "ITHackathon/train/set_000576.json",
+    "ITHackathon/train/set_000577.json",
+    "ITHackathon/train/set_000579.json",
+    "ITHackathon/train/set_000580.json",
+    "ITHackathon/train/set_000581.json",
+    "ITHackathon/train/set_000582.json",
+    "ITHackathon/train/set_000583.json",
+    "ITHackathon/train/set_000584.json",
+    "ITHackathon/train/set_000585.json",
+    "ITHackathon/train/set_000586.json",
+    "ITHackathon/train/set_000587.json",
+    "ITHackathon/train/set_000591.json",
+    "ITHackathon/train/set_000592.json",
+    "ITHackathon/train/set_000593.json",
+    "ITHackathon/train/set_000594.json",
+    "ITHackathon/train/set_000595.json",
+    "ITHackathon/train/set_000596.json",
+    "ITHackathon/train/set_000597.json",
+    "ITHackathon/train/set_000598.json",
+    "ITHackathon/train/set_000599.json",
+    "ITHackathon/train/set_000600.json",
+    "ITHackathon/train/set_000601.json",
+    "ITHackathon/train/set_000602.json",
+    "ITHackathon/train/set_000603.json",
+    "ITHackathon/train/set_000604.json",
+    "ITHackathon/train/set_000605.json",
+    "ITHackathon/train/set_000607.json",
+    "ITHackathon/train/set_000608.json",
+    "ITHackathon/train/set_000609.json",
+    "ITHackathon/train/set_000610.json",
+    "ITHackathon/train/set_000611.json",
+    "ITHackathon/train/set_000612.json",
+    "ITHackathon/train/set_000613.json",
+    "ITHackathon/train/set_000614.json",
+    "ITHackathon/train/set_000615.json",
+    "ITHackathon/train/set_000616.json",
+    "ITHackathon/train/set_000617.json",
+    "ITHackathon/train/set_000619.json",
+    "ITHackathon/train/set_000620.json",
+    "ITHackathon/train/set_000623.json",
+    "ITHackathon/train/set_000624.json",
+    "ITHackathon/train/set_000625.json",
+    "ITHackathon/train/set_000626.json",
+    "ITHackathon/train/set_000627.json",
+    "ITHackathon/train/set_000628.json",
+    "ITHackathon/train/set_000629.json",
+    "ITHackathon/train/set_000630.json",
+    "ITHackathon/train/set_000631.json",
+    "ITHackathon/train/set_000632.json",
+    "ITHackathon/train/set_000633.json",
+    "ITHackathon/train/set_000635.json",
+    "ITHackathon/train/set_000637.json",
+    "ITHackathon/train/set_000638.json",
+    "ITHackathon/train/set_000639.json",
+    "ITHackathon/train/set_000642.json",
+    "ITHackathon/train/set_000643.json",
+    "ITHackathon/train/set_000644.json",
+    "ITHackathon/train/set_000645.json",
+    "ITHackathon/train/set_000647.json",
+    "ITHackathon/train/set_000649.json",
+    "ITHackathon/train/set_000650.json",
+    "ITHackathon/train/set_000651.json",
+    "ITHackathon/train/set_000652.json",
+    "ITHackathon/train/set_000653.json",
+    "ITHackathon/train/set_000654.json",
+    "ITHackathon/train/set_000655.json",
+    "ITHackathon/train/set_000656.json",
+    "ITHackathon/train/set_000658.json",
+    "ITHackathon/train/set_000659.json",
+    "ITHackathon/train/set_000660.json",
+    "ITHackathon/train/set_000661.json",
+    "ITHackathon/train/set_000662.json",
+    "ITHackathon/train/set_000663.json",
+    "ITHackathon/train/set_000664.json",
+    "ITHackathon/train/set_000665.json",
+    "ITHackathon/train/set_000666.json",
+    "ITHackathon/train/set_000667.json",
+    "ITHackathon/train/set_000668.json",
+    "ITHackathon/train/set_000669.json",
+    "ITHackathon/train/set_000670.json",
+    "ITHackathon/train/set_000671.json",
+    "ITHackathon/train/set_000672.json",
+    "ITHackathon/train/set_000673.json",
+    "ITHackathon/train/set_000675.json",
+    "ITHackathon/train/set_000676.json",
+    "ITHackathon/train/set_000677.json",
+    "ITHackathon/train/set_000679.json",
+    "ITHackathon/train/set_000680.json",
+    "ITHackathon/train/set_000681.json",
+    "ITHackathon/train/set_000682.json",
+    "ITHackathon/train/set_000684.json",
+    "ITHackathon/train/set_000687.json",
+    "ITHackathon/train/set_000688.json",
+    "ITHackathon/train/set_000690.json",
+    "ITHackathon/train/set_000691.json",
+    "ITHackathon/train/set_000692.json",
+    "ITHackathon/train/set_000694.json",
+    "ITHackathon/train/set_000695.json",
+    "ITHackathon/train/set_000696.json",
+    "ITHackathon/train/set_000697.json",
+    "ITHackathon/train/set_000698.json",
+    "ITHackathon/train/set_000699.json",
+    "ITHackathon/train/set_000700.json",
+    "ITHackathon/train/set_000701.json",
+    "ITHackathon/train/set_000703.json",
+    "ITHackathon/train/set_000704.json",
+    "ITHackathon/train/set_000705.json",
+    "ITHackathon/train/set_000706.json",
+    "ITHackathon/train/set_000708.json",
+    "ITHackathon/train/set_000710.json",
+    "ITHackathon/train/set_000711.json",
+    "ITHackathon/train/set_000712.json",
+    "ITHackathon/train/set_000715.json",
+    "ITHackathon/train/set_000716.json",
+    "ITHackathon/train/set_000717.json",
+    "ITHackathon/train/set_000718.json",
+    "ITHackathon/train/set_000719.json",
+    "ITHackathon/train/set_000720.json",
+    "ITHackathon/train/set_000722.json",
+    "ITHackathon/train/set_000723.json",
+    "ITHackathon/train/set_000725.json",
+    "ITHackathon/train/set_000726.json",
+    "ITHackathon/train/set_000727.json",
+    "ITHackathon/train/set_000728.json",
+    "ITHackathon/train/set_000730.json",
+    "ITHackathon/train/set_000731.json",
+    "ITHackathon/train/set_000732.json",
+    "ITHackathon/train/set_000733.json",
+    "ITHackathon/train/set_000736.json",
+    "ITHackathon/train/set_000737.json",
+    "ITHackathon/train/set_000738.json",
+    "ITHackathon/train/set_000739.json",
+    "ITHackathon/train/set_000740.json",
+    "ITHackathon/train/set_000741.json",
+    "ITHackathon/train/set_000743.json",
+    "ITHackathon/train/set_000747.json",
+    "ITHackathon/train/set_000748.json",
+    "ITHackathon/train/set_000749.json",
+    "ITHackathon/train/set_000750.json",
+    "ITHackathon/train/set_000752.json",
+    "ITHackathon/train/set_000754.json",
+    "ITHackathon/train/set_000756.json",
+    "ITHackathon/train/set_000757.json",
+    "ITHackathon/train/set_000758.json",
+    "ITHackathon/train/set_000759.json",
+    "ITHackathon/train/set_000760.json",
+    "ITHackathon/train/set_000761.json",
+    "ITHackathon/train/set_000762.json",
+    "ITHackathon/train/set_000763.json",
+    "ITHackathon/train/set_000764.json",
+    "ITHackathon/train/set_000765.json",
+    "ITHackathon/train/set_000766.json",
+    "ITHackathon/train/set_000767.json",
+    "ITHackathon/train/set_000768.json",
+    "ITHackathon/train/set_000770.json",
+    "ITHackathon/train/set_000771.json",
+    "ITHackathon/train/set_000772.json",
+    "ITHackathon/train/set_000773.json",
+    "ITHackathon/train/set_000774.json",
+    "ITHackathon/train/set_000777.json",
+    "ITHackathon/train/set_000779.json",
+    "ITHackathon/train/set_000780.json",
+    "ITHackathon/train/set_000781.json",
+    "ITHackathon/train/set_000782.json",
+    "ITHackathon/train/set_000784.json",
+    "ITHackathon/train/set_000785.json",
+    "ITHackathon/train/set_000786.json",
+    "ITHackathon/train/set_000787.json",
+    "ITHackathon/train/set_000788.json",
+    "ITHackathon/train/set_000789.json",
+    "ITHackathon/train/set_000791.json",
+    "ITHackathon/train/set_000792.json",
+    "ITHackathon/train/set_000793.json",
+    "ITHackathon/train/set_000794.json",
+    "ITHackathon/train/set_000795.json",
+    "ITHackathon/train/set_000797.json",
+    "ITHackathon/train/set_000798.json",
+    "ITHackathon/train/set_000799.json",
+    "ITHackathon/train/set_000800.json",
+    "ITHackathon/train/set_000801.json",
+    "ITHackathon/train/set_000803.json",
+    "ITHackathon/train/set_000804.json",
+    "ITHackathon/train/set_000806.json",
+    "ITHackathon/train/set_000807.json",
+    "ITHackathon/train/set_000808.json",
+    "ITHackathon/train/set_000809.json",
+    "ITHackathon/train/set_000810.json",
+    "ITHackathon/train/set_000812.json",
+    "ITHackathon/train/set_000813.json",
+    "ITHackathon/train/set_000814.json",
+    "ITHackathon/train/set_000815.json",
+    "ITHackathon/train/set_000816.json",
+    "ITHackathon/train/set_000817.json",
+    "ITHackathon/train/set_000818.json",
+    "ITHackathon/train/set_000819.json",
+    "ITHackathon/train/set_000820.json",
+    "ITHackathon/train/set_000821.json",
+    "ITHackathon/train/set_000822.json",
+    "ITHackathon/train/set_000824.json",
+    "ITHackathon/train/set_000825.json",
+    "ITHackathon/train/set_000826.json",
+    "ITHackathon/train/set_000828.json",
+    "ITHackathon/train/set_000830.json",
+    "ITHackathon/train/set_000831.json",
+    "ITHackathon/train/set_000832.json",
+    "ITHackathon/train/set_000834.json",
+    "ITHackathon/train/set_000836.json",
+    "ITHackathon/train/set_000837.json",
+    "ITHackathon/train/set_000838.json",
+    "ITHackathon/train/set_000839.json",
+    "ITHackathon/train/set_000841.json",
+    "ITHackathon/train/set_000844.json",
+    "ITHackathon/train/set_000845.json",
+    "ITHackathon/train/set_000846.json",
+    "ITHackathon/train/set_000848.json",
+    "ITHackathon/train/set_000849.json",
+    "ITHackathon/train/set_000850.json",
+    "ITHackathon/train/set_000852.json",
+    "ITHackathon/train/set_000854.json",
+    "ITHackathon/train/set_000855.json",
+    "ITHackathon/train/set_000856.json",
+    "ITHackathon/train/set_000857.json",
+    "ITHackathon/train/set_000860.json",
+    "ITHackathon/train/set_000861.json",
+    "ITHackathon/train/set_000862.json",
+    "ITHackathon/train/set_000863.json",
+    "ITHackathon/train/set_000865.json",
+    "ITHackathon/train/set_000867.json",
+    "ITHackathon/train/set_000869.json",
+    "ITHackathon/train/set_000871.json",
+    "ITHackathon/train/set_000872.json",
+    "ITHackathon/train/set_000874.json",
+    "ITHackathon/train/set_000875.json",
+    "ITHackathon/train/set_000876.json",
+    "ITHackathon/train/set_000879.json",
+    "ITHackathon/train/set_000880.json",
+    "ITHackathon/train/set_000881.json",
+    "ITHackathon/train/set_000882.json",
+    "ITHackathon/train/set_000884.json",
+    "ITHackathon/train/set_000885.json",
+    "ITHackathon/train/set_000886.json",
+    "ITHackathon/train/set_000888.json",
+    "ITHackathon/train/set_000889.json",
+    "ITHackathon/train/set_000890.json",
+    "ITHackathon/train/set_000891.json",
+    "ITHackathon/train/set_000892.json",
+    "ITHackathon/train/set_000893.json",
+    "ITHackathon/train/set_000894.json",
+    "ITHackathon/train/set_000895.json",
+    "ITHackathon/train/set_000896.json",
+    "ITHackathon/train/set_000897.json",
+    "ITHackathon/train/set_000898.json",
+    "ITHackathon/train/set_000899.json",
+    "ITHackathon/train/set_000900.json",
+    "ITHackathon/train/set_000901.json",
+    "ITHackathon/train/set_000902.json",
+    "ITHackathon/train/set_000903.json",
+    "ITHackathon/train/set_000904.json",
+    "ITHackathon/train/set_000905.json",
+    "ITHackathon/train/set_000906.json",
+    "ITHackathon/train/set_000908.json",
+    "ITHackathon/train/set_000911.json",
+    "ITHackathon/train/set_000912.json",
+    "ITHackathon/train/set_000913.json",
+    "ITHackathon/train/set_000914.json",
+    "ITHackathon/train/set_000915.json",
+    "ITHackathon/train/set_000916.json",
+    "ITHackathon/train/set_000917.json",
+    "ITHackathon/train/set_000918.json",
+    "ITHackathon/train/set_000919.json",
+    "ITHackathon/train/set_000920.json",
+    "ITHackathon/train/set_000921.json",
+    "ITHackathon/train/set_000923.json",
+    "ITHackathon/train/set_000925.json",
+    "ITHackathon/train/set_000926.json",
+    "ITHackathon/train/set_000927.json",
+    "ITHackathon/train/set_000928.json",
+    "ITHackathon/train/set_000929.json",
+    "ITHackathon/train/set_000930.json",
+    "ITHackathon/train/set_000931.json",
+    "ITHackathon/train/set_000932.json",
+    "ITHackathon/train/set_000933.json",
+    "ITHackathon/train/set_000934.json",
+    "ITHackathon/train/set_000935.json",
+    "ITHackathon/train/set_000938.json",
+    "ITHackathon/train/set_000939.json",
+    "ITHackathon/train/set_000940.json",
+    "ITHackathon/train/set_000941.json",
+    "ITHackathon/train/set_000942.json",
+    "ITHackathon/train/set_000945.json",
+    "ITHackathon/train/set_000946.json",
+    "ITHackathon/train/set_000948.json",
+    "ITHackathon/train/set_000950.json",
+    "ITHackathon/train/set_000952.json",
+    "ITHackathon/train/set_000954.json",
+    "ITHackathon/train/set_000958.json",
+    "ITHackathon/train/set_000960.json",
+    "ITHackathon/train/set_000961.json",
+    "ITHackathon/train/set_000962.json",
+    "ITHackathon/train/set_000963.json",
+    "ITHackathon/train/set_000965.json",
+    "ITHackathon/train/set_000966.json",
+    "ITHackathon/train/set_000967.json",
+    "ITHackathon/train/set_000968.json",
+    "ITHackathon/train/set_000969.json",
+    "ITHackathon/train/set_000971.json",
+    "ITHackathon/train/set_000972.json",
+    "ITHackathon/train/set_000973.json",
+    "ITHackathon/train/set_000974.json",
+    "ITHackathon/train/set_000975.json",
+    "ITHackathon/train/set_000976.json",
+    "ITHackathon/train/set_000978.json",
+    "ITHackathon/train/set_000979.json",
+    "ITHackathon/train/set_000980.json",
+    "ITHackathon/train/set_000983.json",
+    "ITHackathon/train/set_000984.json",
+    "ITHackathon/train/set_000985.json",
+    "ITHackathon/train/set_000986.json",
+    "ITHackathon/train/set_000987.json",
+    "ITHackathon/train/set_000988.json",
+    "ITHackathon/train/set_000989.json",
+    "ITHackathon/train/set_000990.json",
+    "ITHackathon/train/set_000991.json",
+    "ITHackathon/train/set_000992.json",
+    "ITHackathon/train/set_000993.json",
+    "ITHackathon/train/set_000994.json",
+    "ITHackathon/train/set_000995.json",
+    "ITHackathon/train/set_000996.json",
+    "ITHackathon/train/set_000997.json",
+    "ITHackathon/train/set_000998.json",
+    "ITHackathon/train/set_000999.json"
+  ],
+  "rung1": [
+    "ITHackathon/train/set_000351.json",
+    "ITHackathon/train/set_000404.json",
+    "ITHackathon/train/set_000871.json",
+    "ITHackathon/train/set_000000.json",
+    "ITHackathon/train/set_000920.json",
+    "ITHackathon/train/set_000605.json",
+    "ITHackathon/train/set_000025.json",
+    "ITHackathon/train/set_000210.json",
+    "ITHackathon/train/set_000567.json",
+    "ITHackathon/train/set_000402.json",
+    "ITHackathon/train/set_000219.json",
+    "ITHackathon/train/set_000397.json",
+    "ITHackathon/train/set_000208.json",
+    "ITHackathon/train/set_000135.json",
+    "ITHackathon/train/set_000286.json",
+    "ITHackathon/train/set_000837.json",
+    "ITHackathon/train/set_000863.json",
+    "ITHackathon/train/set_000171.json",
+    "ITHackathon/train/set_000660.json",
+    "ITHackathon/train/set_000364.json"
+  ],
+  "rung2": [
+    "ITHackathon/train/set_000351.json",
+    "ITHackathon/train/set_000404.json",
+    "ITHackathon/train/set_000871.json",
+    "ITHackathon/train/set_000000.json",
+    "ITHackathon/train/set_000920.json",
+    "ITHackathon/train/set_000605.json",
+    "ITHackathon/train/set_000025.json",
+    "ITHackathon/train/set_000210.json",
+    "ITHackathon/train/set_000567.json",
+    "ITHackathon/train/set_000402.json",
+    "ITHackathon/train/set_000219.json",
+    "ITHackathon/train/set_000397.json",
+    "ITHackathon/train/set_000208.json",
+    "ITHackathon/train/set_000135.json",
+    "ITHackathon/train/set_000286.json",
+    "ITHackathon/train/set_000837.json",
+    "ITHackathon/train/set_000863.json",
+    "ITHackathon/train/set_000171.json",
+    "ITHackathon/train/set_000660.json",
+    "ITHackathon/train/set_000364.json",
+    "ITHackathon/train/set_000644.json",
+    "ITHackathon/train/set_000072.json",
+    "ITHackathon/train/set_000760.json",
+    "ITHackathon/train/set_000700.json",
+    "ITHackathon/train/set_000527.json",
+    "ITHackathon/train/set_000329.json",
+    "ITHackathon/train/set_000856.json",
+    "ITHackathon/train/set_000474.json",
+    "ITHackathon/train/set_000035.json",
+    "ITHackathon/train/set_000701.json",
+    "ITHackathon/train/set_000574.json",
+    "ITHackathon/train/set_000280.json",
+    "ITHackathon/train/set_000733.json",
+    "ITHackathon/train/set_000023.json",
+    "ITHackathon/train/set_000973.json",
+    "ITHackathon/train/set_000421.json",
+    "ITHackathon/train/set_000533.json",
+    "ITHackathon/train/set_000846.json",
+    "ITHackathon/train/set_000018.json",
+    "ITHackathon/train/set_000016.json",
+    "ITHackathon/train/set_000084.json",
+    "ITHackathon/train/set_000099.json",
+    "ITHackathon/train/set_000738.json",
+    "ITHackathon/train/set_000152.json",
+    "ITHackathon/train/set_000561.json",
+    "ITHackathon/train/set_000798.json",
+    "ITHackathon/train/set_000509.json",
+    "ITHackathon/train/set_000053.json",
+    "ITHackathon/train/set_000455.json",
+    "ITHackathon/train/set_000169.json",
+    "ITHackathon/train/set_000655.json",
+    "ITHackathon/train/set_000132.json",
+    "ITHackathon/train/set_000173.json",
+    "ITHackathon/train/set_000850.json",
+    "ITHackathon/train/set_000659.json",
+    "ITHackathon/train/set_000212.json",
+    "ITHackathon/train/set_000855.json",
+    "ITHackathon/train/set_000248.json",
+    "ITHackathon/train/set_000559.json",
+    "ITHackathon/train/set_000580.json"
+  ],
+  "rung3": [
+    "ITHackathon/train/set_000351.json",
+    "ITHackathon/train/set_000404.json",
+    "ITHackathon/train/set_000871.json",
+    "ITHackathon/train/set_000000.json",
+    "ITHackathon/train/set_000920.json",
+    "ITHackathon/train/set_000605.json",
+    "ITHackathon/train/set_000025.json",
+    "ITHackathon/train/set_000210.json",
+    "ITHackathon/train/set_000567.json",
+    "ITHackathon/train/set_000402.json",
+    "ITHackathon/train/set_000219.json",
+    "ITHackathon/train/set_000397.json",
+    "ITHackathon/train/set_000208.json",
+    "ITHackathon/train/set_000135.json",
+    "ITHackathon/train/set_000286.json",
+    "ITHackathon/train/set_000837.json",
+    "ITHackathon/train/set_000863.json",
+    "ITHackathon/train/set_000171.json",
+    "ITHackathon/train/set_000660.json",
+    "ITHackathon/train/set_000364.json",
+    "ITHackathon/train/set_000644.json",
+    "ITHackathon/train/set_000072.json",
+    "ITHackathon/train/set_000760.json",
+    "ITHackathon/train/set_000700.json",
+    "ITHackathon/train/set_000527.json",
+    "ITHackathon/train/set_000329.json",
+    "ITHackathon/train/set_000856.json",
+    "ITHackathon/train/set_000474.json",
+    "ITHackathon/train/set_000035.json",
+    "ITHackathon/train/set_000701.json",
+    "ITHackathon/train/set_000574.json",
+    "ITHackathon/train/set_000280.json",
+    "ITHackathon/train/set_000733.json",
+    "ITHackathon/train/set_000023.json",
+    "ITHackathon/train/set_000973.json",
+    "ITHackathon/train/set_000421.json",
+    "ITHackathon/train/set_000533.json",
+    "ITHackathon/train/set_000846.json",
+    "ITHackathon/train/set_000018.json",
+    "ITHackathon/train/set_000016.json",
+    "ITHackathon/train/set_000084.json",
+    "ITHackathon/train/set_000099.json",
+    "ITHackathon/train/set_000738.json",
+    "ITHackathon/train/set_000152.json",
+    "ITHackathon/train/set_000561.json",
+    "ITHackathon/train/set_000798.json",
+    "ITHackathon/train/set_000509.json",
+    "ITHackathon/train/set_000053.json",
+    "ITHackathon/train/set_000455.json",
+    "ITHackathon/train/set_000169.json",
+    "ITHackathon/train/set_000655.json",
+    "ITHackathon/train/set_000132.json",
+    "ITHackathon/train/set_000173.json",
+    "ITHackathon/train/set_000850.json",
+    "ITHackathon/train/set_000659.json",
+    "ITHackathon/train/set_000212.json",
+    "ITHackathon/train/set_000855.json",
+    "ITHackathon/train/set_000248.json",
+    "ITHackathon/train/set_000559.json",
+    "ITHackathon/train/set_000580.json",
+    "ITHackathon/train/set_000425.json",
+    "ITHackathon/train/set_000194.json",
+    "ITHackathon/train/set_000730.json",
+    "ITHackathon/train/set_000217.json",
+    "ITHackathon/train/set_000376.json",
+    "ITHackathon/train/set_000675.json",
+    "ITHackathon/train/set_000395.json",
+    "ITHackathon/train/set_000529.json",
+    "ITHackathon/train/set_000624.json",
+    "ITHackathon/train/set_000804.json",
+    "ITHackathon/train/set_000009.json",
+    "ITHackathon/train/set_000872.json",
+    "ITHackathon/train/set_000704.json",
+    "ITHackathon/train/set_000782.json",
+    "ITHackathon/train/set_000158.json",
+    "ITHackathon/train/set_000403.json",
+    "ITHackathon/train/set_000543.json",
+    "ITHackathon/train/set_000617.json",
+    "ITHackathon/train/set_000442.json",
+    "ITHackathon/train/set_000269.json",
+    "ITHackathon/train/set_000966.json",
+    "ITHackathon/train/set_000482.json",
+    "ITHackathon/train/set_000117.json",
+    "ITHackathon/train/set_000890.json",
+    "ITHackathon/train/set_000961.json",
+    "ITHackathon/train/set_000925.json",
+    "ITHackathon/train/set_000448.json",
+    "ITHackathon/train/set_000324.json",
+    "ITHackathon/train/set_000861.json",
+    "ITHackathon/train/set_000817.json",
+    "ITHackathon/train/set_000349.json",
+    "ITHackathon/train/set_000391.json",
+    "ITHackathon/train/set_000032.json",
+    "ITHackathon/train/set_000838.json",
+    "ITHackathon/train/set_000417.json",
+    "ITHackathon/train/set_000828.json",
+    "ITHackathon/train/set_000800.json",
+    "ITHackathon/train/set_000302.json",
+    "ITHackathon/train/set_000695.json",
+    "ITHackathon/train/set_000773.json",
+    "ITHackathon/train/set_000193.json",
+    "ITHackathon/train/set_000614.json",
+    "ITHackathon/train/set_000345.json",
+    "ITHackathon/train/set_000627.json",
+    "ITHackathon/train/set_000609.json",
+    "ITHackathon/train/set_000524.json",
+    "ITHackathon/train/set_000475.json",
+    "ITHackathon/train/set_000479.json",
+    "ITHackathon/train/set_000939.json",
+    "ITHackathon/train/set_000330.json",
+    "ITHackathon/train/set_000195.json",
+    "ITHackathon/train/set_000020.json",
+    "ITHackathon/train/set_000626.json",
+    "ITHackathon/train/set_000824.json",
+    "ITHackathon/train/set_000774.json",
+    "ITHackathon/train/set_000054.json",
+    "ITHackathon/train/set_000597.json",
+    "ITHackathon/train/set_000638.json",
+    "ITHackathon/train/set_000155.json",
+    "ITHackathon/train/set_000565.json",
+    "ITHackathon/train/set_000616.json",
+    "ITHackathon/train/set_000737.json",
+    "ITHackathon/train/set_000608.json",
+    "ITHackathon/train/set_000143.json",
+    "ITHackathon/train/set_000712.json",
+    "ITHackathon/train/set_000687.json",
+    "ITHackathon/train/set_000089.json",
+    "ITHackathon/train/set_000325.json",
+    "ITHackathon/train/set_000407.json",
+    "ITHackathon/train/set_000211.json",
+    "ITHackathon/train/set_000726.json",
+    "ITHackathon/train/set_000839.json",
+    "ITHackathon/train/set_000305.json",
+    "ITHackathon/train/set_000500.json",
+    "ITHackathon/train/set_000927.json",
+    "ITHackathon/train/set_000285.json",
+    "ITHackathon/train/set_000227.json",
+    "ITHackathon/train/set_000508.json",
+    "ITHackathon/train/set_000901.json",
+    "ITHackathon/train/set_000914.json",
+    "ITHackathon/train/set_000894.json",
+    "ITHackathon/train/set_000708.json",
+    "ITHackathon/train/set_000461.json",
+    "ITHackathon/train/set_000995.json",
+    "ITHackathon/train/set_000157.json",
+    "ITHackathon/train/set_000438.json",
+    "ITHackathon/train/set_000548.json",
+    "ITHackathon/train/set_000625.json",
+    "ITHackathon/train/set_000539.json",
+    "ITHackathon/train/set_000808.json",
+    "ITHackathon/train/set_000278.json",
+    "ITHackathon/train/set_000273.json",
+    "ITHackathon/train/set_000899.json",
+    "ITHackathon/train/set_000849.json",
+    "ITHackathon/train/set_000990.json",
+    "ITHackathon/train/set_000110.json",
+    "ITHackathon/train/set_000809.json",
+    "ITHackathon/train/set_000934.json",
+    "ITHackathon/train/set_000094.json",
+    "ITHackathon/train/set_000150.json",
+    "ITHackathon/train/set_000791.json",
+    "ITHackathon/train/set_000747.json",
+    "ITHackathon/train/set_000718.json",
+    "ITHackathon/train/set_000256.json",
+    "ITHackathon/train/set_000538.json",
+    "ITHackathon/train/set_000011.json",
+    "ITHackathon/train/set_000077.json",
+    "ITHackathon/train/set_000350.json",
+    "ITHackathon/train/set_000915.json",
+    "ITHackathon/train/set_000222.json",
+    "ITHackathon/train/set_000929.json",
+    "ITHackathon/train/set_000684.json",
+    "ITHackathon/train/set_000004.json",
+    "ITHackathon/train/set_000362.json",
+    "ITHackathon/train/set_000958.json",
+    "ITHackathon/train/set_000670.json",
+    "ITHackathon/train/set_000052.json",
+    "ITHackathon/train/set_000978.json",
+    "ITHackathon/train/set_000083.json",
+    "ITHackathon/train/set_000476.json"
+  ],
+  "strata_counts": {
+    "all": {
+      "s0_0": 179,
+      "s0_1": 110,
+      "s0_2": 45,
+      "s1_0": 127,
+      "s1_1": 145,
+      "s1_2": 113,
+      "s2_0": 28,
+      "s2_1": 78,
+      "s2_2": 175
+    },
+    "held_out": {
+      "s0_0": 36,
+      "s0_1": 22,
+      "s0_2": 9,
+      "s1_0": 25,
+      "s1_1": 29,
+      "s1_2": 23,
+      "s2_0": 5,
+      "s2_1": 16,
+      "s2_2": 35
+    },
+    "rung1": {
+      "s0_0": 4,
+      "s0_1": 2,
+      "s0_2": 1,
+      "s1_0": 2,
+      "s1_1": 3,
+      "s1_2": 2,
+      "s2_0": 1,
+      "s2_1": 2,
+      "s2_2": 3
+    },
+    "rung2": {
+      "s0_0": 11,
+      "s0_1": 6,
+      "s0_2": 3,
+      "s1_0": 7,
+      "s1_1": 9,
+      "s1_2": 7,
+      "s2_0": 2,
+      "s2_1": 5,
+      "s2_2": 10
+    },
+    "rung3": {
+      "s0_0": 33,
+      "s0_1": 19,
+      "s0_2": 8,
+      "s1_0": 23,
+      "s1_1": 26,
+      "s1_2": 21,
+      "s2_0": 5,
+      "s2_1": 14,
+      "s2_2": 31
+    }
+  },
+  "files": {
+    "ITHackathon/train/set_000000.json": {
+      "piece_count": 12,
+      "total_set_area": 250928.3108685,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000001.json": {
+      "piece_count": 19,
+      "total_set_area": 319665.0581265,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000002.json": {
+      "piece_count": 26,
+      "total_set_area": 280411.767485,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000003.json": {
+      "piece_count": 25,
+      "total_set_area": 438083.5939105,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000004.json": {
+      "piece_count": 30,
+      "total_set_area": 519344.57994200004,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000005.json": {
+      "piece_count": 13,
+      "total_set_area": 343130.01602850005,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000006.json": {
+      "piece_count": 14,
+      "total_set_area": 446568.3683655,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000007.json": {
+      "piece_count": 21,
+      "total_set_area": 489519.21385049995,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000008.json": {
+      "piece_count": 32,
+      "total_set_area": 685001.7875155,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000009.json": {
+      "piece_count": 17,
+      "total_set_area": 282806.14673549996,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000010.json": {
+      "piece_count": 21,
+      "total_set_area": 336135.17443849985,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000011.json": {
+      "piece_count": 36,
+      "total_set_area": 794840.223736,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000012.json": {
+      "piece_count": 10,
+      "total_set_area": 309172.3715615,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000013.json": {
+      "piece_count": 24,
+      "total_set_area": 265904.2156,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000014.json": {
+      "piece_count": 30,
+      "total_set_area": 362638.824963,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000015.json": {
+      "piece_count": 40,
+      "total_set_area": 705845.562625,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000016.json": {
+      "piece_count": 25,
+      "total_set_area": 442110.96358350007,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000017.json": {
+      "piece_count": 29,
+      "total_set_area": 518676.61271049996,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000018.json": {
+      "piece_count": 23,
+      "total_set_area": 466995.401389,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000019.json": {
+      "piece_count": 20,
+      "total_set_area": 354868.6737440001,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000020.json": {
+      "piece_count": 22,
+      "total_set_area": 211786.52823800003,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000021.json": {
+      "piece_count": 25,
+      "total_set_area": 364531.97664100013,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000022.json": {
+      "piece_count": 18,
+      "total_set_area": 311677.278177,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000023.json": {
+      "piece_count": 25,
+      "total_set_area": 313992.614937,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000024.json": {
+      "piece_count": 36,
+      "total_set_area": 701275.5978634999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000025.json": {
+      "piece_count": 15,
+      "total_set_area": 510436.695707,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000026.json": {
+      "piece_count": 20,
+      "total_set_area": 265236.0442905,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000027.json": {
+      "piece_count": 32,
+      "total_set_area": 565729.1591164999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000028.json": {
+      "piece_count": 32,
+      "total_set_area": 392830.61156550003,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000029.json": {
+      "piece_count": 33,
+      "total_set_area": 678146.1302034999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000030.json": {
+      "piece_count": 17,
+      "total_set_area": 621334.2623465001,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000031.json": {
+      "piece_count": 25,
+      "total_set_area": 523169.0358210001,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000032.json": {
+      "piece_count": 19,
+      "total_set_area": 431286.7693164999,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000033.json": {
+      "piece_count": 34,
+      "total_set_area": 936204.80851,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000034.json": {
+      "piece_count": 20,
+      "total_set_area": 393303.086459,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000035.json": {
+      "piece_count": 20,
+      "total_set_area": 479437.9704005001,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000036.json": {
+      "piece_count": 37,
+      "total_set_area": 311471.41991299996,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000037.json": {
+      "piece_count": 19,
+      "total_set_area": 263185.62066049996,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000038.json": {
+      "piece_count": 26,
+      "total_set_area": 500085.4007125,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000039.json": {
+      "piece_count": 20,
+      "total_set_area": 472775.9897195,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000040.json": {
+      "piece_count": 28,
+      "total_set_area": 982361.6533619999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000041.json": {
+      "piece_count": 21,
+      "total_set_area": 280017.219742,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000042.json": {
+      "piece_count": 17,
+      "total_set_area": 209057.23094349995,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000043.json": {
+      "piece_count": 18,
+      "total_set_area": 308069.9358379999,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000044.json": {
+      "piece_count": 34,
+      "total_set_area": 847012.023968,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000045.json": {
+      "piece_count": 14,
+      "total_set_area": 316553.5784325,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000046.json": {
+      "piece_count": 34,
+      "total_set_area": 420034.3978155,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000047.json": {
+      "piece_count": 22,
+      "total_set_area": 757005.1579359999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000048.json": {
+      "piece_count": 19,
+      "total_set_area": 881568.7244005002,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000049.json": {
+      "piece_count": 36,
+      "total_set_area": 871049.0074470001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000050.json": {
+      "piece_count": 22,
+      "total_set_area": 382176.658557,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000051.json": {
+      "piece_count": 32,
+      "total_set_area": 701917.4045704999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000052.json": {
+      "piece_count": 33,
+      "total_set_area": 546438.0112555,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000053.json": {
+      "piece_count": 29,
+      "total_set_area": 572185.704712,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000054.json": {
+      "piece_count": 25,
+      "total_set_area": 326327.175176,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000055.json": {
+      "piece_count": 21,
+      "total_set_area": 477603.03923100006,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000056.json": {
+      "piece_count": 33,
+      "total_set_area": 998024.7628980001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000057.json": {
+      "piece_count": 35,
+      "total_set_area": 766324.405147,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000058.json": {
+      "piece_count": 30,
+      "total_set_area": 418578.34812899993,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000059.json": {
+      "piece_count": 31,
+      "total_set_area": 567865.39174,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000060.json": {
+      "piece_count": 33,
+      "total_set_area": 400956.46059000003,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000061.json": {
+      "piece_count": 15,
+      "total_set_area": 536712.5738154999,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000062.json": {
+      "piece_count": 14,
+      "total_set_area": 261518.41371150006,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000063.json": {
+      "piece_count": 27,
+      "total_set_area": 515804.04726400005,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000064.json": {
+      "piece_count": 30,
+      "total_set_area": 595120.828797,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000065.json": {
+      "piece_count": 17,
+      "total_set_area": 508718.49472699995,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000066.json": {
+      "piece_count": 40,
+      "total_set_area": 528961.2194460002,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000067.json": {
+      "piece_count": 33,
+      "total_set_area": 709786.435359,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000068.json": {
+      "piece_count": 15,
+      "total_set_area": 261168.10819800003,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000069.json": {
+      "piece_count": 20,
+      "total_set_area": 413130.81144,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000070.json": {
+      "piece_count": 25,
+      "total_set_area": 217338.091058,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000071.json": {
+      "piece_count": 17,
+      "total_set_area": 265822.645512,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000072.json": {
+      "piece_count": 21,
+      "total_set_area": 236324.19190150002,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000073.json": {
+      "piece_count": 25,
+      "total_set_area": 360672.0293730001,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000074.json": {
+      "piece_count": 25,
+      "total_set_area": 578171.800493,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000075.json": {
+      "piece_count": 16,
+      "total_set_area": 264864.44377450005,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000076.json": {
+      "piece_count": 34,
+      "total_set_area": 438199.544707,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000077.json": {
+      "piece_count": 31,
+      "total_set_area": 551021.193573,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000078.json": {
+      "piece_count": 23,
+      "total_set_area": 287611.095916,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000079.json": {
+      "piece_count": 29,
+      "total_set_area": 534682.2540659999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000080.json": {
+      "piece_count": 40,
+      "total_set_area": 668606.2068590001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000081.json": {
+      "piece_count": 27,
+      "total_set_area": 348063.937601,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000082.json": {
+      "piece_count": 27,
+      "total_set_area": 499941.6007484999,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000083.json": {
+      "piece_count": 40,
+      "total_set_area": 884542.3699189997,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000084.json": {
+      "piece_count": 22,
+      "total_set_area": 440970.4742215,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000085.json": {
+      "piece_count": 13,
+      "total_set_area": 294910.338552,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000086.json": {
+      "piece_count": 28,
+      "total_set_area": 861816.509435,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000087.json": {
+      "piece_count": 14,
+      "total_set_area": 336556.593087,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000088.json": {
+      "piece_count": 28,
+      "total_set_area": 642306.02267,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000089.json": {
+      "piece_count": 28,
+      "total_set_area": 365589.5328750001,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000090.json": {
+      "piece_count": 40,
+      "total_set_area": 482180.3306135,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000091.json": {
+      "piece_count": 29,
+      "total_set_area": 445661.2782425,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000092.json": {
+      "piece_count": 20,
+      "total_set_area": 479051.14944,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000093.json": {
+      "piece_count": 40,
+      "total_set_area": 726506.8073735,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000094.json": {
+      "piece_count": 32,
+      "total_set_area": 407743.92213849997,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000095.json": {
+      "piece_count": 16,
+      "total_set_area": 348688.69908650004,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000096.json": {
+      "piece_count": 31,
+      "total_set_area": 1146418.254171,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000097.json": {
+      "piece_count": 31,
+      "total_set_area": 243454.2386209999,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000098.json": {
+      "piece_count": 17,
+      "total_set_area": 247411.81684800005,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000099.json": {
+      "piece_count": 27,
+      "total_set_area": 398212.1883685,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000100.json": {
+      "piece_count": 28,
+      "total_set_area": 427957.37334849994,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000101.json": {
+      "piece_count": 20,
+      "total_set_area": 251943.09162399996,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000102.json": {
+      "piece_count": 20,
+      "total_set_area": 454537.9857485,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000103.json": {
+      "piece_count": 32,
+      "total_set_area": 641168.491991,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000104.json": {
+      "piece_count": 20,
+      "total_set_area": 239594.340972,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000105.json": {
+      "piece_count": 14,
+      "total_set_area": 316597.3335804999,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000106.json": {
+      "piece_count": 17,
+      "total_set_area": 421995.8827094999,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000107.json": {
+      "piece_count": 9,
+      "total_set_area": 235044.661395,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000108.json": {
+      "piece_count": 24,
+      "total_set_area": 613146.9790955,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000109.json": {
+      "piece_count": 23,
+      "total_set_area": 447116.908508,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000110.json": {
+      "piece_count": 32,
+      "total_set_area": 409430.40733,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000111.json": {
+      "piece_count": 22,
+      "total_set_area": 314050.646508,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000112.json": {
+      "piece_count": 23,
+      "total_set_area": 362191.24362449994,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000113.json": {
+      "piece_count": 36,
+      "total_set_area": 677830.820685,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000114.json": {
+      "piece_count": 24,
+      "total_set_area": 221992.519591,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000115.json": {
+      "piece_count": 40,
+      "total_set_area": 1253191.1438505,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000116.json": {
+      "piece_count": 33,
+      "total_set_area": 610710.1183399999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000117.json": {
+      "piece_count": 15,
+      "total_set_area": 403113.80721600004,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000118.json": {
+      "piece_count": 24,
+      "total_set_area": 564883.866068,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000119.json": {
+      "piece_count": 18,
+      "total_set_area": 471160.59485500003,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000120.json": {
+      "piece_count": 26,
+      "total_set_area": 457193.0483164999,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000121.json": {
+      "piece_count": 22,
+      "total_set_area": 430831.19501649996,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000122.json": {
+      "piece_count": 35,
+      "total_set_area": 1094742.859858,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000123.json": {
+      "piece_count": 14,
+      "total_set_area": 262371.89141900005,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000124.json": {
+      "piece_count": 13,
+      "total_set_area": 259270.48547049993,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000125.json": {
+      "piece_count": 27,
+      "total_set_area": 328199.14684799995,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000126.json": {
+      "piece_count": 19,
+      "total_set_area": 287013.81527099997,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000127.json": {
+      "piece_count": 40,
+      "total_set_area": 436119.6864334999,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000128.json": {
+      "piece_count": 28,
+      "total_set_area": 265518.223817,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000129.json": {
+      "piece_count": 29,
+      "total_set_area": 339329.9193780001,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000130.json": {
+      "piece_count": 27,
+      "total_set_area": 209873.261248,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000131.json": {
+      "piece_count": 15,
+      "total_set_area": 257296.55901899995,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000132.json": {
+      "piece_count": 34,
+      "total_set_area": 457821.5483465001,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000133.json": {
+      "piece_count": 27,
+      "total_set_area": 265334.43919050007,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000134.json": {
+      "piece_count": 29,
+      "total_set_area": 271962.03593899996,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000135.json": {
+      "piece_count": 23,
+      "total_set_area": 791113.3776090002,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000136.json": {
+      "piece_count": 15,
+      "total_set_area": 256407.59500450004,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000137.json": {
+      "piece_count": 31,
+      "total_set_area": 683770.1531405001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000138.json": {
+      "piece_count": 24,
+      "total_set_area": 332171.27644600003,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000139.json": {
+      "piece_count": 21,
+      "total_set_area": 530069.118146,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000140.json": {
+      "piece_count": 29,
+      "total_set_area": 645013.877897,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000141.json": {
+      "piece_count": 20,
+      "total_set_area": 536269.2208400001,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000142.json": {
+      "piece_count": 18,
+      "total_set_area": 516313.93378599995,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000143.json": {
+      "piece_count": 29,
+      "total_set_area": 401818.98432749993,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000144.json": {
+      "piece_count": 17,
+      "total_set_area": 745136.0631764998,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000145.json": {
+      "piece_count": 20,
+      "total_set_area": 430876.3144485,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000146.json": {
+      "piece_count": 14,
+      "total_set_area": 263967.0685475,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000147.json": {
+      "piece_count": 30,
+      "total_set_area": 280917.77594599995,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000148.json": {
+      "piece_count": 29,
+      "total_set_area": 338889.99448299996,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000149.json": {
+      "piece_count": 24,
+      "total_set_area": 342396.65976600006,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000150.json": {
+      "piece_count": 30,
+      "total_set_area": 833108.1692540001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000151.json": {
+      "piece_count": 36,
+      "total_set_area": 387976.1437155,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000152.json": {
+      "piece_count": 29,
+      "total_set_area": 363056.6678004999,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000153.json": {
+      "piece_count": 16,
+      "total_set_area": 265980.23330699996,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000154.json": {
+      "piece_count": 22,
+      "total_set_area": 391778.5114795,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000155.json": {
+      "piece_count": 28,
+      "total_set_area": 355290.6700975001,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000156.json": {
+      "piece_count": 30,
+      "total_set_area": 550645.4729274999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000157.json": {
+      "piece_count": 25,
+      "total_set_area": 642197.58258,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000158.json": {
+      "piece_count": 14,
+      "total_set_area": 260244.17551199996,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000159.json": {
+      "piece_count": 29,
+      "total_set_area": 263854.50003600004,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000160.json": {
+      "piece_count": 28,
+      "total_set_area": 316497.5345175,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000161.json": {
+      "piece_count": 31,
+      "total_set_area": 643934.4246125,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000162.json": {
+      "piece_count": 35,
+      "total_set_area": 673679.8098510001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000163.json": {
+      "piece_count": 15,
+      "total_set_area": 233337.25182650005,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000164.json": {
+      "piece_count": 24,
+      "total_set_area": 234036.10325,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000165.json": {
+      "piece_count": 20,
+      "total_set_area": 325011.09748450003,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000166.json": {
+      "piece_count": 30,
+      "total_set_area": 253712.737327,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000167.json": {
+      "piece_count": 39,
+      "total_set_area": 778239.4773439999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000168.json": {
+      "piece_count": 22,
+      "total_set_area": 528744.8134,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000169.json": {
+      "piece_count": 33,
+      "total_set_area": 215547.91548899998,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000170.json": {
+      "piece_count": 26,
+      "total_set_area": 374416.56859950005,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000171.json": {
+      "piece_count": 34,
+      "total_set_area": 613233.6598259999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000172.json": {
+      "piece_count": 15,
+      "total_set_area": 432642.99873550003,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000173.json": {
+      "piece_count": 30,
+      "total_set_area": 396125.0803345,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000174.json": {
+      "piece_count": 31,
+      "total_set_area": 395985.2710585,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000175.json": {
+      "piece_count": 32,
+      "total_set_area": 448904.73336049996,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000176.json": {
+      "piece_count": 26,
+      "total_set_area": 363825.2230615,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000177.json": {
+      "piece_count": 19,
+      "total_set_area": 344159.55108299997,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000178.json": {
+      "piece_count": 19,
+      "total_set_area": 282681.740368,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000179.json": {
+      "piece_count": 30,
+      "total_set_area": 513500.74216200004,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000180.json": {
+      "piece_count": 26,
+      "total_set_area": 425039.58557100006,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000181.json": {
+      "piece_count": 30,
+      "total_set_area": 304035.485233,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000182.json": {
+      "piece_count": 17,
+      "total_set_area": 373563.3511325,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000183.json": {
+      "piece_count": 22,
+      "total_set_area": 246282.431799,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000184.json": {
+      "piece_count": 21,
+      "total_set_area": 280296.4602005,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000185.json": {
+      "piece_count": 22,
+      "total_set_area": 773655.1809309999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000186.json": {
+      "piece_count": 32,
+      "total_set_area": 573568.2402580001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000187.json": {
+      "piece_count": 27,
+      "total_set_area": 454343.71765500004,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000188.json": {
+      "piece_count": 26,
+      "total_set_area": 599844.1371695,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000189.json": {
+      "piece_count": 17,
+      "total_set_area": 781288.4902624999,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000190.json": {
+      "piece_count": 35,
+      "total_set_area": 757665.3661270001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000191.json": {
+      "piece_count": 28,
+      "total_set_area": 470639.14998799993,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000192.json": {
+      "piece_count": 36,
+      "total_set_area": 644213.0251450001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000193.json": {
+      "piece_count": 24,
+      "total_set_area": 323598.689718,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000194.json": {
+      "piece_count": 13,
+      "total_set_area": 238145.75837500003,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000195.json": {
+      "piece_count": 29,
+      "total_set_area": 320161.57339700003,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000196.json": {
+      "piece_count": 15,
+      "total_set_area": 209546.63648550003,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000197.json": {
+      "piece_count": 35,
+      "total_set_area": 686190.3299044999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000198.json": {
+      "piece_count": 27,
+      "total_set_area": 428921.14802400005,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000199.json": {
+      "piece_count": 11,
+      "total_set_area": 258053.75427800007,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000200.json": {
+      "piece_count": 17,
+      "total_set_area": 360028.94344350003,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000201.json": {
+      "piece_count": 19,
+      "total_set_area": 411453.1332660001,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000202.json": {
+      "piece_count": 25,
+      "total_set_area": 386381.3074249999,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000203.json": {
+      "piece_count": 19,
+      "total_set_area": 326549.779153,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000204.json": {
+      "piece_count": 31,
+      "total_set_area": 349498.8894535,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000205.json": {
+      "piece_count": 30,
+      "total_set_area": 370750.42478900007,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000206.json": {
+      "piece_count": 19,
+      "total_set_area": 429391.43788700004,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000207.json": {
+      "piece_count": 19,
+      "total_set_area": 374670.4014439999,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000208.json": {
+      "piece_count": 25,
+      "total_set_area": 512871.581957,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000209.json": {
+      "piece_count": 27,
+      "total_set_area": 365113.179946,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000210.json": {
+      "piece_count": 24,
+      "total_set_area": 225350.54916650002,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000211.json": {
+      "piece_count": 23,
+      "total_set_area": 505540.540145,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000212.json": {
+      "piece_count": 34,
+      "total_set_area": 591154.728629,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000213.json": {
+      "piece_count": 32,
+      "total_set_area": 814750.4381794999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000214.json": {
+      "piece_count": 36,
+      "total_set_area": 332071.087644,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000215.json": {
+      "piece_count": 14,
+      "total_set_area": 271548.54102099995,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000216.json": {
+      "piece_count": 32,
+      "total_set_area": 719148.286284,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000217.json": {
+      "piece_count": 18,
+      "total_set_area": 233050.30157950002,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000218.json": {
+      "piece_count": 26,
+      "total_set_area": 329410.258509,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000219.json": {
+      "piece_count": 22,
+      "total_set_area": 405574.53731799993,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000220.json": {
+      "piece_count": 30,
+      "total_set_area": 749122.9813585,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000221.json": {
+      "piece_count": 23,
+      "total_set_area": 257547.4864925,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000222.json": {
+      "piece_count": 34,
+      "total_set_area": 733377.1478995001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000223.json": {
+      "piece_count": 28,
+      "total_set_area": 766656.4272605,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000224.json": {
+      "piece_count": 31,
+      "total_set_area": 611745.8155085001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000225.json": {
+      "piece_count": 28,
+      "total_set_area": 793190.669164,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000226.json": {
+      "piece_count": 14,
+      "total_set_area": 250726.60597150004,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000227.json": {
+      "piece_count": 23,
+      "total_set_area": 548451.968205,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000228.json": {
+      "piece_count": 14,
+      "total_set_area": 291145.57868949993,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000229.json": {
+      "piece_count": 21,
+      "total_set_area": 270441.6012614999,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000230.json": {
+      "piece_count": 40,
+      "total_set_area": 1178153.3088885,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000231.json": {
+      "piece_count": 15,
+      "total_set_area": 357886.7320595,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000232.json": {
+      "piece_count": 27,
+      "total_set_area": 604532.7771035,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000233.json": {
+      "piece_count": 29,
+      "total_set_area": 445161.36490250006,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000234.json": {
+      "piece_count": 26,
+      "total_set_area": 450249.905997,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000235.json": {
+      "piece_count": 37,
+      "total_set_area": 410098.6785590001,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000236.json": {
+      "piece_count": 12,
+      "total_set_area": 250656.90519249998,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000237.json": {
+      "piece_count": 28,
+      "total_set_area": 378583.385596,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000238.json": {
+      "piece_count": 30,
+      "total_set_area": 775024.9289075,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000239.json": {
+      "piece_count": 9,
+      "total_set_area": 218973.710855,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000240.json": {
+      "piece_count": 23,
+      "total_set_area": 215617.98277499998,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000241.json": {
+      "piece_count": 29,
+      "total_set_area": 798460.5108974999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000242.json": {
+      "piece_count": 33,
+      "total_set_area": 719162.8473039999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000243.json": {
+      "piece_count": 40,
+      "total_set_area": 890839.0012359999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000244.json": {
+      "piece_count": 28,
+      "total_set_area": 324292.56753349997,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000245.json": {
+      "piece_count": 20,
+      "total_set_area": 470382.09922200005,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000246.json": {
+      "piece_count": 18,
+      "total_set_area": 366506.569328,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000247.json": {
+      "piece_count": 28,
+      "total_set_area": 231429.79591150003,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000248.json": {
+      "piece_count": 35,
+      "total_set_area": 769069.0204814998,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000249.json": {
+      "piece_count": 32,
+      "total_set_area": 515280.7046915,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000250.json": {
+      "piece_count": 27,
+      "total_set_area": 214245.09887249998,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000251.json": {
+      "piece_count": 24,
+      "total_set_area": 288124.7020400001,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000252.json": {
+      "piece_count": 27,
+      "total_set_area": 536428.682973,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000253.json": {
+      "piece_count": 21,
+      "total_set_area": 311906.36535350006,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000254.json": {
+      "piece_count": 16,
+      "total_set_area": 483290.92395300005,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000255.json": {
+      "piece_count": 14,
+      "total_set_area": 316659.50925249996,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000256.json": {
+      "piece_count": 35,
+      "total_set_area": 640147.7755834999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000257.json": {
+      "piece_count": 25,
+      "total_set_area": 442178.496455,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000258.json": {
+      "piece_count": 30,
+      "total_set_area": 244597.89183700003,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000259.json": {
+      "piece_count": 20,
+      "total_set_area": 472582.362274,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000260.json": {
+      "piece_count": 12,
+      "total_set_area": 285223.3591605,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000261.json": {
+      "piece_count": 26,
+      "total_set_area": 387152.74805949995,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000262.json": {
+      "piece_count": 21,
+      "total_set_area": 335256.2578145,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000263.json": {
+      "piece_count": 20,
+      "total_set_area": 326135.69779699994,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000264.json": {
+      "piece_count": 30,
+      "total_set_area": 768683.1075140001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000265.json": {
+      "piece_count": 25,
+      "total_set_area": 328722.380236,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000266.json": {
+      "piece_count": 23,
+      "total_set_area": 430429.6892045,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000267.json": {
+      "piece_count": 38,
+      "total_set_area": 607645.3358565,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000268.json": {
+      "piece_count": 26,
+      "total_set_area": 466470.85998749995,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000269.json": {
+      "piece_count": 17,
+      "total_set_area": 320650.6103355,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000270.json": {
+      "piece_count": 21,
+      "total_set_area": 661904.2080895,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000271.json": {
+      "piece_count": 34,
+      "total_set_area": 987995.1669345,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000272.json": {
+      "piece_count": 14,
+      "total_set_area": 483666.55286199995,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000273.json": {
+      "piece_count": 37,
+      "total_set_area": 492890.6830249999,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000274.json": {
+      "piece_count": 18,
+      "total_set_area": 286336.087781,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000275.json": {
+      "piece_count": 19,
+      "total_set_area": 523726.95537849993,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000276.json": {
+      "piece_count": 22,
+      "total_set_area": 393808.5023145,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000277.json": {
+      "piece_count": 26,
+      "total_set_area": 339907.00977100007,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000278.json": {
+      "piece_count": 30,
+      "total_set_area": 409208.0066209999,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000279.json": {
+      "piece_count": 22,
+      "total_set_area": 379730.3941025,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000280.json": {
+      "piece_count": 17,
+      "total_set_area": 598268.923031,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000281.json": {
+      "piece_count": 21,
+      "total_set_area": 546675.4187260001,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000282.json": {
+      "piece_count": 13,
+      "total_set_area": 272655.6504960001,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000283.json": {
+      "piece_count": 17,
+      "total_set_area": 452238.11040600005,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000284.json": {
+      "piece_count": 16,
+      "total_set_area": 312018.0365824999,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000285.json": {
+      "piece_count": 26,
+      "total_set_area": 721964.7580994999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000286.json": {
+      "piece_count": 30,
+      "total_set_area": 274706.7346185,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000287.json": {
+      "piece_count": 18,
+      "total_set_area": 629714.0665970001,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000288.json": {
+      "piece_count": 15,
+      "total_set_area": 311016.58971599996,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000289.json": {
+      "piece_count": 16,
+      "total_set_area": 449084.8674005,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000290.json": {
+      "piece_count": 30,
+      "total_set_area": 400680.9535885,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000291.json": {
+      "piece_count": 28,
+      "total_set_area": 389337.0263155,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000292.json": {
+      "piece_count": 22,
+      "total_set_area": 531285.7571799998,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000293.json": {
+      "piece_count": 33,
+      "total_set_area": 566076.3433429999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000294.json": {
+      "piece_count": 32,
+      "total_set_area": 902350.2376025002,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000295.json": {
+      "piece_count": 33,
+      "total_set_area": 247833.729739,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000296.json": {
+      "piece_count": 20,
+      "total_set_area": 384382.2053135001,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000297.json": {
+      "piece_count": 16,
+      "total_set_area": 418026.6178045,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000298.json": {
+      "piece_count": 15,
+      "total_set_area": 465608.7298825,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000299.json": {
+      "piece_count": 33,
+      "total_set_area": 655997.7524969999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000300.json": {
+      "piece_count": 31,
+      "total_set_area": 411230.9177765,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000301.json": {
+      "piece_count": 36,
+      "total_set_area": 276716.1711395,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000302.json": {
+      "piece_count": 18,
+      "total_set_area": 608200.938393,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000303.json": {
+      "piece_count": 29,
+      "total_set_area": 421219.7304545,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000304.json": {
+      "piece_count": 32,
+      "total_set_area": 464464.4933665,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000305.json": {
+      "piece_count": 23,
+      "total_set_area": 372670.3417735,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000306.json": {
+      "piece_count": 16,
+      "total_set_area": 333966.9653365,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000307.json": {
+      "piece_count": 28,
+      "total_set_area": 480388.0788874999,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000308.json": {
+      "piece_count": 29,
+      "total_set_area": 220020.45557750002,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000309.json": {
+      "piece_count": 15,
+      "total_set_area": 304305.21791849995,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000310.json": {
+      "piece_count": 20,
+      "total_set_area": 951071.3548624996,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000311.json": {
+      "piece_count": 18,
+      "total_set_area": 297844.2247075,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000312.json": {
+      "piece_count": 38,
+      "total_set_area": 395595.33937400003,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000313.json": {
+      "piece_count": 16,
+      "total_set_area": 218886.573478,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000314.json": {
+      "piece_count": 19,
+      "total_set_area": 468142.01053649996,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000315.json": {
+      "piece_count": 19,
+      "total_set_area": 441998.0469335001,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000316.json": {
+      "piece_count": 21,
+      "total_set_area": 366304.20339750004,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000317.json": {
+      "piece_count": 22,
+      "total_set_area": 228336.76154000006,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000318.json": {
+      "piece_count": 28,
+      "total_set_area": 409982.236706,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000319.json": {
+      "piece_count": 32,
+      "total_set_area": 506871.12428899994,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000320.json": {
+      "piece_count": 18,
+      "total_set_area": 599623.8332945,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000321.json": {
+      "piece_count": 30,
+      "total_set_area": 649395.3931720001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000322.json": {
+      "piece_count": 33,
+      "total_set_area": 643519.444009,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000323.json": {
+      "piece_count": 28,
+      "total_set_area": 500964.7972975,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000324.json": {
+      "piece_count": 16,
+      "total_set_area": 421802.0670199999,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000325.json": {
+      "piece_count": 22,
+      "total_set_area": 378609.7103125,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000326.json": {
+      "piece_count": 22,
+      "total_set_area": 208218.401757,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000327.json": {
+      "piece_count": 17,
+      "total_set_area": 274900.48441299994,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000328.json": {
+      "piece_count": 20,
+      "total_set_area": 563463.009456,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000329.json": {
+      "piece_count": 15,
+      "total_set_area": 208217.547764,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000330.json": {
+      "piece_count": 25,
+      "total_set_area": 246458.67815050005,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000331.json": {
+      "piece_count": 24,
+      "total_set_area": 278839.4930495,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000332.json": {
+      "piece_count": 26,
+      "total_set_area": 504094.0417204999,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000333.json": {
+      "piece_count": 28,
+      "total_set_area": 304658.82075250003,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000334.json": {
+      "piece_count": 28,
+      "total_set_area": 500660.96358250006,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000335.json": {
+      "piece_count": 26,
+      "total_set_area": 229214.23173949996,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000336.json": {
+      "piece_count": 35,
+      "total_set_area": 568966.5731265,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000337.json": {
+      "piece_count": 26,
+      "total_set_area": 570888.2393935001,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000338.json": {
+      "piece_count": 13,
+      "total_set_area": 313351.16288649995,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000339.json": {
+      "piece_count": 14,
+      "total_set_area": 274568.26759400003,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000340.json": {
+      "piece_count": 30,
+      "total_set_area": 451304.4882145,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000341.json": {
+      "piece_count": 37,
+      "total_set_area": 853296.7616805,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000342.json": {
+      "piece_count": 26,
+      "total_set_area": 372312.321949,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000343.json": {
+      "piece_count": 17,
+      "total_set_area": 296040.7721399999,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000344.json": {
+      "piece_count": 22,
+      "total_set_area": 279322.5175150001,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000345.json": {
+      "piece_count": 23,
+      "total_set_area": 315703.4828975,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000346.json": {
+      "piece_count": 27,
+      "total_set_area": 485776.38229250006,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000347.json": {
+      "piece_count": 23,
+      "total_set_area": 209954.59152,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000348.json": {
+      "piece_count": 15,
+      "total_set_area": 292578.9337275,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000349.json": {
+      "piece_count": 11,
+      "total_set_area": 492674.547307,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000350.json": {
+      "piece_count": 33,
+      "total_set_area": 745910.061802,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000351.json": {
+      "piece_count": 19,
+      "total_set_area": 277663.88419899996,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000352.json": {
+      "piece_count": 24,
+      "total_set_area": 204975.946918,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000353.json": {
+      "piece_count": 26,
+      "total_set_area": 555943.854386,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000354.json": {
+      "piece_count": 35,
+      "total_set_area": 620029.368887,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000355.json": {
+      "piece_count": 23,
+      "total_set_area": 384886.9777685,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000356.json": {
+      "piece_count": 27,
+      "total_set_area": 348281.08094300004,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000357.json": {
+      "piece_count": 17,
+      "total_set_area": 289153.71598000004,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000358.json": {
+      "piece_count": 25,
+      "total_set_area": 523205.189376,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000359.json": {
+      "piece_count": 20,
+      "total_set_area": 400931.0100415,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000360.json": {
+      "piece_count": 23,
+      "total_set_area": 720193.8221045,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000361.json": {
+      "piece_count": 24,
+      "total_set_area": 425492.02144950005,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000362.json": {
+      "piece_count": 36,
+      "total_set_area": 750167.0842629999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000363.json": {
+      "piece_count": 30,
+      "total_set_area": 635664.677854,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000364.json": {
+      "piece_count": 33,
+      "total_set_area": 602642.112734,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000365.json": {
+      "piece_count": 22,
+      "total_set_area": 352382.8895975,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000366.json": {
+      "piece_count": 31,
+      "total_set_area": 563148.7485784999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000367.json": {
+      "piece_count": 35,
+      "total_set_area": 816346.1376755,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000368.json": {
+      "piece_count": 25,
+      "total_set_area": 378021.71731700003,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000369.json": {
+      "piece_count": 13,
+      "total_set_area": 431792.95989500004,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000370.json": {
+      "piece_count": 15,
+      "total_set_area": 207938.38565599994,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000371.json": {
+      "piece_count": 20,
+      "total_set_area": 434095.166264,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000372.json": {
+      "piece_count": 27,
+      "total_set_area": 416015.5650055,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000373.json": {
+      "piece_count": 15,
+      "total_set_area": 224637.49265949999,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000374.json": {
+      "piece_count": 22,
+      "total_set_area": 407495.301573,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000375.json": {
+      "piece_count": 30,
+      "total_set_area": 286701.64680950006,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000376.json": {
+      "piece_count": 14,
+      "total_set_area": 201517.706324,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000377.json": {
+      "piece_count": 25,
+      "total_set_area": 670853.2363894997,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000378.json": {
+      "piece_count": 34,
+      "total_set_area": 348471.9734335,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000379.json": {
+      "piece_count": 33,
+      "total_set_area": 1052025.931283,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000380.json": {
+      "piece_count": 16,
+      "total_set_area": 608113.544359,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000381.json": {
+      "piece_count": 17,
+      "total_set_area": 532459.615723,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000382.json": {
+      "piece_count": 18,
+      "total_set_area": 204352.97291349998,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000383.json": {
+      "piece_count": 37,
+      "total_set_area": 1051416.2292175,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000384.json": {
+      "piece_count": 14,
+      "total_set_area": 398788.81967749994,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000385.json": {
+      "piece_count": 37,
+      "total_set_area": 542643.654216,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000386.json": {
+      "piece_count": 18,
+      "total_set_area": 352831.23833649996,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000387.json": {
+      "piece_count": 21,
+      "total_set_area": 485499.0495315,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000388.json": {
+      "piece_count": 29,
+      "total_set_area": 980624.8518335002,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000389.json": {
+      "piece_count": 23,
+      "total_set_area": 417877.6484755,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000390.json": {
+      "piece_count": 28,
+      "total_set_area": 516230.62406949996,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000391.json": {
+      "piece_count": 15,
+      "total_set_area": 410470.322386,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000392.json": {
+      "piece_count": 34,
+      "total_set_area": 624765.0546329999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000393.json": {
+      "piece_count": 28,
+      "total_set_area": 663123.0444515,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000394.json": {
+      "piece_count": 18,
+      "total_set_area": 270418.758838,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000395.json": {
+      "piece_count": 11,
+      "total_set_area": 234047.44286750007,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000396.json": {
+      "piece_count": 30,
+      "total_set_area": 612610.3444124999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000397.json": {
+      "piece_count": 24,
+      "total_set_area": 448386.35087549995,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000398.json": {
+      "piece_count": 12,
+      "total_set_area": 256935.85993699997,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000399.json": {
+      "piece_count": 26,
+      "total_set_area": 554788.2046565,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000400.json": {
+      "piece_count": 18,
+      "total_set_area": 243795.44942750005,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000401.json": {
+      "piece_count": 40,
+      "total_set_area": 536554.6795075001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000402.json": {
+      "piece_count": 23,
+      "total_set_area": 397764.22151550004,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000403.json": {
+      "piece_count": 13,
+      "total_set_area": 229092.27732949998,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000404.json": {
+      "piece_count": 17,
+      "total_set_area": 206766.12617000003,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000405.json": {
+      "piece_count": 37,
+      "total_set_area": 558615.30666,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000406.json": {
+      "piece_count": 33,
+      "total_set_area": 724276.9124120001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000407.json": {
+      "piece_count": 24,
+      "total_set_area": 372156.5857045,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000408.json": {
+      "piece_count": 32,
+      "total_set_area": 443822.23215999996,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000409.json": {
+      "piece_count": 25,
+      "total_set_area": 202921.12214800005,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000410.json": {
+      "piece_count": 37,
+      "total_set_area": 500942.1182225,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000411.json": {
+      "piece_count": 21,
+      "total_set_area": 487841.2523735,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000412.json": {
+      "piece_count": 17,
+      "total_set_area": 356614.9222835,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000413.json": {
+      "piece_count": 29,
+      "total_set_area": 215735.75288999997,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000414.json": {
+      "piece_count": 20,
+      "total_set_area": 288778.545905,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000415.json": {
+      "piece_count": 37,
+      "total_set_area": 713197.750394,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000416.json": {
+      "piece_count": 22,
+      "total_set_area": 294016.6589915,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000417.json": {
+      "piece_count": 20,
+      "total_set_area": 397583.9874425,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000418.json": {
+      "piece_count": 17,
+      "total_set_area": 336349.19815550005,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000419.json": {
+      "piece_count": 25,
+      "total_set_area": 520891.347005,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000420.json": {
+      "piece_count": 32,
+      "total_set_area": 674233.210032,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000421.json": {
+      "piece_count": 27,
+      "total_set_area": 256501.68435399997,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000422.json": {
+      "piece_count": 37,
+      "total_set_area": 562305.746672,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000423.json": {
+      "piece_count": 30,
+      "total_set_area": 264633.3025135,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000424.json": {
+      "piece_count": 35,
+      "total_set_area": 273307.901268,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000425.json": {
+      "piece_count": 11,
+      "total_set_area": 331995.557031,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000426.json": {
+      "piece_count": 36,
+      "total_set_area": 704544.9946224999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000427.json": {
+      "piece_count": 15,
+      "total_set_area": 282352.888743,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000428.json": {
+      "piece_count": 19,
+      "total_set_area": 310135.2836445,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000429.json": {
+      "piece_count": 20,
+      "total_set_area": 283431.178686,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000430.json": {
+      "piece_count": 15,
+      "total_set_area": 471966.6327515001,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000431.json": {
+      "piece_count": 28,
+      "total_set_area": 275096.7028564999,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000432.json": {
+      "piece_count": 11,
+      "total_set_area": 255086.40057949998,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000433.json": {
+      "piece_count": 35,
+      "total_set_area": 571945.9207820001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000434.json": {
+      "piece_count": 33,
+      "total_set_area": 693014.0364094999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000435.json": {
+      "piece_count": 18,
+      "total_set_area": 243979.6320735,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000436.json": {
+      "piece_count": 31,
+      "total_set_area": 500191.581316,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000437.json": {
+      "piece_count": 27,
+      "total_set_area": 523850.17955599993,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000438.json": {
+      "piece_count": 23,
+      "total_set_area": 606497.7588979999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000439.json": {
+      "piece_count": 37,
+      "total_set_area": 355661.83916300006,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000440.json": {
+      "piece_count": 24,
+      "total_set_area": 474306.3879590001,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000441.json": {
+      "piece_count": 15,
+      "total_set_area": 326066.270853,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000442.json": {
+      "piece_count": 19,
+      "total_set_area": 206579.82387700005,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000443.json": {
+      "piece_count": 15,
+      "total_set_area": 511773.56537800014,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000444.json": {
+      "piece_count": 25,
+      "total_set_area": 502168.1136985001,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000445.json": {
+      "piece_count": 18,
+      "total_set_area": 320098.2390405,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000446.json": {
+      "piece_count": 12,
+      "total_set_area": 537857.9896394998,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000447.json": {
+      "piece_count": 33,
+      "total_set_area": 242939.5634255,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000448.json": {
+      "piece_count": 17,
+      "total_set_area": 471940.9627005,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000449.json": {
+      "piece_count": 23,
+      "total_set_area": 441382.75830100005,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000450.json": {
+      "piece_count": 17,
+      "total_set_area": 247488.8140995,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000451.json": {
+      "piece_count": 38,
+      "total_set_area": 405241.378064,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000452.json": {
+      "piece_count": 11,
+      "total_set_area": 348619.6898885,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000453.json": {
+      "piece_count": 25,
+      "total_set_area": 421530.796401,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000454.json": {
+      "piece_count": 16,
+      "total_set_area": 380406.57491,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000455.json": {
+      "piece_count": 29,
+      "total_set_area": 724817.5788240001,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000456.json": {
+      "piece_count": 14,
+      "total_set_area": 506325.4804134999,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000457.json": {
+      "piece_count": 29,
+      "total_set_area": 405781.00371250004,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000458.json": {
+      "piece_count": 26,
+      "total_set_area": 395862.74706850003,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000459.json": {
+      "piece_count": 22,
+      "total_set_area": 550132.626133,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000460.json": {
+      "piece_count": 23,
+      "total_set_area": 403856.9826024999,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000461.json": {
+      "piece_count": 28,
+      "total_set_area": 535510.7726435001,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000462.json": {
+      "piece_count": 20,
+      "total_set_area": 367672.76745249995,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000463.json": {
+      "piece_count": 32,
+      "total_set_area": 673873.8845924999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000464.json": {
+      "piece_count": 22,
+      "total_set_area": 359992.6478545,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000465.json": {
+      "piece_count": 22,
+      "total_set_area": 226658.34491550003,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000466.json": {
+      "piece_count": 29,
+      "total_set_area": 714210.8796325,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000467.json": {
+      "piece_count": 34,
+      "total_set_area": 431823.1611295,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000468.json": {
+      "piece_count": 14,
+      "total_set_area": 308870.553416,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000469.json": {
+      "piece_count": 28,
+      "total_set_area": 683737.778108,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000470.json": {
+      "piece_count": 30,
+      "total_set_area": 831135.3899875002,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000471.json": {
+      "piece_count": 26,
+      "total_set_area": 421590.089408,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000472.json": {
+      "piece_count": 29,
+      "total_set_area": 377926.7565305,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000473.json": {
+      "piece_count": 16,
+      "total_set_area": 310637.72113249986,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000474.json": {
+      "piece_count": 20,
+      "total_set_area": 399754.7286570001,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000475.json": {
+      "piece_count": 25,
+      "total_set_area": 231618.1246875,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000476.json": {
+      "piece_count": 37,
+      "total_set_area": 745839.8341859999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000477.json": {
+      "piece_count": 37,
+      "total_set_area": 479610.2284575,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000478.json": {
+      "piece_count": 20,
+      "total_set_area": 660299.7920240002,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000479.json": {
+      "piece_count": 22,
+      "total_set_area": 266813.50673,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000480.json": {
+      "piece_count": 32,
+      "total_set_area": 867751.3651004999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000481.json": {
+      "piece_count": 22,
+      "total_set_area": 494943.5194639999,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000482.json": {
+      "piece_count": 21,
+      "total_set_area": 252296.82566700008,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000483.json": {
+      "piece_count": 16,
+      "total_set_area": 333883.817022,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000484.json": {
+      "piece_count": 20,
+      "total_set_area": 240861.05500049997,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000485.json": {
+      "piece_count": 32,
+      "total_set_area": 865478.0117495001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000486.json": {
+      "piece_count": 20,
+      "total_set_area": 379043.913439,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000487.json": {
+      "piece_count": 33,
+      "total_set_area": 549274.7783595,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000488.json": {
+      "piece_count": 24,
+      "total_set_area": 347622.8777649999,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000489.json": {
+      "piece_count": 25,
+      "total_set_area": 367616.5222775,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000490.json": {
+      "piece_count": 24,
+      "total_set_area": 245079.86112950006,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000491.json": {
+      "piece_count": 27,
+      "total_set_area": 470173.2042085,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000492.json": {
+      "piece_count": 32,
+      "total_set_area": 521546.34808450006,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000493.json": {
+      "piece_count": 32,
+      "total_set_area": 1136867.181569,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000494.json": {
+      "piece_count": 30,
+      "total_set_area": 427235.9534145,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000495.json": {
+      "piece_count": 31,
+      "total_set_area": 583408.7920585,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000496.json": {
+      "piece_count": 30,
+      "total_set_area": 438197.29805150005,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000497.json": {
+      "piece_count": 31,
+      "total_set_area": 381470.9085655001,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000498.json": {
+      "piece_count": 23,
+      "total_set_area": 543712.4557075,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000499.json": {
+      "piece_count": 30,
+      "total_set_area": 1065644.105784,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000500.json": {
+      "piece_count": 28,
+      "total_set_area": 699947.0912685001,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000501.json": {
+      "piece_count": 24,
+      "total_set_area": 234344.46331200004,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000502.json": {
+      "piece_count": 25,
+      "total_set_area": 347749.7001974999,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000503.json": {
+      "piece_count": 30,
+      "total_set_area": 502331.79510299995,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000504.json": {
+      "piece_count": 22,
+      "total_set_area": 310609.93159150006,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000505.json": {
+      "piece_count": 19,
+      "total_set_area": 420066.41015899996,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000506.json": {
+      "piece_count": 22,
+      "total_set_area": 263383.940058,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000507.json": {
+      "piece_count": 30,
+      "total_set_area": 870381.1369579999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000508.json": {
+      "piece_count": 26,
+      "total_set_area": 562165.27684,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000509.json": {
+      "piece_count": 23,
+      "total_set_area": 629107.9995789999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000510.json": {
+      "piece_count": 23,
+      "total_set_area": 225645.74976150002,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000511.json": {
+      "piece_count": 36,
+      "total_set_area": 262276.57639349997,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000512.json": {
+      "piece_count": 39,
+      "total_set_area": 963768.8845270002,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000513.json": {
+      "piece_count": 13,
+      "total_set_area": 407225.04525400006,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000514.json": {
+      "piece_count": 39,
+      "total_set_area": 346157.276464,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000515.json": {
+      "piece_count": 23,
+      "total_set_area": 755927.5819835,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000516.json": {
+      "piece_count": 36,
+      "total_set_area": 440047.6789420001,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000517.json": {
+      "piece_count": 24,
+      "total_set_area": 664100.7213604999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000518.json": {
+      "piece_count": 20,
+      "total_set_area": 416617.8074789999,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000519.json": {
+      "piece_count": 24,
+      "total_set_area": 284676.5671755,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000520.json": {
+      "piece_count": 19,
+      "total_set_area": 261949.2960219999,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000521.json": {
+      "piece_count": 33,
+      "total_set_area": 608766.0859144999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000522.json": {
+      "piece_count": 11,
+      "total_set_area": 213115.31705800002,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000523.json": {
+      "piece_count": 18,
+      "total_set_area": 541961.9563779999,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000524.json": {
+      "piece_count": 23,
+      "total_set_area": 211491.345263,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000525.json": {
+      "piece_count": 15,
+      "total_set_area": 554027.6676394999,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000526.json": {
+      "piece_count": 35,
+      "total_set_area": 435043.418787,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000527.json": {
+      "piece_count": 18,
+      "total_set_area": 336124.338005,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000528.json": {
+      "piece_count": 27,
+      "total_set_area": 588841.6871695,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000529.json": {
+      "piece_count": 21,
+      "total_set_area": 343672.1542979999,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000530.json": {
+      "piece_count": 26,
+      "total_set_area": 286826.5370175,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000531.json": {
+      "piece_count": 15,
+      "total_set_area": 245657.3740435,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000532.json": {
+      "piece_count": 17,
+      "total_set_area": 346373.3732775,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000533.json": {
+      "piece_count": 26,
+      "total_set_area": 247652.41331899996,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000534.json": {
+      "piece_count": 28,
+      "total_set_area": 547202.5898699999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000535.json": {
+      "piece_count": 34,
+      "total_set_area": 735272.4726490001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000536.json": {
+      "piece_count": 37,
+      "total_set_area": 1290893.7047044998,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000537.json": {
+      "piece_count": 28,
+      "total_set_area": 901258.2498034999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000538.json": {
+      "piece_count": 34,
+      "total_set_area": 966555.274178,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000539.json": {
+      "piece_count": 30,
+      "total_set_area": 315951.700835,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000540.json": {
+      "piece_count": 28,
+      "total_set_area": 585714.8731155,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000541.json": {
+      "piece_count": 25,
+      "total_set_area": 247826.70574049998,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000542.json": {
+      "piece_count": 28,
+      "total_set_area": 925094.4301345,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000543.json": {
+      "piece_count": 12,
+      "total_set_area": 255147.84739200005,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000544.json": {
+      "piece_count": 36,
+      "total_set_area": 683163.5582135001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000545.json": {
+      "piece_count": 16,
+      "total_set_area": 461058.818216,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000546.json": {
+      "piece_count": 37,
+      "total_set_area": 649143.5210734999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000547.json": {
+      "piece_count": 27,
+      "total_set_area": 261461.39744049995,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000548.json": {
+      "piece_count": 29,
+      "total_set_area": 747503.630212,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000549.json": {
+      "piece_count": 32,
+      "total_set_area": 755968.44682,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000550.json": {
+      "piece_count": 24,
+      "total_set_area": 720769.3520985,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000551.json": {
+      "piece_count": 26,
+      "total_set_area": 334069.0202085,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000552.json": {
+      "piece_count": 21,
+      "total_set_area": 292710.7154195,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000553.json": {
+      "piece_count": 40,
+      "total_set_area": 569496.2623915,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000554.json": {
+      "piece_count": 18,
+      "total_set_area": 378223.187362,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000555.json": {
+      "piece_count": 27,
+      "total_set_area": 381061.1331015,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000556.json": {
+      "piece_count": 23,
+      "total_set_area": 410104.20539699995,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000557.json": {
+      "piece_count": 35,
+      "total_set_area": 494334.7867865,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000558.json": {
+      "piece_count": 15,
+      "total_set_area": 348637.6782325,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000559.json": {
+      "piece_count": 35,
+      "total_set_area": 664632.1976605,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000560.json": {
+      "piece_count": 27,
+      "total_set_area": 661260.8722280001,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000561.json": {
+      "piece_count": 29,
+      "total_set_area": 746503.2982569999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000562.json": {
+      "piece_count": 18,
+      "total_set_area": 265917.4506635,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000563.json": {
+      "piece_count": 31,
+      "total_set_area": 1350210.0565395001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000564.json": {
+      "piece_count": 27,
+      "total_set_area": 251623.82876349994,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000565.json": {
+      "piece_count": 23,
+      "total_set_area": 432994.69859650003,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000566.json": {
+      "piece_count": 15,
+      "total_set_area": 456668.90831450006,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000567.json": {
+      "piece_count": 24,
+      "total_set_area": 262696.973871,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000568.json": {
+      "piece_count": 17,
+      "total_set_area": 240034.463272,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000569.json": {
+      "piece_count": 29,
+      "total_set_area": 795709.820695,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000570.json": {
+      "piece_count": 33,
+      "total_set_area": 834436.315501,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000571.json": {
+      "piece_count": 24,
+      "total_set_area": 295273.13319649996,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000572.json": {
+      "piece_count": 19,
+      "total_set_area": 293618.1604255,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000573.json": {
+      "piece_count": 23,
+      "total_set_area": 212532.3711155,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000574.json": {
+      "piece_count": 19,
+      "total_set_area": 489519.86775849987,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000575.json": {
+      "piece_count": 19,
+      "total_set_area": 245876.702376,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000576.json": {
+      "piece_count": 15,
+      "total_set_area": 479949.41244100005,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000577.json": {
+      "piece_count": 25,
+      "total_set_area": 654932.350776,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000578.json": {
+      "piece_count": 24,
+      "total_set_area": 513877.8495769999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000579.json": {
+      "piece_count": 28,
+      "total_set_area": 297961.98958349996,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000580.json": {
+      "piece_count": 31,
+      "total_set_area": 691431.8462775,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000581.json": {
+      "piece_count": 35,
+      "total_set_area": 451814.96018200007,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000582.json": {
+      "piece_count": 20,
+      "total_set_area": 531425.5726419999,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000583.json": {
+      "piece_count": 39,
+      "total_set_area": 826424.718958,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000584.json": {
+      "piece_count": 23,
+      "total_set_area": 268317.14977150003,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000585.json": {
+      "piece_count": 32,
+      "total_set_area": 688209.7591915,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000586.json": {
+      "piece_count": 15,
+      "total_set_area": 462727.85590300005,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000587.json": {
+      "piece_count": 14,
+      "total_set_area": 281495.4020105,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000588.json": {
+      "piece_count": 32,
+      "total_set_area": 791921.115835,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000589.json": {
+      "piece_count": 29,
+      "total_set_area": 262578.448946,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000590.json": {
+      "piece_count": 28,
+      "total_set_area": 503958.6212135,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000591.json": {
+      "piece_count": 19,
+      "total_set_area": 369620.5512695,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000592.json": {
+      "piece_count": 17,
+      "total_set_area": 288732.38751800003,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000593.json": {
+      "piece_count": 31,
+      "total_set_area": 595388.6202955,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000594.json": {
+      "piece_count": 27,
+      "total_set_area": 460726.588,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000595.json": {
+      "piece_count": 27,
+      "total_set_area": 536087.8858660001,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000596.json": {
+      "piece_count": 18,
+      "total_set_area": 480297.16884900007,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000597.json": {
+      "piece_count": 22,
+      "total_set_area": 452994.1561995001,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000598.json": {
+      "piece_count": 37,
+      "total_set_area": 1101986.129828,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000599.json": {
+      "piece_count": 27,
+      "total_set_area": 491498.6939960001,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000600.json": {
+      "piece_count": 22,
+      "total_set_area": 242585.20844299995,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000601.json": {
+      "piece_count": 35,
+      "total_set_area": 358192.570386,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000602.json": {
+      "piece_count": 26,
+      "total_set_area": 435493.01826599997,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000603.json": {
+      "piece_count": 31,
+      "total_set_area": 288315.9431795,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000604.json": {
+      "piece_count": 20,
+      "total_set_area": 379763.5404719999,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000605.json": {
+      "piece_count": 13,
+      "total_set_area": 393123.90705700003,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000606.json": {
+      "piece_count": 28,
+      "total_set_area": 581003.1330909999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000607.json": {
+      "piece_count": 14,
+      "total_set_area": 510247.550599,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000608.json": {
+      "piece_count": 25,
+      "total_set_area": 441204.09632600006,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000609.json": {
+      "piece_count": 25,
+      "total_set_area": 320479.62803049997,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000610.json": {
+      "piece_count": 22,
+      "total_set_area": 307828.00224999996,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000611.json": {
+      "piece_count": 17,
+      "total_set_area": 370912.2955620001,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000612.json": {
+      "piece_count": 26,
+      "total_set_area": 753948.6072615,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000613.json": {
+      "piece_count": 26,
+      "total_set_area": 494757.0236789999,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000614.json": {
+      "piece_count": 22,
+      "total_set_area": 341432.730892,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000615.json": {
+      "piece_count": 28,
+      "total_set_area": 745307.0081994999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000616.json": {
+      "piece_count": 23,
+      "total_set_area": 415054.686218,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000617.json": {
+      "piece_count": 15,
+      "total_set_area": 247215.80575750003,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000618.json": {
+      "piece_count": 37,
+      "total_set_area": 395613.0723125,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000619.json": {
+      "piece_count": 29,
+      "total_set_area": 513573.748376,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000620.json": {
+      "piece_count": 26,
+      "total_set_area": 445469.6457489999,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000621.json": {
+      "piece_count": 19,
+      "total_set_area": 451682.7088945,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000622.json": {
+      "piece_count": 38,
+      "total_set_area": 1166689.915728,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000623.json": {
+      "piece_count": 13,
+      "total_set_area": 510803.0573290002,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000624.json": {
+      "piece_count": 15,
+      "total_set_area": 254953.74240850005,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000625.json": {
+      "piece_count": 32,
+      "total_set_area": 321363.929208,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000626.json": {
+      "piece_count": 23,
+      "total_set_area": 252870.76666,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000627.json": {
+      "piece_count": 23,
+      "total_set_area": 231701.545309,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000628.json": {
+      "piece_count": 22,
+      "total_set_area": 667657.1797440001,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000629.json": {
+      "piece_count": 22,
+      "total_set_area": 521295.79978,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000630.json": {
+      "piece_count": 34,
+      "total_set_area": 461672.21528500004,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000631.json": {
+      "piece_count": 30,
+      "total_set_area": 849331.7893289999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000632.json": {
+      "piece_count": 27,
+      "total_set_area": 211941.54385850002,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000633.json": {
+      "piece_count": 22,
+      "total_set_area": 465108.276866,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000634.json": {
+      "piece_count": 17,
+      "total_set_area": 414293.1506830001,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000635.json": {
+      "piece_count": 21,
+      "total_set_area": 312605.22233849997,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000636.json": {
+      "piece_count": 31,
+      "total_set_area": 417791.729203,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000637.json": {
+      "piece_count": 26,
+      "total_set_area": 666608.895684,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000638.json": {
+      "piece_count": 29,
+      "total_set_area": 408538.515491,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000639.json": {
+      "piece_count": 28,
+      "total_set_area": 465194.34291699994,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000640.json": {
+      "piece_count": 40,
+      "total_set_area": 701716.1231215,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000641.json": {
+      "piece_count": 15,
+      "total_set_area": 545488.5938394999,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000642.json": {
+      "piece_count": 25,
+      "total_set_area": 445806.455401,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000643.json": {
+      "piece_count": 19,
+      "total_set_area": 217185.33558349998,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000644.json": {
+      "piece_count": 11,
+      "total_set_area": 205629.77792850003,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000645.json": {
+      "piece_count": 22,
+      "total_set_area": 299626.51796599996,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000646.json": {
+      "piece_count": 27,
+      "total_set_area": 210616.729927,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000647.json": {
+      "piece_count": 14,
+      "total_set_area": 240072.800584,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000648.json": {
+      "piece_count": 33,
+      "total_set_area": 355785.08877850004,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000649.json": {
+      "piece_count": 21,
+      "total_set_area": 340600.442112,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000650.json": {
+      "piece_count": 35,
+      "total_set_area": 476957.12127699994,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000651.json": {
+      "piece_count": 20,
+      "total_set_area": 355908.17593399994,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000652.json": {
+      "piece_count": 16,
+      "total_set_area": 202633.40629049996,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000653.json": {
+      "piece_count": 36,
+      "total_set_area": 791616.5336150001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000654.json": {
+      "piece_count": 28,
+      "total_set_area": 514272.89876849996,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000655.json": {
+      "piece_count": 38,
+      "total_set_area": 417313.9768070001,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000656.json": {
+      "piece_count": 23,
+      "total_set_area": 480164.8762960001,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000657.json": {
+      "piece_count": 37,
+      "total_set_area": 575842.774592,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000658.json": {
+      "piece_count": 25,
+      "total_set_area": 340614.5904135,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000659.json": {
+      "piece_count": 32,
+      "total_set_area": 1223624.6070865,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000660.json": {
+      "piece_count": 32,
+      "total_set_area": 580329.0687664999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000661.json": {
+      "piece_count": 20,
+      "total_set_area": 616093.1065720001,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000662.json": {
+      "piece_count": 24,
+      "total_set_area": 250091.01557450005,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000663.json": {
+      "piece_count": 13,
+      "total_set_area": 384924.75144349993,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000664.json": {
+      "piece_count": 30,
+      "total_set_area": 551127.8930915,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000665.json": {
+      "piece_count": 15,
+      "total_set_area": 357951.85702149995,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000666.json": {
+      "piece_count": 36,
+      "total_set_area": 637088.5823755,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000667.json": {
+      "piece_count": 23,
+      "total_set_area": 212849.6750445,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000668.json": {
+      "piece_count": 23,
+      "total_set_area": 384060.624518,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000669.json": {
+      "piece_count": 28,
+      "total_set_area": 919782.629189,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000670.json": {
+      "piece_count": 36,
+      "total_set_area": 607906.7030965,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000671.json": {
+      "piece_count": 19,
+      "total_set_area": 310261.59562400007,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000672.json": {
+      "piece_count": 32,
+      "total_set_area": 314422.033813,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000673.json": {
+      "piece_count": 26,
+      "total_set_area": 815611.7159389998,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000674.json": {
+      "piece_count": 15,
+      "total_set_area": 272013.8170359999,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000675.json": {
+      "piece_count": 20,
+      "total_set_area": 297445.845083,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000676.json": {
+      "piece_count": 20,
+      "total_set_area": 386352.001116,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000677.json": {
+      "piece_count": 29,
+      "total_set_area": 228003.72255949996,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000678.json": {
+      "piece_count": 17,
+      "total_set_area": 204765.89688400005,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000679.json": {
+      "piece_count": 33,
+      "total_set_area": 851651.466064,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000680.json": {
+      "piece_count": 31,
+      "total_set_area": 491073.8565874999,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000681.json": {
+      "piece_count": 22,
+      "total_set_area": 271955.2884719999,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000682.json": {
+      "piece_count": 15,
+      "total_set_area": 608123.879786,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000683.json": {
+      "piece_count": 14,
+      "total_set_area": 228619.42796849998,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000684.json": {
+      "piece_count": 32,
+      "total_set_area": 972445.9508529998,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000685.json": {
+      "piece_count": 27,
+      "total_set_area": 870603.4175084998,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000686.json": {
+      "piece_count": 25,
+      "total_set_area": 413282.43676799996,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000687.json": {
+      "piece_count": 26,
+      "total_set_area": 354824.79906449997,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000688.json": {
+      "piece_count": 28,
+      "total_set_area": 268638.28856849996,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000689.json": {
+      "piece_count": 24,
+      "total_set_area": 387741.36173099995,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000690.json": {
+      "piece_count": 27,
+      "total_set_area": 542858.94563,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000691.json": {
+      "piece_count": 23,
+      "total_set_area": 407142.37206900003,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000692.json": {
+      "piece_count": 18,
+      "total_set_area": 538004.4273285001,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000693.json": {
+      "piece_count": 29,
+      "total_set_area": 231272.74614199996,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000694.json": {
+      "piece_count": 28,
+      "total_set_area": 485174.7330809999,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000695.json": {
+      "piece_count": 15,
+      "total_set_area": 544969.0554475,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000696.json": {
+      "piece_count": 15,
+      "total_set_area": 303846.92968949996,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000697.json": {
+      "piece_count": 31,
+      "total_set_area": 686005.3359015,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000698.json": {
+      "piece_count": 21,
+      "total_set_area": 448861.58672399994,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000699.json": {
+      "piece_count": 25,
+      "total_set_area": 456403.31770699995,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000700.json": {
+      "piece_count": 11,
+      "total_set_area": 257306.3867765,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000701.json": {
+      "piece_count": 16,
+      "total_set_area": 429798.513851,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000702.json": {
+      "piece_count": 31,
+      "total_set_area": 404015.98079849995,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000703.json": {
+      "piece_count": 21,
+      "total_set_area": 404424.45207849995,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000704.json": {
+      "piece_count": 20,
+      "total_set_area": 257968.6398565,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000705.json": {
+      "piece_count": 29,
+      "total_set_area": 351977.17043450003,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000706.json": {
+      "piece_count": 34,
+      "total_set_area": 722186.7051735,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000707.json": {
+      "piece_count": 22,
+      "total_set_area": 223681.5539885,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000708.json": {
+      "piece_count": 24,
+      "total_set_area": 724384.3695334999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000709.json": {
+      "piece_count": 24,
+      "total_set_area": 272444.52757150005,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000710.json": {
+      "piece_count": 26,
+      "total_set_area": 308331.727295,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000711.json": {
+      "piece_count": 27,
+      "total_set_area": 270044.917011,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000712.json": {
+      "piece_count": 26,
+      "total_set_area": 432951.9321549999,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000713.json": {
+      "piece_count": 32,
+      "total_set_area": 390664.7791855,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000714.json": {
+      "piece_count": 17,
+      "total_set_area": 354668.16859599994,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000715.json": {
+      "piece_count": 34,
+      "total_set_area": 521611.1287430001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000716.json": {
+      "piece_count": 16,
+      "total_set_area": 254632.7179285,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000717.json": {
+      "piece_count": 23,
+      "total_set_area": 300132.938723,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000718.json": {
+      "piece_count": 30,
+      "total_set_area": 576346.171899,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000719.json": {
+      "piece_count": 28,
+      "total_set_area": 275360.24867799995,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000720.json": {
+      "piece_count": 31,
+      "total_set_area": 765212.511872,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000721.json": {
+      "piece_count": 13,
+      "total_set_area": 298552.9864485,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000722.json": {
+      "piece_count": 24,
+      "total_set_area": 337343.66188550007,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000723.json": {
+      "piece_count": 25,
+      "total_set_area": 598999.4201695,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000724.json": {
+      "piece_count": 27,
+      "total_set_area": 611786.5917019999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000725.json": {
+      "piece_count": 21,
+      "total_set_area": 227537.98800099996,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000726.json": {
+      "piece_count": 28,
+      "total_set_area": 391214.52263849997,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000727.json": {
+      "piece_count": 18,
+      "total_set_area": 493008.59987800004,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000728.json": {
+      "piece_count": 20,
+      "total_set_area": 516636.90081349993,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000729.json": {
+      "piece_count": 29,
+      "total_set_area": 291365.47136450006,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000730.json": {
+      "piece_count": 15,
+      "total_set_area": 258028.40715249997,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000731.json": {
+      "piece_count": 22,
+      "total_set_area": 558449.7700344999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000732.json": {
+      "piece_count": 26,
+      "total_set_area": 375140.8803585,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000733.json": {
+      "piece_count": 21,
+      "total_set_area": 526274.993239,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000734.json": {
+      "piece_count": 39,
+      "total_set_area": 452337.01187550003,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000735.json": {
+      "piece_count": 29,
+      "total_set_area": 476359.1660325,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000736.json": {
+      "piece_count": 22,
+      "total_set_area": 295954.97060149995,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000737.json": {
+      "piece_count": 25,
+      "total_set_area": 344604.429386,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000738.json": {
+      "piece_count": 27,
+      "total_set_area": 390381.819543,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000739.json": {
+      "piece_count": 28,
+      "total_set_area": 624408.3341589998,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000740.json": {
+      "piece_count": 22,
+      "total_set_area": 281622.5318425,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000741.json": {
+      "piece_count": 17,
+      "total_set_area": 582475.1019969999,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000742.json": {
+      "piece_count": 36,
+      "total_set_area": 1001511.4016155,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000743.json": {
+      "piece_count": 13,
+      "total_set_area": 296037.6742005,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000744.json": {
+      "piece_count": 33,
+      "total_set_area": 659083.1729045,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000745.json": {
+      "piece_count": 24,
+      "total_set_area": 355405.5991345,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000746.json": {
+      "piece_count": 16,
+      "total_set_area": 245683.29101800002,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000747.json": {
+      "piece_count": 30,
+      "total_set_area": 559788.16918,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000748.json": {
+      "piece_count": 35,
+      "total_set_area": 431110.42957199994,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000749.json": {
+      "piece_count": 34,
+      "total_set_area": 210781.99736349998,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000750.json": {
+      "piece_count": 23,
+      "total_set_area": 817350.7356695001,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000751.json": {
+      "piece_count": 34,
+      "total_set_area": 780881.7783544998,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000752.json": {
+      "piece_count": 16,
+      "total_set_area": 222262.156063,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000753.json": {
+      "piece_count": 20,
+      "total_set_area": 328114.649535,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000754.json": {
+      "piece_count": 31,
+      "total_set_area": 933599.7294985,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000755.json": {
+      "piece_count": 18,
+      "total_set_area": 232296.87291150005,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000756.json": {
+      "piece_count": 26,
+      "total_set_area": 501915.07834149996,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000757.json": {
+      "piece_count": 23,
+      "total_set_area": 414561.09608700004,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000758.json": {
+      "piece_count": 23,
+      "total_set_area": 594381.9300045,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000759.json": {
+      "piece_count": 32,
+      "total_set_area": 962208.0632094999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000760.json": {
+      "piece_count": 14,
+      "total_set_area": 274297.61012050003,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000761.json": {
+      "piece_count": 15,
+      "total_set_area": 425207.4170665,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000762.json": {
+      "piece_count": 16,
+      "total_set_area": 450046.2009865002,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000763.json": {
+      "piece_count": 14,
+      "total_set_area": 330501.335512,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000764.json": {
+      "piece_count": 17,
+      "total_set_area": 307086.938835,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000765.json": {
+      "piece_count": 29,
+      "total_set_area": 274828.90021449997,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000766.json": {
+      "piece_count": 27,
+      "total_set_area": 511776.41769550013,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000767.json": {
+      "piece_count": 20,
+      "total_set_area": 222311.97061350005,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000768.json": {
+      "piece_count": 26,
+      "total_set_area": 466841.2369459999,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000769.json": {
+      "piece_count": 29,
+      "total_set_area": 343421.0117775,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000770.json": {
+      "piece_count": 30,
+      "total_set_area": 378854.4494925,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000771.json": {
+      "piece_count": 30,
+      "total_set_area": 449155.5249125,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000772.json": {
+      "piece_count": 25,
+      "total_set_area": 277325.9654325,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000773.json": {
+      "piece_count": 20,
+      "total_set_area": 525339.540077,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000774.json": {
+      "piece_count": 25,
+      "total_set_area": 316281.9049850001,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000775.json": {
+      "piece_count": 19,
+      "total_set_area": 422647.12746150006,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000776.json": {
+      "piece_count": 26,
+      "total_set_area": 568317.2034315,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000777.json": {
+      "piece_count": 33,
+      "total_set_area": 690349.7479194999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000778.json": {
+      "piece_count": 22,
+      "total_set_area": 554392.4852730001,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000779.json": {
+      "piece_count": 31,
+      "total_set_area": 615691.5618825,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000780.json": {
+      "piece_count": 28,
+      "total_set_area": 509367.06443900004,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000781.json": {
+      "piece_count": 27,
+      "total_set_area": 294633.9059595,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000782.json": {
+      "piece_count": 13,
+      "total_set_area": 252913.34589800006,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000783.json": {
+      "piece_count": 16,
+      "total_set_area": 296029.3743255,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000784.json": {
+      "piece_count": 22,
+      "total_set_area": 616547.0715,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000785.json": {
+      "piece_count": 26,
+      "total_set_area": 607267.269848,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000786.json": {
+      "piece_count": 13,
+      "total_set_area": 291304.6539005,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000787.json": {
+      "piece_count": 24,
+      "total_set_area": 436128.6619499999,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000788.json": {
+      "piece_count": 40,
+      "total_set_area": 505425.01330750005,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000789.json": {
+      "piece_count": 30,
+      "total_set_area": 314446.044231,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000790.json": {
+      "piece_count": 26,
+      "total_set_area": 508141.8457665,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000791.json": {
+      "piece_count": 37,
+      "total_set_area": 1037558.0713779998,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000792.json": {
+      "piece_count": 26,
+      "total_set_area": 255071.12871450005,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000793.json": {
+      "piece_count": 29,
+      "total_set_area": 779290.1239635,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000794.json": {
+      "piece_count": 32,
+      "total_set_area": 527485.2297645,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000795.json": {
+      "piece_count": 38,
+      "total_set_area": 585626.6629310001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000796.json": {
+      "piece_count": 22,
+      "total_set_area": 671629.6698045001,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000797.json": {
+      "piece_count": 27,
+      "total_set_area": 230835.93428700004,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000798.json": {
+      "piece_count": 28,
+      "total_set_area": 681725.047084,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000799.json": {
+      "piece_count": 11,
+      "total_set_area": 220764.12594299996,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000800.json": {
+      "piece_count": 20,
+      "total_set_area": 511889.2211555,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000801.json": {
+      "piece_count": 23,
+      "total_set_area": 227602.6780625,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000802.json": {
+      "piece_count": 36,
+      "total_set_area": 430329.25558499986,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000803.json": {
+      "piece_count": 29,
+      "total_set_area": 376449.86516900006,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000804.json": {
+      "piece_count": 14,
+      "total_set_area": 275915.1365105,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000805.json": {
+      "piece_count": 21,
+      "total_set_area": 285838.57533349993,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000806.json": {
+      "piece_count": 29,
+      "total_set_area": 965049.145248,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000807.json": {
+      "piece_count": 34,
+      "total_set_area": 929144.3187845001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000808.json": {
+      "piece_count": 40,
+      "total_set_area": 303244.9854465,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000809.json": {
+      "piece_count": 36,
+      "total_set_area": 505286.62832150003,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000810.json": {
+      "piece_count": 19,
+      "total_set_area": 321678.98553350003,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000811.json": {
+      "piece_count": 13,
+      "total_set_area": 548400.404066,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000812.json": {
+      "piece_count": 32,
+      "total_set_area": 523470.0070355,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000813.json": {
+      "piece_count": 38,
+      "total_set_area": 718272.2597295,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000814.json": {
+      "piece_count": 29,
+      "total_set_area": 886506.9479455,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000815.json": {
+      "piece_count": 27,
+      "total_set_area": 350585.9915125,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000816.json": {
+      "piece_count": 20,
+      "total_set_area": 745182.0840314999,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000817.json": {
+      "piece_count": 20,
+      "total_set_area": 372798.77540600003,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000818.json": {
+      "piece_count": 26,
+      "total_set_area": 612269.1817795,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000819.json": {
+      "piece_count": 20,
+      "total_set_area": 487080.5451594999,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000820.json": {
+      "piece_count": 32,
+      "total_set_area": 334056.552761,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000821.json": {
+      "piece_count": 18,
+      "total_set_area": 466840.7305789999,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000822.json": {
+      "piece_count": 30,
+      "total_set_area": 884997.2940410001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000823.json": {
+      "piece_count": 29,
+      "total_set_area": 221263.0792025,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000824.json": {
+      "piece_count": 22,
+      "total_set_area": 209529.43004500002,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000825.json": {
+      "piece_count": 31,
+      "total_set_area": 602887.3957174999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000826.json": {
+      "piece_count": 17,
+      "total_set_area": 232120.8039755,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000827.json": {
+      "piece_count": 29,
+      "total_set_area": 321128.1655995,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000828.json": {
+      "piece_count": 17,
+      "total_set_area": 646624.7431545,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000829.json": {
+      "piece_count": 14,
+      "total_set_area": 209848.24042800002,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000830.json": {
+      "piece_count": 19,
+      "total_set_area": 646707.993808,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000831.json": {
+      "piece_count": 16,
+      "total_set_area": 353535.404073,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000832.json": {
+      "piece_count": 17,
+      "total_set_area": 297353.428237,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000833.json": {
+      "piece_count": 33,
+      "total_set_area": 812314.557512,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000834.json": {
+      "piece_count": 21,
+      "total_set_area": 360295.04126,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000835.json": {
+      "piece_count": 22,
+      "total_set_area": 591079.5071945,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000836.json": {
+      "piece_count": 15,
+      "total_set_area": 238821.39439149993,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000837.json": {
+      "piece_count": 32,
+      "total_set_area": 416914.9213605,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000838.json": {
+      "piece_count": 13,
+      "total_set_area": 408000.90265400003,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000839.json": {
+      "piece_count": 24,
+      "total_set_area": 381203.8068700001,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000840.json": {
+      "piece_count": 23,
+      "total_set_area": 292903.3653135,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000841.json": {
+      "piece_count": 21,
+      "total_set_area": 222478.67757050003,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000842.json": {
+      "piece_count": 38,
+      "total_set_area": 680928.0613775001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000843.json": {
+      "piece_count": 15,
+      "total_set_area": 214723.4618935,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000844.json": {
+      "piece_count": 21,
+      "total_set_area": 255558.22719349997,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000845.json": {
+      "piece_count": 18,
+      "total_set_area": 357687.2017730001,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000846.json": {
+      "piece_count": 24,
+      "total_set_area": 220915.53163649997,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000847.json": {
+      "piece_count": 28,
+      "total_set_area": 386650.86841150007,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000848.json": {
+      "piece_count": 32,
+      "total_set_area": 585976.9328905001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000849.json": {
+      "piece_count": 35,
+      "total_set_area": 494408.44907650014,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000850.json": {
+      "piece_count": 31,
+      "total_set_area": 535728.10118,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000851.json": {
+      "piece_count": 29,
+      "total_set_area": 451135.3290469999,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000852.json": {
+      "piece_count": 20,
+      "total_set_area": 276356.3867065001,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000853.json": {
+      "piece_count": 18,
+      "total_set_area": 216648.26706650003,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000854.json": {
+      "piece_count": 25,
+      "total_set_area": 1007555.4726999999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000855.json": {
+      "piece_count": 30,
+      "total_set_area": 730013.9268965,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000856.json": {
+      "piece_count": 19,
+      "total_set_area": 289941.49250899995,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000857.json": {
+      "piece_count": 19,
+      "total_set_area": 263914.12360950006,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000858.json": {
+      "piece_count": 18,
+      "total_set_area": 243108.47151800003,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000859.json": {
+      "piece_count": 26,
+      "total_set_area": 494919.0412475,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000860.json": {
+      "piece_count": 32,
+      "total_set_area": 637230.8620554999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000861.json": {
+      "piece_count": 12,
+      "total_set_area": 352797.06437250006,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000862.json": {
+      "piece_count": 35,
+      "total_set_area": 501843.09098299994,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000863.json": {
+      "piece_count": 38,
+      "total_set_area": 467979.5482865001,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000864.json": {
+      "piece_count": 30,
+      "total_set_area": 847400.7469779999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000865.json": {
+      "piece_count": 30,
+      "total_set_area": 462859.68594700005,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000866.json": {
+      "piece_count": 23,
+      "total_set_area": 316795.51455500006,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000867.json": {
+      "piece_count": 22,
+      "total_set_area": 309081.91990800004,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000868.json": {
+      "piece_count": 33,
+      "total_set_area": 1018083.07416,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000869.json": {
+      "piece_count": 33,
+      "total_set_area": 302090.205877,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000870.json": {
+      "piece_count": 17,
+      "total_set_area": 230275.09665199998,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000871.json": {
+      "piece_count": 13,
+      "total_set_area": 220750.7642425,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000872.json": {
+      "piece_count": 15,
+      "total_set_area": 284756.1280175001,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000873.json": {
+      "piece_count": 40,
+      "total_set_area": 874600.8831130001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000874.json": {
+      "piece_count": 29,
+      "total_set_area": 277652.01805,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000875.json": {
+      "piece_count": 29,
+      "total_set_area": 460844.71140600013,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000876.json": {
+      "piece_count": 29,
+      "total_set_area": 566013.80383,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000877.json": {
+      "piece_count": 23,
+      "total_set_area": 282818.86607000005,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000878.json": {
+      "piece_count": 30,
+      "total_set_area": 459770.2514850001,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000879.json": {
+      "piece_count": 28,
+      "total_set_area": 388592.1670285001,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000880.json": {
+      "piece_count": 14,
+      "total_set_area": 283010.471623,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000881.json": {
+      "piece_count": 34,
+      "total_set_area": 214992.59197749998,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000882.json": {
+      "piece_count": 25,
+      "total_set_area": 374797.6759565,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000883.json": {
+      "piece_count": 37,
+      "total_set_area": 620398.8206084999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000884.json": {
+      "piece_count": 13,
+      "total_set_area": 214427.61817499998,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000885.json": {
+      "piece_count": 18,
+      "total_set_area": 371711.00936050003,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000886.json": {
+      "piece_count": 25,
+      "total_set_area": 578872.0832765001,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000887.json": {
+      "piece_count": 26,
+      "total_set_area": 719886.012216,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000888.json": {
+      "piece_count": 23,
+      "total_set_area": 587872.5571895,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000889.json": {
+      "piece_count": 40,
+      "total_set_area": 463464.6286289999,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000890.json": {
+      "piece_count": 13,
+      "total_set_area": 358572.5291819999,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000891.json": {
+      "piece_count": 33,
+      "total_set_area": 496442.29413999995,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000892.json": {
+      "piece_count": 19,
+      "total_set_area": 375534.44918299996,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000893.json": {
+      "piece_count": 32,
+      "total_set_area": 682106.5482925,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000894.json": {
+      "piece_count": 26,
+      "total_set_area": 613665.032819,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000895.json": {
+      "piece_count": 26,
+      "total_set_area": 210498.96295699992,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000896.json": {
+      "piece_count": 17,
+      "total_set_area": 292933.45224400004,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000897.json": {
+      "piece_count": 15,
+      "total_set_area": 282001.62115200004,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000898.json": {
+      "piece_count": 40,
+      "total_set_area": 613888.662651,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000899.json": {
+      "piece_count": 34,
+      "total_set_area": 497090.0585395,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000900.json": {
+      "piece_count": 31,
+      "total_set_area": 439672.0605685001,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000901.json": {
+      "piece_count": 29,
+      "total_set_area": 637930.9061954999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000902.json": {
+      "piece_count": 28,
+      "total_set_area": 472707.9357155001,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000903.json": {
+      "piece_count": 23,
+      "total_set_area": 612500.0801215001,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000904.json": {
+      "piece_count": 29,
+      "total_set_area": 439531.05182199995,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000905.json": {
+      "piece_count": 15,
+      "total_set_area": 497228.5292875001,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000906.json": {
+      "piece_count": 17,
+      "total_set_area": 403755.4084435,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000907.json": {
+      "piece_count": 35,
+      "total_set_area": 624484.73932,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000908.json": {
+      "piece_count": 15,
+      "total_set_area": 207653.88489849993,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000909.json": {
+      "piece_count": 17,
+      "total_set_area": 386549.2433710001,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000910.json": {
+      "piece_count": 28,
+      "total_set_area": 353429.51533499995,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000911.json": {
+      "piece_count": 12,
+      "total_set_area": 293775.7736465,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000912.json": {
+      "piece_count": 22,
+      "total_set_area": 669329.1669929998,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000913.json": {
+      "piece_count": 24,
+      "total_set_area": 216326.03221,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000914.json": {
+      "piece_count": 29,
+      "total_set_area": 768231.8340885,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000915.json": {
+      "piece_count": 40,
+      "total_set_area": 816866.9402055001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000916.json": {
+      "piece_count": 14,
+      "total_set_area": 273910.825614,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000917.json": {
+      "piece_count": 24,
+      "total_set_area": 242072.50656999997,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000918.json": {
+      "piece_count": 29,
+      "total_set_area": 549836.0826575,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000919.json": {
+      "piece_count": 23,
+      "total_set_area": 608368.0312305,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000920.json": {
+      "piece_count": 19,
+      "total_set_area": 477515.33488449996,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000921.json": {
+      "piece_count": 28,
+      "total_set_area": 672794.3588595,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000922.json": {
+      "piece_count": 22,
+      "total_set_area": 261247.14388650007,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000923.json": {
+      "piece_count": 23,
+      "total_set_area": 226664.05221500003,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000924.json": {
+      "piece_count": 20,
+      "total_set_area": 310627.5784585,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000925.json": {
+      "piece_count": 21,
+      "total_set_area": 435897.2302145,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000926.json": {
+      "piece_count": 34,
+      "total_set_area": 230356.26389349997,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000927.json": {
+      "piece_count": 29,
+      "total_set_area": 543134.387774,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000928.json": {
+      "piece_count": 28,
+      "total_set_area": 613593.5878745,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000929.json": {
+      "piece_count": 37,
+      "total_set_area": 886679.1846964998,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000930.json": {
+      "piece_count": 15,
+      "total_set_area": 277319.89837849996,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000931.json": {
+      "piece_count": 27,
+      "total_set_area": 328652.84857800003,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000932.json": {
+      "piece_count": 15,
+      "total_set_area": 412180.42009699997,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000933.json": {
+      "piece_count": 34,
+      "total_set_area": 728685.75515,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000934.json": {
+      "piece_count": 35,
+      "total_set_area": 494418.1086914999,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000935.json": {
+      "piece_count": 32,
+      "total_set_area": 630188.7519670001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000936.json": {
+      "piece_count": 40,
+      "total_set_area": 695587.3806535001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000937.json": {
+      "piece_count": 33,
+      "total_set_area": 386522.943486,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000938.json": {
+      "piece_count": 15,
+      "total_set_area": 601658.7479729999,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000939.json": {
+      "piece_count": 29,
+      "total_set_area": 221275.94589499998,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000940.json": {
+      "piece_count": 21,
+      "total_set_area": 340789.302546,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000941.json": {
+      "piece_count": 24,
+      "total_set_area": 411747.73756199994,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000942.json": {
+      "piece_count": 28,
+      "total_set_area": 362647.1721115,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000943.json": {
+      "piece_count": 26,
+      "total_set_area": 445085.26517400006,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000944.json": {
+      "piece_count": 15,
+      "total_set_area": 349822.65145600005,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000945.json": {
+      "piece_count": 21,
+      "total_set_area": 223039.15426450002,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000946.json": {
+      "piece_count": 33,
+      "total_set_area": 652466.8188484999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000947.json": {
+      "piece_count": 32,
+      "total_set_area": 468205.29448549997,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000948.json": {
+      "piece_count": 31,
+      "total_set_area": 1178896.0280054999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000949.json": {
+      "piece_count": 22,
+      "total_set_area": 456750.354309,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000950.json": {
+      "piece_count": 24,
+      "total_set_area": 312923.5797035,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000951.json": {
+      "piece_count": 28,
+      "total_set_area": 992504.9398545003,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000952.json": {
+      "piece_count": 32,
+      "total_set_area": 467082.40824450005,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000953.json": {
+      "piece_count": 27,
+      "total_set_area": 763219.1935380001,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000954.json": {
+      "piece_count": 32,
+      "total_set_area": 593625.706806,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000955.json": {
+      "piece_count": 27,
+      "total_set_area": 396149.876778,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000956.json": {
+      "piece_count": 16,
+      "total_set_area": 341155.2184024999,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000957.json": {
+      "piece_count": 35,
+      "total_set_area": 272618.32582,
+      "stratum": "s2_0"
+    },
+    "ITHackathon/train/set_000958.json": {
+      "piece_count": 31,
+      "total_set_area": 727730.0055784999,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000959.json": {
+      "piece_count": 18,
+      "total_set_area": 327541.185643,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000960.json": {
+      "piece_count": 29,
+      "total_set_area": 647319.6855280001,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000961.json": {
+      "piece_count": 21,
+      "total_set_area": 418161.75279350014,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000962.json": {
+      "piece_count": 30,
+      "total_set_area": 459196.16321599996,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000963.json": {
+      "piece_count": 29,
+      "total_set_area": 486544.17399849993,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000964.json": {
+      "piece_count": 37,
+      "total_set_area": 643037.518127,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000965.json": {
+      "piece_count": 26,
+      "total_set_area": 415176.84084600006,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000966.json": {
+      "piece_count": 15,
+      "total_set_area": 203102.654415,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000967.json": {
+      "piece_count": 24,
+      "total_set_area": 354241.90492099995,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000968.json": {
+      "piece_count": 31,
+      "total_set_area": 894805.6213735,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000969.json": {
+      "piece_count": 32,
+      "total_set_area": 552211.9610105,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000970.json": {
+      "piece_count": 19,
+      "total_set_area": 389734.6501625,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000971.json": {
+      "piece_count": 20,
+      "total_set_area": 265710.7461465,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000972.json": {
+      "piece_count": 38,
+      "total_set_area": 771117.1291725001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000973.json": {
+      "piece_count": 28,
+      "total_set_area": 275425.2025435,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000974.json": {
+      "piece_count": 35,
+      "total_set_area": 691717.2124255002,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000975.json": {
+      "piece_count": 21,
+      "total_set_area": 608652.2715074999,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000976.json": {
+      "piece_count": 27,
+      "total_set_area": 344734.85807,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000977.json": {
+      "piece_count": 29,
+      "total_set_area": 478117.64060650003,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000978.json": {
+      "piece_count": 37,
+      "total_set_area": 901337.68776,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000979.json": {
+      "piece_count": 18,
+      "total_set_area": 371330.38337299996,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000980.json": {
+      "piece_count": 24,
+      "total_set_area": 313935.0086945,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000981.json": {
+      "piece_count": 23,
+      "total_set_area": 477964.58905499993,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000982.json": {
+      "piece_count": 28,
+      "total_set_area": 409072.34249049996,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000983.json": {
+      "piece_count": 36,
+      "total_set_area": 479153.15188200003,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000984.json": {
+      "piece_count": 17,
+      "total_set_area": 252463.719037,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000985.json": {
+      "piece_count": 25,
+      "total_set_area": 263774.32822850003,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000986.json": {
+      "piece_count": 16,
+      "total_set_area": 424590.83912,
+      "stratum": "s0_1"
+    },
+    "ITHackathon/train/set_000987.json": {
+      "piece_count": 16,
+      "total_set_area": 749959.5136664998,
+      "stratum": "s0_2"
+    },
+    "ITHackathon/train/set_000988.json": {
+      "piece_count": 29,
+      "total_set_area": 419622.7509235001,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000989.json": {
+      "piece_count": 24,
+      "total_set_area": 401858.3605699999,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000990.json": {
+      "piece_count": 34,
+      "total_set_area": 468440.51609,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000991.json": {
+      "piece_count": 23,
+      "total_set_area": 364804.8776705,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000992.json": {
+      "piece_count": 26,
+      "total_set_area": 509842.184984,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000993.json": {
+      "piece_count": 25,
+      "total_set_area": 335722.8289910001,
+      "stratum": "s1_0"
+    },
+    "ITHackathon/train/set_000994.json": {
+      "piece_count": 22,
+      "total_set_area": 497165.2181564999,
+      "stratum": "s1_1"
+    },
+    "ITHackathon/train/set_000995.json": {
+      "piece_count": 29,
+      "total_set_area": 772600.6420679999,
+      "stratum": "s1_2"
+    },
+    "ITHackathon/train/set_000996.json": {
+      "piece_count": 20,
+      "total_set_area": 302967.47566049994,
+      "stratum": "s0_0"
+    },
+    "ITHackathon/train/set_000997.json": {
+      "piece_count": 30,
+      "total_set_area": 698033.5936540001,
+      "stratum": "s2_2"
+    },
+    "ITHackathon/train/set_000998.json": {
+      "piece_count": 38,
+      "total_set_area": 356694.92000200006,
+      "stratum": "s2_1"
+    },
+    "ITHackathon/train/set_000999.json": {
+      "piece_count": 18,
+      "total_set_area": 364896.8495,
+      "stratum": "s0_1"
+    }
+  }
+}

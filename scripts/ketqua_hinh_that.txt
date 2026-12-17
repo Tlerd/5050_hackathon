@@ -1,0 +1,21 @@
+Chay 20 file
+000000.json | 15.04s | Hop le: True | So bo: 25 | Vai thua: 2726792 mm2 | Ti le dung vai: 69.7%
+000001.json | 24.69s | Hop le: True | So bo: 20 | Vai thua: 2606699 mm2 | Ti le dung vai: 71.0%
+000002.json | 42.00s | Hop le: True | So bo: 23 | Vai thua: 2550529 mm2 | Ti le dung vai: 71.7%
+000003.json | 24.70s | Hop le: True | So bo: 14 | Vai thua: 2866830 mm2 | Ti le dung vai: 68.1%
+000004.json | 24.78s | Hop le: True | So bo: 12 | Vai thua: 2767865 mm2 | Ti le dung vai: 69.2%
+000005.json | 12.90s | Hop le: True | So bo: 19 | Vai thua: 2480530 mm2 | Ti le dung vai: 72.4%
+000006.json | 9.14s | Hop le: True | So bo: 13 | Vai thua: 3194611 mm2 | Ti le dung vai: 64.5%
+000007.json | 16.11s | Hop le: True | So bo: 12 | Vai thua: 3125769 mm2 | Ti le dung vai: 65.3%
+000008.json | 18.91s | Hop le: True | So bo: 8 | Vai thua: 3519986 mm2 | Ti le dung vai: 60.9%
+000009.json | 22.02s | Hop le: True | So bo: 23 | Vai thua: 2495459 mm2 | Ti le dung vai: 72.3%
+000010.json | 20.87s | Hop le: True | So bo: 19 | Vai thua: 2613432 mm2 | Ti le dung vai: 71.0%
+000011.json | 21.16s | Hop le: True | So bo: 8 | Vai thua: 2641278 mm2 | Ti le dung vai: 70.7%
+000012.json | 11.47s | Hop le: True | So bo: 19 | Vai thua: 3125725 mm2 | Ti le dung vai: 65.3%
+000013.json | 43.50s | Hop le: True | So bo: 24 | Vai thua: 2618299 mm2 | Ti le dung vai: 70.9%
+000014.json | 37.77s | Hop le: True | So bo: 17 | Vai thua: 2835140 mm2 | Ti le dung vai: 68.5%
+000015.json | 23.98s | Hop le: True | So bo: 9 | Vai thua: 2647390 mm2 | Ti le dung vai: 70.6%
+000016.json | 26.41s | Hop le: True | So bo: 14 | Vai thua: 2810447 mm2 | Ti le dung vai: 68.8%
+000017.json | 24.44s | Hop le: True | So bo: 12 | Vai thua: 2775881 mm2 | Ti le dung vai: 69.2%
+000018.json | 18.13s | Hop le: True | So bo: 12 | Vai thua: 3396055 mm2 | Ti le dung vai: 62.3%
+000019.json | 21.66s | Hop le: True | So bo: 17 | Vai thua: 2967233 mm2 | Ti le dung vai: 67.0%

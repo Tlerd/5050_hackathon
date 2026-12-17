@@ -1,0 +1,39 @@
+{
+ "workers_luot1": 7,
+ "n": 1000,
+ "valid": 1000,
+ "invalid_files": [],
+ "empty_files": [],
+ "util_mean": 0.7104293981214608,
+ "util_min": 0.6000933584620001,
+ "util_max": 0.8261124324633333,
+ "util_min_file": "ITHackathon/train/set_000563.json",
+ "util_max_file": "ITHackathon/train/set_000295.json",
+ "wall_median": 23.7755,
+ "wall_p95": 54.19294999999998,
+ "wall_max": 92.165,
+ "cpu_median": 23.672,
+ "cpu_p95": 54.03474999999998,
+ "cpu_max": 91.594,
+ "so_file_chay_lai": 1,
+ "nhom_chay_lai_util_truoc": 0.7728673236661666,
+ "nhom_chay_lai_util_sau": 0.7728673236661666,
+ "util_mean_luot1_thuan": 0.7104293981214608,
+ "chi_tiet_nhom_chay_lai": [
+  {
+   "file": "ITHackathon/train/set_000749.json",
+   "truoc": {
+    "sets": 33,
+    "util": 0.7728673236661666,
+    "wall": 108.53,
+    "cpu": 108.062
+   },
+   "sau": {
+    "sets": 33,
+    "util": 0.7728673236661666,
+    "wall": 76.652,
+    "cpu": 76.359
+   }
+  }
+ ]
+}

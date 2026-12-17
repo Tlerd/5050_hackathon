@@ -1,0 +1,20 @@
+# Bộ nhớ đệm Python
+__pycache__/
+*.pyc
+# File tạm và đầu ra thử
+*.tmp
+*.out
+nohup.out
+# Video quay màn hình
+*.mp4
+# Bố cục tạm sinh ra khi chạy thử (tái tạo được bằng script)
+scripts/kq_*.json
+scripts/kq_hop_bao/
+test_tron/kq_*.json
+test_tron/so_sanh_*.json
+results/do_gio_tmp/
+results/kq_*.json
+# Mọi file lớn hơn 50 MB nên thêm vào đây khi xuất hiện (hiện chưa có)
+
+# Bộ dữ liệu của đề có repo git riêng bên trong, không đưa vào repo này
+ITHackathon/

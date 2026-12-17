@@ -1,0 +1,58 @@
+0 set_000005.json mac_dinh 11.5s util=0.7244 valid= True
+0 set_000005.json thang 9.2s util=0.7625 valid= True
+1 set_000068.json mac_dinh 18.4s util=0.6384 valid= True
+1 set_000068.json thang 18.0s util=0.6964 valid= True
+2 set_000118.json mac_dinh 17.1s util=0.6904 valid= True
+2 set_000118.json thang 14.5s util=0.6904 valid= True
+3 set_000181.json mac_dinh 39.9s util=0.6419 valid= True
+3 set_000181.json thang 38.7s util=0.6756 valid= True
+4 set_000216.json mac_dinh 16.3s util=0.6392 valid= True
+4 set_000216.json thang 16.1s util=0.7191 valid= True
+5 set_000262.json mac_dinh 23.9s util=0.6705 valid= True
+5 set_000262.json thang 22.6s util=0.7078 valid= True
+6 set_000333.json mac_dinh 46.2s util=0.7109 valid= True
+6 set_000333.json thang 41.7s util=0.7447 valid= True
+7 set_000388.json mac_dinh 11.9s util=0.6537 valid= True
+7 set_000388.json thang 10.8s util=0.6537 valid= True
+8 set_000447.json mac_dinh 73.1s util=0.7288 valid= True
+8 set_000447.json thang 66.6s util=0.7288 valid= True
+9 set_000496.json mac_dinh 22.1s util=0.6330 valid= True
+9 set_000496.json thang 20.0s util=0.6816 valid= True
+10 set_000536.json mac_dinh 11.2s util=0.5737 valid= True
+10 set_000536.json thang 11.6s util=0.7172 valid= True
+11 set_000590.json mac_dinh 23.2s util=0.6719 valid= True
+11 set_000590.json thang 17.8s util=0.6719 valid= True
+12 set_000648.json mac_dinh 42.3s util=0.6720 valid= True
+12 set_000648.json thang 43.4s util=0.7116 valid= True
+13 set_000707.json mac_dinh 37.1s util=0.7456 valid= True
+13 set_000707.json thang 34.0s util=0.7953 valid= True
+14 set_000744.json mac_dinh 21.9s util=0.6591 valid= True
+14 set_000744.json thang 22.2s util=0.7323 valid= True
+15 set_000783.json mac_dinh 17.8s util=0.6578 valid= True
+15 set_000783.json thang 15.4s util=0.6907 valid= True
+16 set_000835.json mac_dinh 13.8s util=0.6568 valid= True
+16 set_000835.json thang 12.5s util=0.6568 valid= True
+17 set_000866.json mac_dinh 28.9s util=0.7040 valid= True
+17 set_000866.json thang 23.2s util=0.7040 valid= True
+18 set_000910.json mac_dinh 31.6s util=0.6676 valid= True
+18 set_000910.json thang 32.0s util=0.7069 valid= True
+19 set_000953.json mac_dinh 13.2s util=0.6784 valid= True
+19 set_000953.json thang 10.5s util=0.6784 valid= True
+{
+ "mac_dinh": {
+  "n": 20,
+  "all_valid": true,
+  "mean_util": 0.6709102772940612,
+  "median_sec": 22.000277399958577,
+  "p95_sec": 47.525050190015484,
+  "max_sec": 73.09677379997447
+ },
+ "thang": {
+  "n": 20,
+  "all_valid": true,
+  "mean_util": 0.7062955347639778,
+  "median_sec": 18.974971699994057,
+  "p95_sec": 44.52687970504632,
+  "max_sec": 66.63003769994248
+ }
+}

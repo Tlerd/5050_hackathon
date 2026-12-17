@@ -1,0 +1,266 @@
+{
+ "tom_tat": {
+  "mac_dinh": {
+   "n": 20,
+   "all_valid": true,
+   "mean_util": 0.6709102772940612,
+   "median_sec": 22.000277399958577,
+   "p95_sec": 47.525050190015484,
+   "max_sec": 73.09677379997447
+  },
+  "thang": {
+   "n": 20,
+   "all_valid": true,
+   "mean_util": 0.7062955347639778,
+   "median_sec": 18.974971699994057,
+   "p95_sec": 44.52687970504632,
+   "max_sec": 66.63003769994248
+  }
+ },
+ "chi_tiet": {
+  "mac_dinh": [
+   {
+    "file": "ITHackathon/train/set_000005.json",
+    "valid": true,
+    "util": 0.7243855893935002,
+    "sec": 11.450922099989839
+   },
+   {
+    "file": "ITHackathon/train/set_000068.json",
+    "valid": true,
+    "util": 0.6384109311506667,
+    "sec": 18.363648600061424
+   },
+   {
+    "file": "ITHackathon/train/set_000118.json",
+    "valid": true,
+    "util": 0.6904136140831111,
+    "sec": 17.076707000029273
+   },
+   {
+    "file": "ITHackathon/train/set_000181.json",
+    "valid": true,
+    "util": 0.6418526910474446,
+    "sec": 39.89489389990922
+   },
+   {
+    "file": "ITHackathon/train/set_000216.json",
+    "valid": true,
+    "util": 0.6392429211413334,
+    "sec": 16.315943800029345
+   },
+   {
+    "file": "ITHackathon/train/set_000262.json",
+    "valid": true,
+    "util": 0.670512515629,
+    "sec": 23.944175200071186
+   },
+   {
+    "file": "ITHackathon/train/set_000333.json",
+    "valid": true,
+    "util": 0.7108705817558334,
+    "sec": 46.17917000001762
+   },
+   {
+    "file": "ITHackathon/train/set_000388.json",
+    "valid": true,
+    "util": 0.6537499012223336,
+    "sec": 11.862380199949257
+   },
+   {
+    "file": "ITHackathon/train/set_000447.json",
+    "valid": true,
+    "util": 0.7288186902765,
+    "sec": 73.09677379997447
+   },
+   {
+    "file": "ITHackathon/train/set_000496.json",
+    "valid": true,
+    "util": 0.6329516527410556,
+    "sec": 22.05116639996413
+   },
+   {
+    "file": "ITHackathon/train/set_000536.json",
+    "valid": true,
+    "util": 0.5737305354242221,
+    "sec": 11.237580900080502
+   },
+   {
+    "file": "ITHackathon/train/set_000590.json",
+    "valid": true,
+    "util": 0.6719448282846666,
+    "sec": 23.21230089990422
+   },
+   {
+    "file": "ITHackathon/train/set_000648.json",
+    "valid": true,
+    "util": 0.6720385010260557,
+    "sec": 42.31798100005835
+   },
+   {
+    "file": "ITHackathon/train/set_000707.json",
+    "valid": true,
+    "util": 0.7456051799616666,
+    "sec": 37.14998449990526
+   },
+   {
+    "file": "ITHackathon/train/set_000744.json",
+    "valid": true,
+    "util": 0.6590831729045,
+    "sec": 21.949388399953023
+   },
+   {
+    "file": "ITHackathon/train/set_000783.json",
+    "valid": true,
+    "util": 0.6578430540566665,
+    "sec": 17.811294400016777
+   },
+   {
+    "file": "ITHackathon/train/set_000835.json",
+    "valid": true,
+    "util": 0.6567550079938889,
+    "sec": 13.838905400014482
+   },
+   {
+    "file": "ITHackathon/train/set_000866.json",
+    "valid": true,
+    "util": 0.7039900323444446,
+    "sec": 28.858601000043564
+   },
+   {
+    "file": "ITHackathon/train/set_000910.json",
+    "valid": true,
+    "util": 0.6675890845216665,
+    "sec": 31.628946300013922
+   },
+   {
+    "file": "ITHackathon/train/set_000953.json",
+    "valid": true,
+    "util": 0.6784170609226667,
+    "sec": 13.206436399952509
+   }
+  ],
+  "thang": [
+   {
+    "file": "ITHackathon/train/set_000005.json",
+    "valid": true,
+    "util": 0.7625111467300002,
+    "sec": 9.178200700087473
+   },
+   {
+    "file": "ITHackathon/train/set_000068.json",
+    "valid": true,
+    "util": 0.6964482885280001,
+    "sec": 17.962385799968615
+   },
+   {
+    "file": "ITHackathon/train/set_000118.json",
+    "valid": true,
+    "util": 0.6904136140831111,
+    "sec": 14.468722900026478
+   },
+   {
+    "file": "ITHackathon/train/set_000181.json",
+    "valid": true,
+    "util": 0.6756344116288889,
+    "sec": 38.71013859997038
+   },
+   {
+    "file": "ITHackathon/train/set_000216.json",
+    "valid": true,
+    "util": 0.719148286284,
+    "sec": 16.142942799953744
+   },
+   {
+    "file": "ITHackathon/train/set_000262.json",
+    "valid": true,
+    "util": 0.7077632109417222,
+    "sec": 22.597077199956402
+   },
+   {
+    "file": "ITHackathon/train/set_000333.json",
+    "valid": true,
+    "util": 0.7447215618394446,
+    "sec": 41.69408269994892
+   },
+   {
+    "file": "ITHackathon/train/set_000388.json",
+    "valid": true,
+    "util": 0.6537499012223336,
+    "sec": 10.843542000046
+   },
+   {
+    "file": "ITHackathon/train/set_000447.json",
+    "valid": true,
+    "util": 0.7288186902765,
+    "sec": 66.63003769994248
+   },
+   {
+    "file": "ITHackathon/train/set_000496.json",
+    "valid": true,
+    "util": 0.6816402414134445,
+    "sec": 19.9875576000195
+   },
+   {
+    "file": "ITHackathon/train/set_000536.json",
+    "valid": true,
+    "util": 0.7171631692802777,
+    "sec": 11.61799079994671
+   },
+   {
+    "file": "ITHackathon/train/set_000590.json",
+    "valid": true,
+    "util": 0.6719448282846666,
+    "sec": 17.80503230006434
+   },
+   {
+    "file": "ITHackathon/train/set_000648.json",
+    "valid": true,
+    "util": 0.711570177557,
+    "sec": 43.36355560005177
+   },
+   {
+    "file": "ITHackathon/train/set_000707.json",
+    "valid": true,
+    "util": 0.7953121919591111,
+    "sec": 33.99893540004268
+   },
+   {
+    "file": "ITHackathon/train/set_000744.json",
+    "valid": true,
+    "util": 0.7323146365605555,
+    "sec": 22.207849300000817
+   },
+   {
+    "file": "ITHackathon/train/set_000783.json",
+    "valid": true,
+    "util": 0.6907352067595,
+    "sec": 15.448621400049888
+   },
+   {
+    "file": "ITHackathon/train/set_000835.json",
+    "valid": true,
+    "util": 0.6567550079938889,
+    "sec": 12.500671399990097
+   },
+   {
+    "file": "ITHackathon/train/set_000866.json",
+    "valid": true,
+    "util": 0.7039900323444446,
+    "sec": 23.17384570010472
+   },
+   {
+    "file": "ITHackathon/train/set_000910.json",
+    "valid": true,
+    "util": 0.7068590306699999,
+    "sec": 32.04324480006471
+   },
+   {
+    "file": "ITHackathon/train/set_000953.json",
+    "valid": true,
+    "util": 0.6784170609226667,
+    "sec": 10.521787100005895
+   }
+  ]
+ }
+}
