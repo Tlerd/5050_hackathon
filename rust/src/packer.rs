@@ -9,9 +9,13 @@ use rstar::{RTree, RTreeObject, AABB};
 use serde::{Deserialize, Serialize};
 
 use crate::geom::{
-    circumscribed_circle_poly, compute_bbox, compute_edge_bboxes, norm_deg, piece_special_angles,
-    poly_within_dist, polygon_area, polygon_perimeter, convex_hull, rotate_and_normalize, BBox,
-    GeomScratch,
+    circumscribed_circle_poly, compute_bbox, compute_edge_bboxes, convex_hull, norm_deg,
+    piece_special_angles, poly_within_dist, polygon_area, polygon_perimeter,
+    rotate_and_normalize, rotate_and_normalize_full, BBox, GeomScratch,
+};
+use crate::jagua_cd::{poly_within_dist_jagua, EdgeBoxes, HazardIndex, Pole, Surrogate};
+use crate::sparrow_sep::{
+    squeeze_extra_sets, SepItemProto, SparrowSepConfig, Transform2D,
 };
 
 #[allow(dead_code)]
@@ -215,6 +219,9 @@ pub struct SearchConfig {
     pub random_restart_jitter: f64,
     pub random_restart_batch2_every: usize,
     pub max_full_attempts: Option<usize>,
+    pub enable_sparrow_sep: bool,
+    pub rust_phase_budget_ratio: f64,
+    pub sparrow_sep: SparrowSepConfig,
     pub portfolio: Vec<AttemptConfig>,
 }
 
@@ -249,6 +256,9 @@ impl Default for SearchConfig {
             random_restart_jitter: 0.25,
             random_restart_batch2_every: 5,
             max_full_attempts: None,
+            enable_sparrow_sep: true,
+            rust_phase_budget_ratio: 0.30,
+            sparrow_sep: SparrowSepConfig::default(),
             portfolio: default_portfolio(),
         }
     }
@@ -546,6 +556,11 @@ struct Variant {
     pts: Vec<[f64; 2]>,
     w: f64,
     h: f64,
+    cos_a: f64,
+    sin_a: f64,
+    shift_x: f64,
+    shift_y: f64,
+    ff_poles: Vec<Pole>,
 }
 
 #[derive(Clone)]
@@ -570,6 +585,8 @@ struct PieceMeta {
     min_w: f64,
     min_h: f64,
     concavity: f64,
+    surrogate: Option<Surrogate>,
+    pivot: [f64; 2],
 }
 
 #[derive(Clone)]
@@ -593,6 +610,7 @@ impl RTreeObject for PlacedEntry {
     }
 }
 
+#[derive(Debug)]
 struct HetGio;
 
 #[derive(Clone)]
@@ -618,14 +636,6 @@ impl SpatialChecker {
             tree: RTree::new(),
             used_len: 0.0,
         }
-    }
-
-    fn with_new_gap(&self, check_gap: f64) -> Self {
-        let mut cloned = self.clone();
-        let clamped_gap = check_gap.max(1.0001);
-        cloned.check_gap = clamped_gap;
-        cloned.check_gap_sq = clamped_gap * clamped_gap;
-        cloned
     }
 
     #[inline]
@@ -744,6 +754,152 @@ impl SpatialChecker {
     }
 }
 
+#[derive(Clone)]
+struct JaguaPlaced {
+    pts: Vec<[f64; 2]>,
+    bbox: BBox,
+    edge_boxes: EdgeBoxes,
+    ff_poles: Vec<Pole>,
+}
+
+#[derive(Clone)]
+struct JaguaPackChecker {
+    l: f64,
+    w: f64,
+    check_gap: f64,
+    check_gap_sq: f64,
+    use_poles: bool,
+    da_dat: Vec<JaguaPlaced>,
+    index: HazardIndex,
+    used_len: f64,
+}
+
+impl JaguaPackChecker {
+    fn new(l: f64, w: f64, check_gap: f64, use_poles: bool) -> Self {
+        let clamped_gap = check_gap.max(1.0001);
+        Self {
+            l,
+            w,
+            check_gap: clamped_gap,
+            check_gap_sq: clamped_gap * clamped_gap,
+            use_poles,
+            da_dat: Vec::new(),
+            index: HazardIndex::default(),
+            used_len: 0.0,
+        }
+    }
+
+    fn with_new_gap(&self, check_gap: f64) -> Self {
+        let mut cloned = self.clone();
+        let clamped_gap = check_gap.max(1.0001);
+        cloned.check_gap = clamped_gap;
+        cloned.check_gap_sq = clamped_gap * clamped_gap;
+        cloned
+    }
+
+    #[inline]
+    fn hop_le(&self, goc_pts: &[[f64; 2]], ff_poles: &[Pole], nx: f64, ny: f64, vw: f64, vh: f64) -> bool {
+        if nx < 0.0 || ny < 0.0 || nx + vw > self.l || ny + vh > self.w {
+            return false;
+        }
+        if self.da_dat.is_empty() {
+            return true;
+        }
+        let query = [
+            nx - self.check_gap,
+            ny - self.check_gap,
+            nx + vw + self.check_gap,
+            ny + vh + self.check_gap,
+        ];
+        let poles_a: &[Pole] = if self.use_poles { ff_poles } else { &[] };
+        !self.index.any_overlapping(query, |idx| {
+            let p = &self.da_dat[idx];
+            let poles_b: &[Pole] = if self.use_poles { &p.ff_poles } else { &[] };
+            poly_within_dist_jagua(
+                goc_pts,
+                poles_a,
+                nx,
+                ny,
+                vw,
+                vh,
+                &p.pts,
+                poles_b,
+                &p.bbox,
+                &p.edge_boxes,
+                self.check_gap,
+                self.check_gap_sq,
+            )
+        })
+    }
+
+    fn truot(
+        &self,
+        goc_pts: &[[f64; 2]],
+        ff_poles: &[Pole],
+        mut x: f64,
+        mut y: f64,
+        vw: f64,
+        vh: f64,
+        min_step: f64,
+        slide_down_first: bool,
+        deadline: f64,
+        t_start: Instant,
+    ) -> Result<(f64, f64), HetGio> {
+        let dirs: [(f64, f64); 2] = if slide_down_first {
+            [(0.0, -1.0), (-1.0, 0.0)]
+        } else {
+            [(-1.0, 0.0), (0.0, -1.0)]
+        };
+        let mut di = true;
+        while di {
+            if t_start.elapsed().as_secs_f64() > deadline {
+                return Err(HetGio);
+            }
+            di = false;
+            for &(dx, dy) in &dirs {
+                let mut buoc = 128.0_f64;
+                while buoc >= min_step {
+                    let nx = x + dx * buoc;
+                    let ny = y + dy * buoc;
+                    if self.hop_le(goc_pts, ff_poles, nx, ny, vw, vh) {
+                        x = nx;
+                        y = ny;
+                        di = true;
+                    } else {
+                        buoc *= 0.5;
+                    }
+                }
+            }
+        }
+        Ok((x, y))
+    }
+
+    fn place_piece(&mut self, pts: Vec<[f64; 2]>, ff_poles: Vec<Pole>) -> BBox {
+        let bbox = compute_bbox(&pts);
+        let edge_boxes = EdgeBoxes::new(&pts);
+        let idx = self.da_dat.len();
+        if bbox[2] > self.used_len {
+            self.used_len = bbox[2];
+        }
+        self.da_dat.push(JaguaPlaced {
+            pts,
+            bbox,
+            edge_boxes,
+            ff_poles,
+        });
+        self.index.insert(idx, bbox);
+        bbox
+    }
+
+    fn truncate_to(&mut self, old_len: usize, old_used_len: f64) {
+        if self.da_dat.len() > old_len {
+            self.da_dat.truncate(old_len);
+            self.index.truncate_keys_above(old_len);
+        }
+        self.used_len = old_used_len;
+    }
+}
+
 #[inline]
 fn insort_anchor(vec: &mut Vec<(Pt, usize)>, item: (Pt, usize)) {
     let pos = vec.partition_point(|&(p, _)| p < item.0);
@@ -806,7 +962,7 @@ impl AnchorPool {
     }
 
     fn rebuild_for_pieces(
-        placed: &[PlacedPiece],
+        placed: &[JaguaPlaced],
         gap: f64,
         kind: AnchorKind,
         num_types: usize,
@@ -891,9 +1047,10 @@ impl AnchorPool {
 
 #[derive(Clone)]
 struct PackState {
-    checker: SpatialChecker,
+    checker: JaguaPackChecker,
     anchors: AnchorPool,
     placements: Vec<PlacementOutput>,
+    placed_transforms: Vec<(usize, Transform2D)>,
     sets: usize,
 }
 
@@ -924,6 +1081,11 @@ fn build_variants_for_meta(
             pts,
             w: 2.0 * r,
             h: 2.0 * r,
+            cos_a: 1.0,
+            sin_a: 0.0,
+            shift_x: 0.0,
+            shift_y: 0.0,
+            ff_poles: vec![Pole { x: r, y: r, r }],
         }];
     }
     let Some(verts) = meta.orig_verts.as_ref() else {
@@ -951,14 +1113,31 @@ fn build_variants_for_meta(
             continue;
         }
         seen_angles.push(deg);
-        let (pts, vw, vh) = rotate_and_normalize(verts, deg);
+        let (pts, vw, vh, c, s, sx, sy) = rotate_and_normalize_full(verts, deg);
         if vw > l || vh > w_fabric {
             continue;
         }
+        let ff_poles = match &meta.surrogate {
+            Some(sg) => sg
+                .ff_poles()
+                .iter()
+                .map(|p| Pole {
+                    x: p.x * c - p.y * s + sx,
+                    y: p.x * s + p.y * c + sy,
+                    r: p.r,
+                })
+                .collect(),
+            None => Vec::new(),
+        };
         let var = Variant {
             pts,
             w: vw,
             h: vh,
+            cos_a: c,
+            sin_a: s,
+            shift_x: sx,
+            shift_y: sy,
+            ff_poles,
         };
         if dedup && ra.iter().any(|v| variants_match(v, &var)) {
             continue;
@@ -968,7 +1147,7 @@ fn build_variants_for_meta(
     ra
 }
 
-fn precompute_metas(data: &InputData) -> Vec<PieceMeta> {
+fn precompute_metas(data: &InputData, with_surrogates: bool) -> Vec<PieceMeta> {
     let mut metas = Vec::with_capacity(data.pieces.len());
     for p in &data.pieces {
         if let Some(r) = p.radius {
@@ -989,6 +1168,12 @@ fn precompute_metas(data: &InputData) -> Vec<PieceMeta> {
                 min_w: d,
                 min_h: d,
                 concavity: d * d - area,
+                surrogate: if with_surrogates {
+                    Some(Surrogate::from_circle(0.0, 0.0, r))
+                } else {
+                    None
+                },
+                pivot: [0.0, 0.0],
             });
             continue;
         }
@@ -1018,6 +1203,19 @@ fn precompute_metas(data: &InputData) -> Vec<PieceMeta> {
         min_w = min_w.min(mw.min(mh));
         min_h = min_h.min(mw.min(mh));
 
+        let surrogate = if with_surrogates {
+            Some(Surrogate::from_polygon(verts, area))
+        } else {
+            None
+        };
+        let pivot = match &surrogate {
+            Some(sg) if !sg.poles.is_empty() => [sg.poles[0].x, sg.poles[0].y],
+            _ => {
+                let bb = compute_bbox(verts);
+                [0.5 * (bb[0] + bb[2]), 0.5 * (bb[1] + bb[3])]
+            }
+        };
+
         metas.push(PieceMeta {
             id: p.id.clone(),
             quantity: p.quantity,
@@ -1033,6 +1231,8 @@ fn precompute_metas(data: &InputData) -> Vec<PieceMeta> {
             min_w,
             min_h,
             concavity: (min_bbox_area - area).max(0.0),
+            surrogate,
+            pivot,
         });
     }
     metas
@@ -1258,12 +1458,7 @@ fn rollback_pack_state(
     added_pts: &[Pt],
     dead_undo: &[(usize, usize)],
 ) {
-    let grew = state.checker.da_dat.len() > old_da_len;
-    if grew {
-        state.checker.da_dat.truncate(old_da_len);
-        state.checker.rebuild_tree();
-    }
-    state.checker.used_len = old_used_len;
+    state.checker.truncate_to(old_da_len, old_used_len);
     state.anchors.rollback(old_next_id, added_pts, dead_undo);
 }
 
@@ -1272,6 +1467,7 @@ fn rollback_pack_state(
 /// `Ok(false)` if it did not fit (leaving `state` unmodified), or `Err(HetGio)` on deadline.
 fn try_pack_batch(
     state: &mut PackState,
+    metas: &[PieceMeta],
     types: &[PieceType],
     order: &[TemplateItem],
     batch_sets: usize,
@@ -1279,7 +1475,6 @@ fn try_pack_batch(
     deadline: f64,
     moc_giam: Option<f64>,
     t_start: Instant,
-    scratch: &mut GeomScratch,
 ) -> Result<bool, HetGio> {
     let old_da_len = state.checker.da_dat.len();
     let old_used_len = state.checker.used_len;
@@ -1287,6 +1482,7 @@ fn try_pack_batch(
     let mut added_pts: Vec<Pt> = Vec::with_capacity(order.len() * 8);
     let mut dead_undo: Vec<(usize, usize)> = Vec::with_capacity(256);
     let mut tam = Vec::with_capacity(order.len());
+    let mut tam_tr = Vec::with_capacity(order.len());
     let l = state.checker.l;
     let w_fabric = state.checker.w;
     let gap = cfg.gap.max(cfg.check_gap).max(1.0002);
@@ -1343,7 +1539,9 @@ fn try_pack_batch(
                     continue;
                 }
                 if ay + var.h > w_fabric
-                    || !state.checker.hop_le(&var.pts, ax, ay, var.w, var.h, scratch)
+                    || !state
+                        .checker
+                        .hop_le(&var.pts, &var.ff_poles, ax, ay, var.w, var.h)
                 {
                     if valid_seen == 0 {
                         state.anchors.mark_dead_tracked(slot, pt_id, &mut dead_undo);
@@ -1353,6 +1551,7 @@ fn try_pack_batch(
                 }
                 let (sx, sy) = match state.checker.truot(
                     &var.pts,
+                    &var.ff_poles,
                     ax,
                     ay,
                     var.w,
@@ -1361,7 +1560,6 @@ fn try_pack_batch(
                     cfg.slide_down_first,
                     deadline,
                     t_start,
-                    scratch,
                 ) {
                     Ok(v) => v,
                     Err(HetGio) => {
@@ -1411,10 +1609,16 @@ fn try_pack_batch(
             return Ok(false);
         };
 
-        let placed_pts: Vec<[f64; 2]> = pt.variants[best_k]
-            .pts
+        let var = &pt.variants[best_k];
+        let placed_pts: Vec<[f64; 2]> = var.pts.iter().map(|&[vx, vy]| [vx + px, vy + py]).collect();
+        let placed_poles: Vec<Pole> = var
+            .ff_poles
             .iter()
-            .map(|&[vx, vy]| [vx + px, vy + py])
+            .map(|p| Pole {
+                x: p.x + px,
+                y: p.y + py,
+                r: p.r,
+            })
             .collect();
 
         let set_id = state.sets + item.set_offset + 1;
@@ -1425,6 +1629,14 @@ fn try_pack_batch(
                 vertices: None,
                 center: Some([px + r, py + r]),
             });
+            tam_tr.push((
+                item.type_idx,
+                Transform2D {
+                    rot_rad: 0.0,
+                    tx: px + r,
+                    ty: py + r,
+                },
+            ));
         } else {
             tam.push(PlacementOutput {
                 set_id,
@@ -1432,15 +1644,27 @@ fn try_pack_batch(
                 vertices: Some(placed_pts.clone()),
                 center: None,
             });
+            let piv = metas[item.type_idx].pivot;
+            let tx = piv[0] * var.cos_a - piv[1] * var.sin_a + var.shift_x + px;
+            let ty = piv[0] * var.sin_a + piv[1] * var.cos_a + var.shift_y + py;
+            tam_tr.push((
+                item.type_idx,
+                Transform2D {
+                    rot_rad: var.sin_a.atan2(var.cos_a),
+                    tx,
+                    ty,
+                },
+            ));
         }
 
-        let bbox = state.checker.place_piece(placed_pts);
+        let bbox = state.checker.place_piece(placed_pts, placed_poles);
         state
             .anchors
             .add_bbox_tracked(bbox, gap, cfg.anchors, &mut added_pts);
     }
 
     state.placements.extend(tam);
+    state.placed_transforms.extend(tam_tr);
     state.sets += batch_sets;
     Ok(true)
 }
@@ -1451,6 +1675,7 @@ struct SolutionRecord {
     used_len: f64,
     attempt_name: String,
     output: OutputData,
+    placed_transforms: Vec<(usize, Transform2D)>,
     /// Snapshots of `PackState` at `(sets - 2, sets - 1, sets)` if available.
     snapshots: Vec<PackState>,
 }
@@ -1514,16 +1739,17 @@ fn run_full_attempt(
     deadline: f64,
     t_start: Instant,
     moc_giam: Option<f64>,
+    use_poles: bool,
 ) -> (SolutionRecord, bool) {
     let max_variants = types.iter().map(|t| t.variants.len()).max().unwrap_or(1).max(1);
     let mut state = PackState {
-        checker: SpatialChecker::new(l, w_fabric, cfg.check_gap),
+        checker: JaguaPackChecker::new(l, w_fabric, cfg.check_gap, use_poles),
         anchors: AnchorPool::new(types.len(), max_variants),
         placements: Vec::new(),
+        placed_transforms: Vec::new(),
         sets: 0,
     };
     let mut ring: Vec<PackState> = Vec::with_capacity(4);
-    let mut scratch = GeomScratch::default();
     let mut rng = Rng64::new(base_seed ^ cfg.seed_offset);
     let mut timed_out = false;
 
@@ -1553,6 +1779,7 @@ fn run_full_attempt(
         };
         match try_pack_batch(
             &mut state,
+            metas,
             types,
             order_slice,
             batch,
@@ -1560,7 +1787,6 @@ fn run_full_attempt(
             deadline,
             moc_giam,
             t_start,
-            &mut scratch,
         ) {
             Ok(true) => {
                 ring.push(state.clone());
@@ -1575,6 +1801,7 @@ fn run_full_attempt(
                         build_order(metas, 1, cfg.ordering, cfg.order_jitter, &mut rng);
                     match try_pack_batch(
                         &mut state,
+                        metas,
                         types,
                         &single_order,
                         1,
@@ -1582,7 +1809,6 @@ fn run_full_attempt(
                         deadline,
                         moc_giam,
                         t_start,
-                        &mut scratch,
                     ) {
                         Ok(true) => {
                             ring.push(state.clone());
@@ -1610,12 +1836,14 @@ fn run_full_attempt(
     let used_len = state.checker.used_len;
     let sets = state.sets;
     let placements = state.placements;
+    let placed_transforms = state.placed_transforms;
     (
         SolutionRecord {
             sets,
             used_len,
             attempt_name: cfg.name.clone(),
             output: OutputData { placements },
+            placed_transforms,
             snapshots: ring,
         },
         timed_out,
@@ -1659,7 +1887,6 @@ fn run_tail_attempt(
     cfg: &SearchConfig,
     deadline: f64,
     t_start: Instant,
-    scratch: &mut GeomScratch,
 ) -> Result<Option<SolutionRecord>, HetGio> {
     let nsnap = base_snapshots.len();
     if nsnap == 0 {
@@ -1681,6 +1908,7 @@ fn run_tail_attempt(
             max_variants,
         ),
         placements: base_state.placements.clone(),
+        placed_transforms: base_state.placed_transforms.clone(),
         sets: base_state.sets,
     };
 
@@ -1754,6 +1982,7 @@ fn run_tail_attempt(
         );
         if !try_pack_batch(
             &mut state,
+            metas,
             types,
             &order,
             target_sets_added,
@@ -1761,7 +1990,6 @@ fn run_tail_attempt(
             deadline,
             None,
             t_start,
-            scratch,
         )? {
             return Ok(None);
         }
@@ -1770,6 +1998,7 @@ fn run_tail_attempt(
         let extra_order = build_order(metas, 1, ord, attempt_cfg.order_jitter, &mut rng);
         if try_pack_batch(
             &mut state,
+            metas,
             types,
             &extra_order,
             1,
@@ -1777,7 +2006,6 @@ fn run_tail_attempt(
             deadline,
             None,
             t_start,
-            scratch,
         )? {
             ring.push(state.clone());
         }
@@ -1787,6 +2015,7 @@ fn run_tail_attempt(
             let order = build_order(metas, 1, ord, attempt_cfg.order_jitter, &mut rng);
             if !try_pack_batch(
                 &mut state,
+                metas,
                 types,
                 &order,
                 1,
@@ -1794,7 +2023,6 @@ fn run_tail_attempt(
                 deadline,
                 None,
                 t_start,
-                scratch,
             )? {
                 break;
             }
@@ -1818,15 +2046,94 @@ fn run_tail_attempt(
         output: OutputData {
             placements: state.placements,
         },
+        placed_transforms: state.placed_transforms,
         snapshots: ring,
     }))
+}
+
+fn build_lbf_compressed_seed(
+    metas: &[PieceMeta],
+    types: &[PieceType],
+    l: f64,
+    w_fabric: f64,
+    target_sets: usize,
+    gap: f64,
+    seed: u64,
+    deadline: f64,
+    t_start: Instant,
+) -> Option<Vec<(usize, Transform2D)>> {
+    let l_wide = l * 2.5;
+    let max_variants = types.iter().map(|t| t.variants.len()).max().unwrap_or(1).max(1);
+    let mut state = PackState {
+        checker: JaguaPackChecker::new(l_wide, w_fabric, gap, true),
+        anchors: AnchorPool::new(types.len(), max_variants),
+        placements: Vec::new(),
+        placed_transforms: Vec::new(),
+        sets: 0,
+    };
+    let mut rng = Rng64::new(seed);
+    let cfg = AttemptConfig {
+        name: "lbf_seed".to_string(),
+        angles_count: 16,
+        use_mbr: true,
+        use_le: true,
+        dedup_variants: true,
+        ordering: OrderingKind::PerturbedArea,
+        order_jitter: 0.20,
+        anchors: AnchorKind::Pt6,
+        gap,
+        check_gap: gap,
+        slide_min_step: 0.08,
+        k_cand: 1,
+        place_score: PlaceScoreKind::RightX,
+        score_wy: 0.0,
+        batch_sets: 1,
+        slide_down_first: (seed & 1) == 1,
+        late_reduce: false,
+        seed_offset: 0,
+    };
+
+    for _ in 0..target_sets {
+        let order = build_order(metas, 1, cfg.ordering, cfg.order_jitter, &mut rng);
+        match try_pack_batch(
+            &mut state,
+            metas,
+            types,
+            &order,
+            1,
+            &cfg,
+            deadline,
+            None,
+            t_start,
+        ) {
+            Ok(true) => {}
+            _ => return None,
+        }
+    }
+
+    let used = state.checker.used_len;
+    if used <= l {
+        return Some(state.placed_transforms);
+    }
+
+    let scale = (l - 2.0) / used.max(l + 1.0);
+    let mut out = state.placed_transforms;
+    for (idx, (_, tr)) in out.iter_mut().enumerate() {
+        let bb = state.checker.da_dat[idx].bbox;
+        let half_w_l = (tr.tx - bb[0]).max(0.0);
+        let half_w_r = (bb[2] - tr.tx).max(0.0);
+        let new_tx = (tr.tx * scale + 1.0).clamp(half_w_l, (l - half_w_r).max(half_w_l));
+        tr.tx = new_tx;
+    }
+    Some(out)
 }
 
 pub fn pack_data(data: &InputData, cfg: &SearchConfig, t_start: Instant) -> PackResult {
     let l = data.l;
     let w_fabric = data.w;
     let han = (cfg.time_limit - cfg.safety_margin).max(0.1);
-    let metas = precompute_metas(data);
+    let is_default_only = matches!(cfg.mode, RunMode::Default);
+    let metas = precompute_metas(data, !is_default_only);
 
     let cache: Mutex<HashMap<(usize, bool, bool, bool), Arc<Vec<PieceType>>>> =
         Mutex::new(HashMap::new());
@@ -1866,9 +2173,10 @@ pub fn pack_data(data: &InputData, cfg: &SearchConfig, t_start: Instant) -> Pack
         han,
         t_start,
         moc_giam_default,
+        !is_default_only,
     );
 
-    if matches!(cfg.mode, RunMode::Default) || base_timed_out {
+    if is_default_only || base_timed_out {
         return PackResult {
             output: base_sol.output,
             sets: base_sol.sets,
@@ -1879,6 +2187,13 @@ pub fn pack_data(data: &InputData, cfg: &SearchConfig, t_start: Instant) -> Pack
             best_attempt: base_sol.attempt_name,
         };
     }
+
+    let rust_deadline = if cfg.enable_sparrow_sep {
+        let ratio = cfg.rust_phase_budget_ratio.clamp(0.05, 0.95);
+        (han * ratio).max(t_start.elapsed().as_secs_f64() + 0.2).min(han)
+    } else {
+        han
+    };
 
     let best_mutex = Mutex::new(base_sol.clone());
     let pool_mutex = Mutex::new(vec![base_sol]);
@@ -1891,7 +2206,7 @@ pub fn pack_data(data: &InputData, cfg: &SearchConfig, t_start: Instant) -> Pack
     } else {
         0.0
     };
-    let phase1_deadline = han * (1.0 - tail_ratio);
+    let phase1_deadline = rust_deadline * (1.0 - tail_ratio);
     let n_threads = cfg.threads.max(1);
     let portfolio = &cfg.portfolio;
     let next_idx = AtomicUsize::new(0);
@@ -1982,6 +2297,7 @@ pub fn pack_data(data: &InputData, cfg: &SearchConfig, t_start: Instant) -> Pack
                     phase1_deadline,
                     t_start,
                     None,
+                    true,
                 );
                 if timed_out {
                     any_timed_out.store(true, AtomicOrdering::Relaxed);
@@ -1995,8 +2311,8 @@ pub fn pack_data(data: &InputData, cfg: &SearchConfig, t_start: Instant) -> Pack
         }
     });
 
-    // Phase 2: Tail squeeze and tail repack on top-K best layouts until `han`.
-    if cfg.enable_tail_squeeze && t_start.elapsed().as_secs_f64() < han {
+    // Phase 2: Tail squeeze and tail repack on top-K best layouts until `rust_deadline`.
+    if cfg.enable_tail_squeeze && t_start.elapsed().as_secs_f64() < rust_deadline {
         let depths = if cfg.tail_repack_depths.is_empty() {
             vec![0]
         } else {
@@ -2019,9 +2335,8 @@ pub fn pack_data(data: &InputData, cfg: &SearchConfig, t_start: Instant) -> Pack
         std::thread::scope(|s| {
             for _ in 0..n_threads {
                 s.spawn(|| {
-                    let mut scratch = GeomScratch::default();
                     loop {
-                        if t_start.elapsed().as_secs_f64() > han {
+                        if t_start.elapsed().as_secs_f64() > rust_deadline {
                             any_timed_out.store(true, AtomicOrdering::Relaxed);
                             break;
                         }
@@ -2053,9 +2368,8 @@ pub fn pack_data(data: &InputData, cfg: &SearchConfig, t_start: Instant) -> Pack
                             &metas,
                             &tail_types,
                             cfg,
-                            han,
+                            rust_deadline,
                             t_start,
-                            &mut scratch,
                         ) {
                             Ok(Some(sol)) => {
                                 tail_attempts_run.fetch_add(1, AtomicOrdering::Relaxed);
@@ -2077,14 +2391,621 @@ pub fn pack_data(data: &InputData, cfg: &SearchConfig, t_start: Instant) -> Pack
         });
     }
 
-    let final_best = best_mutex.into_inner().unwrap();
+    let mut final_best = best_mutex.into_inner().unwrap();
+
+    // Phase 3: Sparrow-style overlap-then-push-out separation for n+1 (and n+2 if time remains).
+    if cfg.enable_sparrow_sep && t_start.elapsed().as_secs_f64() < han - 0.3 {
+        let set_area: f64 = metas.iter().map(|m| m.area * (m.quantity as f64)).sum();
+        if ((final_best.sets + 1) as f64) * set_area <= l * w_fabric + 1e-6 {
+            let protos: Vec<SepItemProto> = metas
+                .iter()
+                .enumerate()
+                .map(|(i, m)| {
+                    if let Some(r) = m.radius {
+                        SepItemProto::new_circle(i, m.id.clone(), m.quantity, r)
+                    } else {
+                        let verts = m.orig_verts.as_deref().unwrap_or(&[]);
+                        let surr = m
+                            .surrogate
+                            .as_ref()
+                            .expect("surrogates built in non-default mode");
+                        SepItemProto::new_poly(
+                            i,
+                            m.id.clone(),
+                            m.quantity,
+                            verts,
+                            surr,
+                            m.mbr_deg,
+                            m.le_deg,
+                            cfg.sparrow_sep.sampler_angles,
+                            l,
+                            w_fabric,
+                        )
+                    }
+                })
+                .collect();
+
+            let lbf_types = get_or_build_types(
+                &cache,
+                &metas,
+                l * 2.5,
+                w_fabric,
+                VariantCacheKey {
+                    angles_count: 16,
+                    use_mbr: true,
+                    use_le: true,
+                    dedup: true,
+                },
+            );
+
+            if let Some(outcome) = squeeze_extra_sets(
+                l,
+                w_fabric,
+                &protos,
+                final_best.sets,
+                &final_best.placed_transforms,
+                set_area,
+                &cfg.sparrow_sep,
+                cfg.seed,
+                han,
+                t_start,
+                |target_sets, s| {
+                    build_lbf_compressed_seed(
+                        &metas,
+                        &lbf_types,
+                        l,
+                        w_fabric,
+                        target_sets,
+                        cfg.sparrow_sep.sep_gap,
+                        s,
+                        han,
+                        t_start,
+                    )
+                },
+            ) {
+                if outcome.sets > final_best.sets {
+                    final_best.sets = outcome.sets;
+                    final_best.used_len = outcome.used_len;
+                    final_best.output = outcome.output;
+                    final_best.attempt_name = format!("sparrow_sep_k{}", outcome.sets);
+                }
+            }
+        }
+    }
+
     PackResult {
         output: final_best.output,
         sets: final_best.sets,
         used_len: final_best.used_len,
-        timed_out: any_timed_out.load(AtomicOrdering::Relaxed),
+        timed_out: any_timed_out.load(AtomicOrdering::Relaxed)
+            || t_start.elapsed().as_secs_f64() >= han,
         attempts_run: attempts_run.load(AtomicOrdering::Relaxed),
         tail_attempts_run: tail_attempts_run.load(AtomicOrdering::Relaxed),
         best_attempt: final_best.attempt_name,
+    }
+}
+
+pub struct CdBenchStats {
+    pub surrogate_init_ms: f64,
+    pub rstar_ms: f64,
+    pub jagua_nopole_ms: f64,
+    pub jagua_poles_ms: f64,
+    pub rstar_sets: usize,
+    pub jagua_nopole_sets: usize,
+    pub jagua_poles_sets: usize,
+    pub rstar_len: f64,
+    pub jagua_nopole_len: f64,
+    pub jagua_poles_len: f64,
+}
+
+struct JaguaPlacedPiece {
+    pts: Vec<[f64; 2]>,
+    bbox: BBox,
+    edge_boxes: EdgeBoxes,
+    ff_poles: Vec<Pole>,
+}
+
+struct JaguaChecker {
+    l: f64,
+    w: f64,
+    check_gap: f64,
+    check_gap_sq: f64,
+    use_poles: bool,
+    da_dat: Vec<JaguaPlacedPiece>,
+    index: HazardIndex,
+    used_len: f64,
+}
+
+impl JaguaChecker {
+    fn new(l: f64, w: f64, check_gap: f64, use_poles: bool) -> Self {
+        let clamped_gap = check_gap.max(1.0001);
+        Self {
+            l,
+            w,
+            check_gap: clamped_gap,
+            check_gap_sq: clamped_gap * clamped_gap,
+            use_poles,
+            da_dat: Vec::new(),
+            index: HazardIndex::default(),
+            used_len: 0.0,
+        }
+    }
+
+    #[inline]
+    fn hop_le(
+        &self,
+        goc_pts: &[[f64; 2]],
+        ff_poles: &[Pole],
+        nx: f64,
+        ny: f64,
+        vw: f64,
+        vh: f64,
+    ) -> bool {
+        if nx < 0.0 || ny < 0.0 || nx + vw > self.l || ny + vh > self.w {
+            return false;
+        }
+        if self.da_dat.is_empty() {
+            return true;
+        }
+        let query = [
+            nx - self.check_gap,
+            ny - self.check_gap,
+            nx + vw + self.check_gap,
+            ny + vh + self.check_gap,
+        ];
+        let poles_a: &[Pole] = if self.use_poles { ff_poles } else { &[] };
+        !self.index.any_overlapping(query, |idx| {
+            let p = &self.da_dat[idx];
+            let poles_b: &[Pole] = if self.use_poles { &p.ff_poles } else { &[] };
+            poly_within_dist_jagua(
+                goc_pts,
+                poles_a,
+                nx,
+                ny,
+                vw,
+                vh,
+                &p.pts,
+                poles_b,
+                &p.bbox,
+                &p.edge_boxes,
+                self.check_gap,
+                self.check_gap_sq,
+            )
+        })
+    }
+
+    fn truot(
+        &self,
+        goc_pts: &[[f64; 2]],
+        ff_poles: &[Pole],
+        mut x: f64,
+        mut y: f64,
+        vw: f64,
+        vh: f64,
+        min_step: f64,
+        slide_down_first: bool,
+    ) -> (f64, f64) {
+        let dirs: [(f64, f64); 2] = if slide_down_first {
+            [(0.0, -1.0), (-1.0, 0.0)]
+        } else {
+            [(-1.0, 0.0), (0.0, -1.0)]
+        };
+        let mut di = true;
+        while di {
+            di = false;
+            for &(dx, dy) in &dirs {
+                let mut buoc = 128.0_f64;
+                while buoc >= min_step {
+                    let nx = x + dx * buoc;
+                    let ny = y + dy * buoc;
+                    if self.hop_le(goc_pts, ff_poles, nx, ny, vw, vh) {
+                        x = nx;
+                        y = ny;
+                        di = true;
+                    } else {
+                        buoc *= 0.5;
+                    }
+                }
+            }
+        }
+        (x, y)
+    }
+
+    fn place_piece(&mut self, pts: Vec<[f64; 2]>, ff_poles: Vec<Pole>) -> BBox {
+        let bbox = compute_bbox(&pts);
+        let edge_boxes = EdgeBoxes::new(&pts);
+        let idx = self.da_dat.len();
+        if bbox[2] > self.used_len {
+            self.used_len = bbox[2];
+        }
+        self.da_dat.push(JaguaPlacedPiece {
+            pts,
+            bbox,
+            edge_boxes,
+            ff_poles,
+        });
+        self.index.insert(idx, bbox);
+        bbox
+    }
+
+    fn truncate_to(&mut self, old_len: usize, old_used_len: f64) {
+        if self.da_dat.len() > old_len {
+            self.da_dat.truncate(old_len);
+            self.index.truncate_keys_above(old_len);
+        }
+        self.used_len = old_used_len;
+    }
+}
+
+struct BenchVar {
+    pts: Vec<[f64; 2]>,
+    w: f64,
+    h: f64,
+    ff_poles: Vec<Pole>,
+}
+
+fn build_bench_vars(
+    meta: &PieceMeta,
+    surr: Option<&Surrogate>,
+    l: f64,
+    w_fabric: f64,
+    angles_count: usize,
+    use_mbr: bool,
+    use_le: bool,
+    dedup: bool,
+) -> Vec<BenchVar> {
+    if let Some(r) = meta.radius {
+        let pts = circumscribed_circle_poly(r, 128);
+        return vec![BenchVar {
+            pts,
+            w: 2.0 * r,
+            h: 2.0 * r,
+            ff_poles: vec![Pole { x: r, y: r, r }],
+        }];
+    }
+    let Some(verts) = meta.orig_verts.as_ref() else {
+        return Vec::new();
+    };
+    let n_ang = angles_count.max(1);
+    let step = 360.0 / (n_ang as f64);
+    let mut angles: Vec<f64> = (0..n_ang).map(|i| norm_deg((i as f64) * step)).collect();
+    if use_mbr {
+        for q in 0..4 {
+            angles.push(norm_deg(meta.mbr_deg + 90.0 * (q as f64)));
+        }
+    }
+    if use_le {
+        for q in 0..4 {
+            angles.push(norm_deg(meta.le_deg + 90.0 * (q as f64)));
+        }
+    }
+    let mut ra: Vec<BenchVar> = Vec::with_capacity(angles.len());
+    let mut seen: Vec<f64> = Vec::with_capacity(angles.len());
+    for deg in angles {
+        if dedup && seen.iter().any(|&a| (a - deg).abs() < 1e-4) {
+            continue;
+        }
+        seen.push(deg);
+        let (pts, vw, vh, c, s, tx, ty) = rotate_and_normalize_full(verts, deg);
+        if vw > l || vh > w_fabric {
+            continue;
+        }
+        let ff_poles = match surr {
+            Some(sg) => sg
+                .ff_poles()
+                .iter()
+                .map(|p| Pole {
+                    x: p.x * c - p.y * s + tx,
+                    y: p.x * s + p.y * c + ty,
+                    r: p.r,
+                })
+                .collect(),
+            None => Vec::new(),
+        };
+        let dup_v = dedup
+            && ra.iter().any(|v| {
+                (v.w - vw).abs() <= 1e-5
+                    && (v.h - vh).abs() <= 1e-5
+                    && v.pts.len() == pts.len()
+                    && v.pts
+                        .iter()
+                        .zip(&pts)
+                        .all(|(a, b)| (a[0] - b[0]).abs() <= 1e-4 && (a[1] - b[1]).abs() <= 1e-4)
+            });
+        if !dup_v {
+            ra.push(BenchVar {
+                pts,
+                w: vw,
+                h: vh,
+                ff_poles,
+            });
+        }
+    }
+    ra
+}
+
+fn run_jagua_bench(
+    metas: &[PieceMeta],
+    types: &[Vec<BenchVar>],
+    l: f64,
+    w_fabric: f64,
+    cfg: &AttemptConfig,
+    use_poles: bool,
+) -> (usize, f64) {
+    let max_variants = types.iter().map(|t| t.len()).max().unwrap_or(1).max(1);
+    let mut checker = JaguaChecker::new(l, w_fabric, cfg.check_gap, use_poles);
+    let mut anchors = AnchorPool::new(types.len(), max_variants);
+    let mut sets = 0usize;
+    let mut rng = Rng64::new(42 ^ cfg.seed_offset);
+    let order = build_order(metas, cfg.batch_sets.max(1), cfg.ordering, 0.0, &mut rng);
+    let gap = cfg.gap.max(cfg.check_gap).max(1.0002);
+    let k_cand = cfg.k_cand.max(1);
+    let min_step = cfg.slide_min_step.max(0.005);
+
+    loop {
+        let old_da_len = checker.da_dat.len();
+        let old_used_len = checker.used_len;
+        let old_next_id = anchors.next_id;
+        let mut added_pts: Vec<Pt> = Vec::with_capacity(order.len() * 8);
+        let mut dead_undo: Vec<(usize, usize)> = Vec::with_capacity(256);
+        let mut ok = true;
+
+        for item in &order {
+            let vars = &types[item.type_idx];
+            let mut tot: Option<((f64, f64, f64), usize, f64, f64)> = None;
+            for (k, var) in vars.iter().enumerate() {
+                let slot = anchors.slot(item.type_idx, k);
+                let n = anchors.neo_sorted.len();
+                let mut valid_seen = 0usize;
+                let mut i = 0usize;
+                while i < n {
+                    let (Pt(ax, ay), pt_id) = anchors.neo_sorted[i];
+                    if ax + var.w > l {
+                        break;
+                    }
+                    if anchors.is_dead(slot, pt_id) {
+                        i += 1;
+                        continue;
+                    }
+                    if ay + var.h > w_fabric
+                        || !checker.hop_le(&var.pts, &var.ff_poles, ax, ay, var.w, var.h)
+                    {
+                        if valid_seen == 0 {
+                            anchors.mark_dead_tracked(slot, pt_id, &mut dead_undo);
+                        }
+                        i += 1;
+                        continue;
+                    }
+                    let (sx, sy) = checker.truot(
+                        &var.pts,
+                        &var.ff_poles,
+                        ax,
+                        ay,
+                        var.w,
+                        var.h,
+                        min_step,
+                        cfg.slide_down_first,
+                    );
+                    let sc = eval_place_score(
+                        cfg.place_score,
+                        cfg.score_wy,
+                        checker.used_len,
+                        sx,
+                        sy,
+                        var.w,
+                    );
+                    if tot.is_none_or(|(best_sc, _, _, _)| score_better(sc, best_sc)) {
+                        tot = Some((sc, k, sx, sy));
+                    }
+                    valid_seen += 1;
+                    if valid_seen >= k_cand {
+                        break;
+                    }
+                    i += 1;
+                }
+            }
+            let Some((_, best_k, px, py)) = tot else {
+                ok = false;
+                break;
+            };
+            let var = &vars[best_k];
+            let placed_pts: Vec<[f64; 2]> =
+                var.pts.iter().map(|&[vx, vy]| [vx + px, vy + py]).collect();
+            let placed_poles: Vec<Pole> = var
+                .ff_poles
+                .iter()
+                .map(|p| Pole {
+                    x: p.x + px,
+                    y: p.y + py,
+                    r: p.r,
+                })
+                .collect();
+            let bbox = checker.place_piece(placed_pts, placed_poles);
+            anchors.add_bbox_tracked(bbox, gap, cfg.anchors, &mut added_pts);
+        }
+
+        if ok {
+            sets += cfg.batch_sets.max(1);
+        } else {
+            checker.truncate_to(old_da_len, old_used_len);
+            anchors.rollback(old_next_id, &added_pts, &dead_undo);
+            break;
+        }
+    }
+    (sets, checker.used_len)
+}
+
+fn run_rstar_bench(
+    metas: &[PieceMeta],
+    types: &[PieceType],
+    l: f64,
+    w_fabric: f64,
+    cfg: &AttemptConfig,
+) -> (usize, f64) {
+    let max_variants = types.iter().map(|t| t.variants.len()).max().unwrap_or(1).max(1);
+    let mut checker = SpatialChecker::new(l, w_fabric, cfg.check_gap);
+    let mut anchors = AnchorPool::new(types.len(), max_variants);
+    let mut scratch = GeomScratch::default();
+    let mut sets = 0usize;
+    let mut rng = Rng64::new(42 ^ cfg.seed_offset);
+    let order = build_order(metas, cfg.batch_sets.max(1), cfg.ordering, 0.0, &mut rng);
+    let gap = cfg.gap.max(cfg.check_gap).max(1.0002);
+    let k_cand = cfg.k_cand.max(1);
+    let min_step = cfg.slide_min_step.max(0.005);
+
+    loop {
+        let old_da_len = checker.da_dat.len();
+        let old_used_len = checker.used_len;
+        let old_next_id = anchors.next_id;
+        let mut added_pts: Vec<Pt> = Vec::with_capacity(order.len() * 8);
+        let mut dead_undo: Vec<(usize, usize)> = Vec::with_capacity(256);
+        let mut ok = true;
+
+        for item in &order {
+            let vars = &types[item.type_idx].variants;
+            let mut tot: Option<((f64, f64, f64), usize, f64, f64)> = None;
+            for (k, var) in vars.iter().enumerate() {
+                let slot = anchors.slot(item.type_idx, k);
+                let n = anchors.neo_sorted.len();
+                let mut valid_seen = 0usize;
+                let mut i = 0usize;
+                while i < n {
+                    let (Pt(ax, ay), pt_id) = anchors.neo_sorted[i];
+                    if ax + var.w > l {
+                        break;
+                    }
+                    if anchors.is_dead(slot, pt_id) {
+                        i += 1;
+                        continue;
+                    }
+                    if ay + var.h > w_fabric
+                        || !checker.hop_le(&var.pts, ax, ay, var.w, var.h, &mut scratch)
+                    {
+                        if valid_seen == 0 {
+                            anchors.mark_dead_tracked(slot, pt_id, &mut dead_undo);
+                        }
+                        i += 1;
+                        continue;
+                    }
+                    let (sx, sy) = checker
+                        .truot(
+                            &var.pts,
+                            ax,
+                            ay,
+                            var.w,
+                            var.h,
+                            min_step,
+                            cfg.slide_down_first,
+                            1e9,
+                            Instant::now(),
+                            &mut scratch,
+                        )
+                        .unwrap();
+                    let sc = eval_place_score(
+                        cfg.place_score,
+                        cfg.score_wy,
+                        checker.used_len,
+                        sx,
+                        sy,
+                        var.w,
+                    );
+                    if tot.is_none_or(|(best_sc, _, _, _)| score_better(sc, best_sc)) {
+                        tot = Some((sc, k, sx, sy));
+                    }
+                    valid_seen += 1;
+                    if valid_seen >= k_cand {
+                        break;
+                    }
+                    i += 1;
+                }
+            }
+            let Some((_, best_k, px, py)) = tot else {
+                ok = false;
+                break;
+            };
+            let var = &vars[best_k];
+            let placed_pts: Vec<[f64; 2]> =
+                var.pts.iter().map(|&[vx, vy]| [vx + px, vy + py]).collect();
+            let bbox = checker.place_piece(placed_pts);
+            anchors.add_bbox_tracked(bbox, gap, cfg.anchors, &mut added_pts);
+        }
+
+        if ok {
+            sets += cfg.batch_sets.max(1);
+        } else {
+            if checker.da_dat.len() > old_da_len {
+                checker.da_dat.truncate(old_da_len);
+                checker.rebuild_tree();
+            }
+            checker.used_len = old_used_len;
+            anchors.rollback(old_next_id, &added_pts, &dead_undo);
+            break;
+        }
+    }
+    (sets, checker.used_len)
+}
+
+pub fn bench_cd_comparison(data: &InputData) -> CdBenchStats {
+    let l = data.l;
+    let w_fabric = data.w;
+    let metas = precompute_metas(data, false);
+    let mut cfg = AttemptConfig::default();
+    cfg.late_reduce = false;
+    cfg.dedup_variants = true;
+    cfg.use_mbr = true;
+
+    let rstar_types: Vec<PieceType> = metas
+        .iter()
+        .map(|m| PieceType {
+            id: m.id.clone(),
+            variants: build_variants_for_meta(m, l, w_fabric, 8, true, false, true),
+            radius: m.radius,
+        })
+        .collect();
+
+    let t_surr = Instant::now();
+    let surrogates: Vec<Option<Surrogate>> = metas
+        .iter()
+        .map(|m| {
+            m.orig_verts
+                .as_ref()
+                .map(|v| Surrogate::from_polygon(v, m.area))
+        })
+        .collect();
+    let surrogate_init_ms = t_surr.elapsed().as_secs_f64() * 1000.0;
+
+    let jagua_types_nopole: Vec<Vec<BenchVar>> = metas
+        .iter()
+        .map(|m| build_bench_vars(m, None, l, w_fabric, 8, true, false, true))
+        .collect();
+    let jagua_types_poles: Vec<Vec<BenchVar>> = metas
+        .iter()
+        .zip(&surrogates)
+        .map(|(m, s)| build_bench_vars(m, s.as_ref(), l, w_fabric, 8, true, false, true))
+        .collect();
+
+    let t_rstar = Instant::now();
+    let (r_sets, r_len) = run_rstar_bench(&metas, &rstar_types, l, w_fabric, &cfg);
+    let rstar_ms = t_rstar.elapsed().as_secs_f64() * 1000.0;
+
+    let t_jn = Instant::now();
+    let (jn_sets, jn_len) = run_jagua_bench(&metas, &jagua_types_nopole, l, w_fabric, &cfg, false);
+    let jagua_nopole_ms = t_jn.elapsed().as_secs_f64() * 1000.0;
+
+    let t_jp = Instant::now();
+    let (jp_sets, jp_len) = run_jagua_bench(&metas, &jagua_types_poles, l, w_fabric, &cfg, true);
+    let jagua_poles_ms = t_jp.elapsed().as_secs_f64() * 1000.0;
+
+    CdBenchStats {
+        surrogate_init_ms,
+        rstar_ms,
+        jagua_nopole_ms,
+        jagua_poles_ms,
+        rstar_sets: r_sets,
+        jagua_nopole_sets: jn_sets,
+        jagua_poles_sets: jp_sets,
+        rstar_len: r_len,
+        jagua_nopole_len: jn_len,
+        jagua_poles_len: jp_len,
     }
 }

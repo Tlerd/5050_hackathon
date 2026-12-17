@@ -1,6 +1,3 @@
-mod geom;
-mod packer;
-
 use std::env;
 use std::fs::{self, File};
 use std::io::{BufReader, BufWriter};
@@ -8,7 +5,7 @@ use std::path::{Path, PathBuf};
 use std::process;
 use std::time::Instant;
 
-use packer::{pack_data, InputData, RunMode, SearchConfig};
+use xep_rust::packer::{pack_data, InputData, RunMode, SearchConfig};
 
 fn resolve_input_path(p: &str) -> PathBuf {
     let direct = PathBuf::from(p);

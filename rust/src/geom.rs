@@ -174,8 +174,11 @@ pub fn piece_special_angles(pts: &[[f64; 2]]) -> (f64, f64) {
 
 /// Rotate polygon CCW by `deg` degrees and shift so its bounding box starts at (0, 0).
 /// Preserves vertex count and vertex order (no flipping).
-/// Returns `(shifted_vertices, width, height)`.
-pub fn rotate_and_normalize(pts: &[[f64; 2]], deg: f64) -> (Vec<[f64; 2]>, f64, f64) {
+/// Returns `(shifted_vertices, width, height, cos_a, sin_a, shift_x, shift_y)`.
+pub fn rotate_and_normalize_full(
+    pts: &[[f64; 2]],
+    deg: f64,
+) -> (Vec<[f64; 2]>, f64, f64, f64, f64, f64, f64) {
     let rad = deg.to_radians();
     let c = rad.cos();
     let s = rad.sin();
@@ -207,7 +210,15 @@ pub fn rotate_and_normalize(pts: &[[f64; 2]], deg: f64) -> (Vec<[f64; 2]>, f64, 
         p[0] -= min_x;
         p[1] -= min_y;
     }
-    (out, max_x - min_x, max_y - min_y)
+    (out, max_x - min_x, max_y - min_y, c, s, -min_x, -min_y)
+}
+
+/// Rotate polygon CCW by `deg` degrees and shift so its bounding box starts at (0, 0).
+/// Preserves vertex count and vertex order (no flipping).
+/// Returns `(shifted_vertices, width, height)`.
+pub fn rotate_and_normalize(pts: &[[f64; 2]], deg: f64) -> (Vec<[f64; 2]>, f64, f64) {
+    let (out, w, h, _, _, _, _) = rotate_and_normalize_full(pts, deg);
+    (out, w, h)
 }
 
 /// Build a circumscribed `n`-sided regular polygon for a circle of radius `r`,
@@ -265,7 +276,7 @@ pub fn compute_bbox(pts: &[[f64; 2]]) -> BBox {
 }
 
 #[inline]
-fn point_in_polygon(px: f64, py: f64, pts: &[[f64; 2]]) -> bool {
+pub fn point_in_polygon(px: f64, py: f64, pts: &[[f64; 2]]) -> bool {
     let n = pts.len();
     let mut inside = false;
     let mut j = n - 1;
@@ -281,7 +292,7 @@ fn point_in_polygon(px: f64, py: f64, pts: &[[f64; 2]]) -> bool {
 }
 
 #[inline]
-fn point_in_polygon_translated(
+pub fn point_in_polygon_translated(
     px: f64,
     py: f64,
     pts: &[[f64; 2]],
@@ -303,7 +314,7 @@ fn point_in_polygon_translated(
 }
 
 #[inline]
-fn cross(ax: f64, ay: f64, bx: f64, by: f64) -> f64 {
+pub fn cross(ax: f64, ay: f64, bx: f64, by: f64) -> f64 {
     ax * by - ay * bx
 }
 
@@ -333,7 +344,7 @@ fn segs_properly_intersect(
 }
 
 #[inline]
-fn point_seg_dist_sq(px: f64, py: f64, ax: f64, ay: f64, bx: f64, by: f64) -> f64 {
+pub fn point_seg_dist_sq(px: f64, py: f64, ax: f64, ay: f64, bx: f64, by: f64) -> f64 {
     let dx = bx - ax;
     let dy = by - ay;
     let len_sq = dx * dx + dy * dy;
@@ -349,7 +360,7 @@ fn point_seg_dist_sq(px: f64, py: f64, ax: f64, ay: f64, bx: f64, by: f64) -> f6
 }
 
 #[inline]
-fn seg_seg_dist_sq(
+pub fn seg_seg_dist_sq(
     ax: f64,
     ay: f64,
     bx: f64,
@@ -370,7 +381,7 @@ fn seg_seg_dist_sq(
 }
 
 #[inline]
-fn bboxes_within_gap(a: &BBox, b: &BBox, gap: f64) -> bool {
+pub fn bboxes_within_gap(a: &BBox, b: &BBox, gap: f64) -> bool {
     !(a[2] + gap < b[0] || b[2] + gap < a[0] || a[3] + gap < b[1] || b[3] + gap < a[1])
 }
 
