@@ -3,7 +3,7 @@ import os, sys, json, subprocess, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "python"))
 RES = ROOT / "results"; TMP = RES / "do_gio_tmp"; TMP.mkdir(exist_ok=True)
 LOG = RES / "do_han_gio_log.jsonl"
 WORKERS = 7
@@ -19,11 +19,11 @@ PY = sys.executable
 def lenh(ver, f, lim, out):
     vao = str(ROOT / f)
     if ver == "truoc":
-        return [PY, str(ROOT / "scripts/chay_cu.py"), vao, out, str(lim)], {}
+        return [PY, str(ROOT / "tools/chay_cu.py"), vao, out, str(lim)], {}
     env = {"XEP_HAN_GIO": str(lim)}
     if ver == "sau_khong_giam":
         env["XEP_GIAM_CUOI"] = "0"
-    return [PY, str(ROOT / "scripts/xep_hinh.py"), vao, out], env
+    return [PY, str(ROOT / "python/xep_hinh.py"), vao, out], env
 
 
 def chay(job):

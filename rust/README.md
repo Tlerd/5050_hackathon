@@ -1,6 +1,6 @@
 # xep_rust
 
-Standalone Rust fabric-cutting packer ported from `scripts/xep_hinh.py`.
+Standalone Rust fabric-cutting packer ported from `python/xep_hinh.py`.
 
 ## Build
 
@@ -32,18 +32,18 @@ When `--mode deep` is active:
 
 ### Tuning & Held-Out Results (`split_seed42.json`, `--threads 1`)
 
-- Tuned with successive halving (`scripts/chinh_rust.py`, 24 configs -> 8 -> 4 -> 2 -> 800 tuning files at 10 s limit); frozen winner: `c06_a8_16_fast_tail50` (`72.32%` on 800 tuning files at 8 s active).
-- Held-out evaluation (`scripts/danh_gia_rust_sau.py`, 200 unseen files, `--time-limit 85 --safety-margin 3 --threads 1`):
+- Tuned with successive halving (`tools/chinh_rust.py`, 24 configs -> 8 -> 4 -> 2 -> 800 tuning files at 10 s limit); frozen winner: `c06_a8_16_fast_tail50` (`72.32%` on 800 tuning files at 8 s active).
+- Held-out evaluation (`tools/danh_gia_rust_sau.py`, 200 unseen files, `--time-limit 85 --safety-margin 3 --threads 1`):
   - **Default**: `200/200` valid, mean `70.63%` (median `0.29 s`, p95 `0.84 s`, max `1.37 s`).
   - **Deep search**: `200/200` valid, mean `72.52%` (median `82.02 s`, p95 `82.03 s`, max `82.04 s`).
   - **Paired gain**: `+1.89 pp` (95% bootstrap CI `[+1.55, +2.24] pp`), `83` improved / `117` equal / `0` worse.
 
 ## Compare
 
-Compare Python (`scripts/xep_hinh.py`) and Rust (`xep_rust`) using `scripts/kiem_tra.py`:
+Compare Python (`python/xep_hinh.py`) and Rust (`xep_rust`) using `python/kiem_tra.py`:
 
 ```powershell
-python scripts/so_sanh_rust.py --files 20 --extra set_000749.json --workers 7
+python tools/so_sanh_rust.py --files 20 --extra set_000749.json --workers 7
 ```
 
 ## What Is Ported

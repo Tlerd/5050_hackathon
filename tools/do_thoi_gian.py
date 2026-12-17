@@ -7,9 +7,9 @@ import json, sys, time
 from pathlib import Path
 import numpy as np
 
-# Thêm thư mục scripts vào đường dẫn để nạp pack_data và validate_layout
+# Thêm thư mục python vào đường dẫn để nạp pack_data và validate_layout
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "python"))
 from xep_hinh import DEFAULT_CFG, pack_data
 from kiem_tra import validate_layout
 

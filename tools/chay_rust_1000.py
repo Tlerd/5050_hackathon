@@ -17,11 +17,11 @@ from pathlib import Path
 
 import numpy as np
 
-# Gắn thư mục scripts vào sys.path để dùng lại đúng hàm kiểm tra chuẩn của dự án
-SCRIPTS_DIR = Path(__file__).resolve().parent
-ROOT = SCRIPTS_DIR.parent
-if str(SCRIPTS_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS_DIR))
+# Gắn thư mục python vào sys.path để dùng lại đúng hàm kiểm tra chuẩn của dự án
+ROOT = Path(__file__).resolve().parent.parent
+PYTHON_DIR = ROOT / "python"
+if str(PYTHON_DIR) not in sys.path:
+    sys.path.insert(0, str(PYTHON_DIR))
 
 from kiem_tra import validate_layout
 

@@ -8,10 +8,12 @@ nohup.out
 # Video quay màn hình
 *.mp4
 # Bố cục tạm sinh ra khi chạy thử (tái tạo được bằng script)
-scripts/kq_*.json
-scripts/kq_hop_bao/
-test_tron/kq_*.json
-test_tron/so_sanh_*.json
+kq_*.json
+python/kq_*.json
+tools/kq_*.json
+archive/kq_hop_bao/
+tests/test_tron/kq_*.json
+tests/test_tron/so_sanh_*.json
 results/do_gio_tmp/
 results/rust_1000_tmp/
 results/tmp_diag/
