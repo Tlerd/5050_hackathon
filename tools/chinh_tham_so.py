@@ -12,11 +12,11 @@ from pathlib import Path
 # numpy tính nhanh phân vị và trung bình hiệu năng các cấu hình
 import numpy as np
 
-# Thêm thư mục scripts vào sys.path để import trực tiếp pack_data và validate_layout trong cùng tiến trình
-SCRIPTS_DIR = Path(__file__).resolve().parent
-ROOT = SCRIPTS_DIR.parent
-if str(SCRIPTS_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS_DIR))
+# Thêm thư mục python vào sys.path để import trực tiếp pack_data và validate_layout trong cùng tiến trình
+ROOT = Path(__file__).resolve().parent.parent
+PYTHON_DIR = ROOT / "python"
+if str(PYTHON_DIR) not in sys.path:
+    sys.path.insert(0, str(PYTHON_DIR))
 
 from xep_hinh import pack_data
 from kiem_tra import validate_layout

@@ -1,6 +1,7 @@
 # Mô phỏng dòng lệnh của bản xep_hinh TRƯỚC khi sửa hạn giờ, để đo công bằng với bản mới (có thể đặt time_limit)
 import sys, time, json
-sys.path.insert(0, __import__("os").path.dirname(__file__))
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "archive"))
 import xep_hinh_truoc_gio as m
 vao, ra, lim = sys.argv[1], sys.argv[2], float(sys.argv[3])
 de = json.load(open(vao, encoding="utf-8"))
