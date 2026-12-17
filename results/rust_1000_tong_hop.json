@@ -1,0 +1,233 @@
+{
+  "n": 1000,
+  "valid": 1000,
+  "invalid": 0,
+  "invalid_files": [],
+  "empty": 0,
+  "empty_files": [],
+  "util_mean": 0.7104293981214608,
+  "util_min": 0.6000933584620001,
+  "util_min_file": "ITHackathon/train/set_000563.json",
+  "util_max": 0.8261124324633333,
+  "util_max_file": "ITHackathon/train/set_000295.json",
+  "sec_median": 0.24145,
+  "sec_p95": 0.545215,
+  "sec_max": 0.976,
+  "sec_mean": 0.2729825,
+  "sec_total": 272.9825,
+  "so_sanh_python": {
+    "n_common": 1000,
+    "py_util_mean": 0.7104293981214608,
+    "py_util_mean_tong_hop": 0.7104293981214608,
+    "py_wall_median": 23.7755,
+    "py_wall_p95": 54.19294999999998,
+    "py_wall_max": 92.165,
+    "rust_lower": 0,
+    "rust_equal": 1000,
+    "rust_higher": 0,
+    "worst_15": [
+      {
+        "file": "set_000000.json",
+        "py_util": 0.6970230857458333,
+        "rs_util": 0.6970230857458333,
+        "diff_pp": 0.0,
+        "py_sets": 25,
+        "rs_sets": 25,
+        "py_wall": 15.428,
+        "rs_sec": 0.1478
+      },
+      {
+        "file": "set_000001.json",
+        "py_util": 0.7458851356285,
+        "rs_util": 0.7458851356285,
+        "diff_pp": 0.0,
+        "py_sets": 21,
+        "rs_sets": 21,
+        "py_wall": 28.3,
+        "rs_sec": 0.253
+      },
+      {
+        "file": "set_000002.json",
+        "py_util": 0.7789215763472223,
+        "rs_util": 0.7789215763472223,
+        "diff_pp": 0.0,
+        "py_sets": 25,
+        "rs_sets": 25,
+        "py_wall": 50.665,
+        "rs_sec": 0.4083
+      },
+      {
+        "file": "set_000003.json",
+        "py_util": 0.7301393231841666,
+        "rs_util": 0.7301393231841666,
+        "diff_pp": 0.0,
+        "py_sets": 15,
+        "rs_sets": 15,
+        "py_wall": 30.749,
+        "rs_sec": 0.3109
+      },
+      {
+        "file": "set_000004.json",
+        "py_util": 0.6924594399226667,
+        "rs_util": 0.6924594399226667,
+        "diff_pp": 0.0,
+        "py_sets": 12,
+        "rs_sets": 12,
+        "py_wall": 31.294,
+        "rs_sec": 0.2918
+      },
+      {
+        "file": "set_000005.json",
+        "py_util": 0.7625111467300002,
+        "rs_util": 0.7625111467300002,
+        "diff_pp": 0.0,
+        "py_sets": 20,
+        "rs_sets": 20,
+        "py_wall": 12.303,
+        "rs_sec": 0.1247
+      },
+      {
+        "file": "set_000006.json",
+        "py_util": 0.6450431987501667,
+        "rs_util": 0.6450431987501667,
+        "diff_pp": 0.0,
+        "py_sets": 13,
+        "rs_sets": 13,
+        "py_wall": 8.419,
+        "rs_sec": 0.0876
+      },
+      {
+        "file": "set_000007.json",
+        "py_util": 0.7070833088951666,
+        "rs_util": 0.7070833088951666,
+        "diff_pp": 0.0,
+        "py_sets": 13,
+        "rs_sets": 13,
+        "py_wall": 17.708,
+        "rs_sec": 0.1845
+      },
+      {
+        "file": "set_000008.json",
+        "py_util": 0.6850017875154999,
+        "rs_util": 0.6850017875154999,
+        "diff_pp": 0.0,
+        "py_sets": 9,
+        "rs_sets": 9,
+        "py_wall": 22.098,
+        "rs_sec": 0.2129
+      },
+      {
+        "file": "set_000009.json",
+        "py_util": 0.7227268194351666,
+        "rs_util": 0.7227268194351666,
+        "diff_pp": 0.0,
+        "py_sets": 23,
+        "rs_sets": 23,
+        "py_wall": 23.25,
+        "rs_sec": 0.2219
+      },
+      {
+        "file": "set_000010.json",
+        "py_util": 0.7469670543077774,
+        "rs_util": 0.7469670543077774,
+        "diff_pp": 0.0,
+        "py_sets": 20,
+        "rs_sets": 20,
+        "py_wall": 21.077,
+        "rs_sec": 0.1992
+      },
+      {
+        "file": "set_000011.json",
+        "py_util": 0.7065246433208889,
+        "rs_util": 0.7065246433208889,
+        "diff_pp": 0.0,
+        "py_sets": 8,
+        "rs_sets": 8,
+        "py_wall": 23.097,
+        "rs_sec": 0.223
+      },
+      {
+        "file": "set_000012.json",
+        "py_util": 0.6870497145811111,
+        "rs_util": 0.6870497145811111,
+        "diff_pp": 0.0,
+        "py_sets": 20,
+        "rs_sets": 20,
+        "py_wall": 11.875,
+        "rs_sec": 0.1524
+      },
+      {
+        "file": "set_000013.json",
+        "py_util": 0.7681677339555555,
+        "rs_util": 0.7681677339555555,
+        "diff_pp": 0.0,
+        "py_sets": 26,
+        "rs_sets": 26,
+        "py_wall": 47.088,
+        "rs_sec": 0.42
+      },
+      {
+        "file": "set_000014.json",
+        "py_util": 0.6849844471523333,
+        "rs_util": 0.6849844471523333,
+        "diff_pp": 0.0,
+        "py_sets": 17,
+        "rs_sets": 17,
+        "py_wall": 39.48,
+        "rs_sec": 0.2832
+      }
+    ],
+    "best_5": [
+      {
+        "file": "set_000999.json",
+        "py_util": 0.6892496046111112,
+        "rs_util": 0.6892496046111112,
+        "diff_pp": 0.0,
+        "py_sets": 17,
+        "rs_sets": 17,
+        "py_wall": 18.668,
+        "rs_sec": 0.1903
+      },
+      {
+        "file": "set_000998.json",
+        "py_util": 0.7133898400040001,
+        "rs_util": 0.7133898400040001,
+        "diff_pp": 0.0,
+        "py_sets": 18,
+        "rs_sets": 18,
+        "py_wall": 49.533,
+        "rs_sec": 0.4722
+      },
+      {
+        "file": "set_000997.json",
+        "py_util": 0.6980335936540001,
+        "rs_util": 0.6980335936540001,
+        "diff_pp": 0.0,
+        "py_sets": 9,
+        "rs_sets": 9,
+        "py_wall": 19.843,
+        "rs_sec": 0.2041
+      },
+      {
+        "file": "set_000996.json",
+        "py_util": 0.7069241098744998,
+        "rs_util": 0.7069241098744998,
+        "diff_pp": 0.0,
+        "py_sets": 21,
+        "rs_sets": 21,
+        "py_wall": 25.133,
+        "rs_sec": 0.247
+      },
+      {
+        "file": "set_000995.json",
+        "py_util": 0.6867561262826666,
+        "rs_util": 0.6867561262826666,
+        "diff_pp": 0.0,
+        "py_sets": 8,
+        "rs_sets": 8,
+        "py_wall": 16.695,
+        "rs_sec": 0.1925
+      }
+    ]
+  }
+}

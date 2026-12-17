@@ -13,6 +13,7 @@ scripts/kq_hop_bao/
 test_tron/kq_*.json
 test_tron/so_sanh_*.json
 results/do_gio_tmp/
+results/rust_1000_tmp/
 results/kq_*.json
 # Mọi file lớn hơn 50 MB nên thêm vào đây khi xuất hiện (hiện chưa có)
 
