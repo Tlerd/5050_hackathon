@@ -39,11 +39,18 @@ def _reply(start_response, obj, status="200 OK"):
     return [data]
 
 
-KNOWN = {"config", "datasets", "runs", "validate", "_debug"}
+KNOWN = {"config", "datasets", "runs", "validate"}
 
 
 def _route_parts(environ) -> list[str]:
     """Route segments after /api. Vercel rewrites may leave the original path in a header or in PATH_INFO."""
+    from urllib.parse import parse_qs
+
+    q = parse_qs(environ.get("QUERY_STRING") or "").get("route")
+    if q:
+        parts = [p for p in q[0].split("/") if p]
+        if parts and parts[0] in KNOWN:
+            return parts
     keys = ("PATH_INFO", "HTTP_X_VERCEL_FORWARDED_PATH", "HTTP_X_MATCHED_PATH", "REQUEST_URI", "RAW_URI", "RAW_PATH")
     for k in keys:
         raw = (environ.get(k) or "").split("?")[0]
@@ -60,9 +67,6 @@ def app(environ, start_response):
     parts = _route_parts(environ)
     if method == "OPTIONS":
         return _reply(start_response, {}, "204 No Content")
-    if parts == ["_debug"]:
-        keys = ("PATH_INFO", "HTTP_X_VERCEL_FORWARDED_PATH", "HTTP_X_MATCHED_PATH", "REQUEST_URI", "RAW_URI", "RAW_PATH", "SCRIPT_NAME")
-        return _reply(start_response, {k: environ.get(k) for k in keys})
     try:
         demo = _get_demo()
         if method == "GET" and parts == ["config"]:
@@ -90,7 +94,4 @@ def app(environ, start_response):
         return _reply(start_response, {"error": str(e)}, "400 Bad Request")
     except Exception as e:  # database or CLI failure: report, do not crash the function
         return _reply(start_response, {"error": f"{type(e).__name__}: {e}"}, "500 Internal Server Error")
-    seen = {k: environ.get(k) for k in ("PATH_INFO", "QUERY_STRING") }
-    seen["header_names"] = sorted(k for k in environ if k.startswith("HTTP_"))
-    seen["path_headers"] = {k: v for k, v in environ.items() if k.startswith("HTTP_X_") and isinstance(v, str) and "/api" in v}
-    return _reply(start_response, {"error": "không có đường dẫn", "debug": seen}, "404 Not Found")
+    return _reply(start_response, {"error": "không có đường dẫn"}, "404 Not Found")

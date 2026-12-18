@@ -3,24 +3,8 @@
   "outputDirectory": "frontend",
   "rewrites": [
     {
-      "source": "/api/runs",
-      "destination": "/api/index"
-    },
-    {
-      "source": "/api/validate",
-      "destination": "/api/index"
-    },
-    {
-      "source": "/api/config",
-      "destination": "/api/index"
-    },
-    {
-      "source": "/api/datasets",
-      "destination": "/api/index"
-    },
-    {
-      "source": "/api/datasets/:id",
-      "destination": "/api/index"
+      "source": "/api/:path*",
+      "destination": "/api/index?route=:path*"
     }
   ],
   "functions": {
