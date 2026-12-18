@@ -22,6 +22,7 @@
 use std::cmp::Ordering;
 use std::f64::consts::PI;
 use std::time::Instant;
+use std::sync::atomic::{AtomicBool, Ordering as AtOrd};
 
 use serde::{Deserialize, Serialize};
 
@@ -64,6 +65,10 @@ pub struct SparrowSepConfig {
     pub stall_seconds: f64,
     /// Density stop rule: do not try a target whose inflated density (n*A'_set/(L*W)) exceeds this. 0 = off.
     pub max_density: f64,
+    /// Parallel independent attempts per n+1 target (1 = old behaviour).
+    pub sep_threads: usize,
+    /// If > 0: first try the density-predicted set count directly (budget in seconds), then fall back to n+1.
+    pub jump_seconds: f64,
     /// A'_set = sum q*(A + P*g/2 + pi*g^2/16). Filled in by the packer, not by config.
     #[serde(skip)]
     pub set_area_infl: f64,
@@ -84,6 +89,8 @@ impl Default for SparrowSepConfig {
             large_item_ch_percentile: 0.75,
             stall_seconds: 0.0,
             max_density: 0.0,
+            sep_threads: 1,
+            jump_seconds: 0.0,
             set_area_infl: 0.0,
         }
     }
@@ -1461,7 +1468,7 @@ fn build_warm_start(
     });
 
     for type_idx in order {
-        if t_start.elapsed().as_secs_f64() >= deadline {
+        if timed_out(t_start, deadline) {
             return None;
         }
         let Some((dt, _)) = search_placement(&layout, protos, type_idx, None, None, cfg, rng) else {
@@ -1513,7 +1520,7 @@ fn build_fresh_compressed_start(
     };
     let mut layout = SepLayout::new(l, w, gap, protos, &[]);
     for (_, type_idx) in keyed {
-        if t_start.elapsed().as_secs_f64() >= deadline {
+        if timed_out(t_start, deadline) {
             return None;
         }
         let Some((dt, _)) = search_placement(&layout, protos, type_idx, None, None, &fast_cfg, rng)
@@ -1547,17 +1554,17 @@ fn separate_until_feasible_or_stuck(
     let dbg = std::env::var_os("XEP_DEBUG_SEP").is_some();
     let mut n_iter_total = 0usize;
 
-    while n_strikes < cfg.strike_limit && t_start.elapsed().as_secs_f64() < deadline {
+    while n_strikes < cfg.strike_limit && !timed_out(t_start, deadline) {
         let mut n_no_imprv = 0usize;
         let initial_strike_loss = ct.total_loss();
 
-        while n_no_imprv < cfg.iter_no_imprv_limit && t_start.elapsed().as_secs_f64() < deadline {
+        while n_no_imprv < cfg.iter_no_imprv_limit && !timed_out(t_start, deadline) {
             n_iter_total += 1;
             rng.shuffle(&mut order);
             let mut moved_any = false;
 
             for &idx in &order {
-                if t_start.elapsed().as_secs_f64() >= deadline {
+                if timed_out(t_start, deadline) {
                     break;
                 }
                 if ct.get_loss(idx) <= 0.0 {
@@ -1702,6 +1709,133 @@ pub struct SepSqueezeOutcome {
     pub sep_rounds: usize,
 }
 
+
+#[inline]
+fn timed_out(t_start: Instant, deadline: f64) -> bool {
+    SEP_CANCEL.load(AtOrd::Relaxed) || t_start.elapsed().as_secs_f64() >= deadline
+}
+
+static SEP_CANCEL: AtomicBool = AtomicBool::new(false);
+
+#[allow(clippy::too_many_arguments)]
+fn solve_target<F>(
+    l: f64,
+    w: f64,
+    protos: &[SepItemProto],
+    cfg: &SparrowSepConfig,
+    cur_snap: &[(usize, Transform2D)],
+    target_sets: usize,
+    add_sets: usize,
+    target_deadline: f64,
+    t_start: Instant,
+    seed: u64,
+    lbf_seed_fn: &F,
+) -> (Option<Vec<(usize, Transform2D)>>, usize)
+where
+    F: Fn(usize, u64) -> Option<Vec<(usize, Transform2D)>>,
+{
+    let mut rng = SepRng::new(seed);
+    let mut total_rounds = 0usize;
+    let mut pool: Vec<(Vec<(usize, Transform2D)>, f64)> = Vec::new();
+    let mut round = 0usize;
+    let mut solved_snap: Option<Vec<(usize, Transform2D)>> = None;
+    while !timed_out(t_start, target_deadline) {
+        total_rounds += 1;
+        let mut layout_opt = if round == 0 {
+            build_warm_start(
+                l,
+                w,
+                cfg.sep_gap,
+                protos,
+                &cur_snap,
+                add_sets,
+                cfg,
+                &mut rng,
+                target_deadline,
+                t_start,
+            )
+        } else if cfg.lbf_restart_every > 0 && round % cfg.lbf_restart_every == 1 {
+            if let Some(seed_snap) = (lbf_seed_fn)(target_sets, rng.next_u64()) {
+                Some(SepLayout::new(l, w, cfg.sep_gap, protos, &seed_snap))
+            } else {
+                build_fresh_compressed_start(
+                    l,
+                    w,
+                    cfg.sep_gap,
+                    protos,
+                    target_sets,
+                    cfg,
+                    &mut rng,
+                    target_deadline,
+                    t_start,
+                )
+            }
+        } else if !pool.is_empty() {
+            let sample = (rng.next_normal() * cfg.solution_pool_stddev).abs().min(0.999);
+            let sel = (sample * (pool.len() as f64)) as usize;
+            let mut lay = SepLayout::new(l, w, cfg.sep_gap, protos, &pool[sel].0);
+            disrupt_solution(&mut lay, protos, cfg, &mut rng);
+            Some(lay)
+        } else if let Some(seed_snap) = (lbf_seed_fn)(target_sets, rng.next_u64()) {
+            Some(SepLayout::new(l, w, cfg.sep_gap, protos, &seed_snap))
+        } else {
+            build_fresh_compressed_start(
+                l,
+                w,
+                cfg.sep_gap,
+                protos,
+                target_sets,
+                cfg,
+                &mut rng,
+                target_deadline,
+                t_start,
+            )
+        };
+
+        let Some(mut layout) = layout_opt.take() else {
+            break;
+        };
+        let mut ct = CollisionTracker::new(&layout, protos);
+        let (cand_snap, min_loss) = separate_until_feasible_or_stuck(
+            &mut layout,
+            &mut ct,
+            protos,
+            cfg,
+            &mut rng,
+            target_deadline,
+            t_start,
+        );
+
+        if min_loss == 0.0 {
+            layout.restore(protos, &cand_snap);
+            if verify_exact_feasible(&layout, protos) {
+                solved_snap = Some(cand_snap);
+                break;
+            }
+        }
+        if std::env::var_os("XEP_DEBUG_SEP").is_some() {
+            eprintln!(
+                "[EXPL] target_k={target_sets} round={round} min_loss={min_loss:.2} pool={} t={:.2}s",
+                pool.len() + 1,
+                t_start.elapsed().as_secs_f64()
+            );
+        }
+
+        let pos = pool.partition_point(|(_, l)| *l <= min_loss);
+        pool.insert(pos, (cand_snap, min_loss));
+        if pool.len() > 16 {
+            pool.truncate(16);
+        }
+        round += 1;
+    }
+
+
+    if solved_snap.is_some() {
+        SEP_CANCEL.store(true, AtOrd::Relaxed);
+    }
+    (solved_snap, total_rounds)
+}
+
 /// Try to squeeze `target_sets` (n+1, then n+2, ...) using Sparrow-style overlap-then-push-out
 /// separation until `deadline`. Returns `Some` if at least one extra complete set was packed
 /// with zero overlap and clearance >= `cfg.sep_gap`.
@@ -1716,10 +1850,10 @@ pub fn squeeze_extra_sets<F>(
     seed: u64,
     deadline: f64,
     t_start: Instant,
-    mut lbf_seed_fn: F,
+    lbf_seed_fn: F,
 ) -> Option<SepSqueezeOutcome>
 where
-    F: FnMut(usize, u64) -> Option<Vec<(usize, Transform2D)>>,
+    F: Fn(usize, u64) -> Option<Vec<(usize, Transform2D)>> + Sync,
 {
     let mut rng = SepRng::new(seed ^ 0xA5A5_5A5A_1234_5678);
     let mut cur_sets = base_sets;
@@ -1727,8 +1861,20 @@ where
     let mut best_outcome: Option<SepSqueezeOutcome> = None;
     let mut total_rounds = 0usize;
 
+    let mut jumped = cfg.jump_seconds <= 0.0 || cfg.max_density <= 0.0 || cfg.set_area_infl <= 0.0;
     loop {
-        let target_sets = cur_sets + 1;
+        let mut target_sets = cur_sets + 1;
+        let mut add = 1usize;
+        let mut is_jump = false;
+        if !jumped {
+            jumped = true;
+            let pred = (cfg.max_density * l * w / cfg.set_area_infl).floor() as usize;
+            if pred > target_sets && (pred as f64) * set_area <= l * w + 1e-6 {
+                target_sets = pred;
+                add = pred - cur_sets;
+                is_jump = true;
+            }
+        }
         if (target_sets as f64) * set_area > l * w + 1e-6 {
             break;
         }
@@ -1739,106 +1885,45 @@ where
             break;
         }
 
-        let mut pool: Vec<(Vec<(usize, Transform2D)>, f64)> = Vec::new();
-        let mut round = 0usize;
-        let mut solved_snap: Option<Vec<(usize, Transform2D)>> = None;
         // Early stop: each target gets at most `stall_seconds` from its start. A target that is solved
         // restarts the clock for the next one. 0 = no limit (old behaviour).
-        let target_deadline = if cfg.stall_seconds > 0.0 {
+        let target_deadline = if is_jump {
+            (t_start.elapsed().as_secs_f64() + cfg.jump_seconds).min(deadline)
+        } else if cfg.stall_seconds > 0.0 {
             (t_start.elapsed().as_secs_f64() + cfg.stall_seconds).min(deadline)
         } else {
             deadline
         };
 
-        while t_start.elapsed().as_secs_f64() < target_deadline {
-            total_rounds += 1;
-            let mut layout_opt = if round == 0 {
-                build_warm_start(
-                    l,
-                    w,
-                    cfg.sep_gap,
-                    protos,
-                    &cur_snap,
-                    1,
-                    cfg,
-                    &mut rng,
-                    target_deadline,
-                    t_start,
-                )
-            } else if cfg.lbf_restart_every > 0 && round % cfg.lbf_restart_every == 1 {
-                if let Some(seed_snap) = lbf_seed_fn(target_sets, rng.next_u64()) {
-                    Some(SepLayout::new(l, w, cfg.sep_gap, protos, &seed_snap))
-                } else {
-                    build_fresh_compressed_start(
-                        l,
-                        w,
-                        cfg.sep_gap,
-                        protos,
-                        target_sets,
-                        cfg,
-                        &mut rng,
-                        target_deadline,
-                        t_start,
-                    )
-                }
-            } else if !pool.is_empty() {
-                let sample = (rng.next_normal() * cfg.solution_pool_stddev).abs().min(0.999);
-                let sel = (sample * (pool.len() as f64)) as usize;
-                let mut lay = SepLayout::new(l, w, cfg.sep_gap, protos, &pool[sel].0);
-                disrupt_solution(&mut lay, protos, cfg, &mut rng);
-                Some(lay)
-            } else if let Some(seed_snap) = lbf_seed_fn(target_sets, rng.next_u64()) {
-                Some(SepLayout::new(l, w, cfg.sep_gap, protos, &seed_snap))
-            } else {
-                build_fresh_compressed_start(
-                    l,
-                    w,
-                    cfg.sep_gap,
-                    protos,
-                    target_sets,
-                    cfg,
-                    &mut rng,
-                    target_deadline,
-                    t_start,
-                )
-            };
-
-            let Some(mut layout) = layout_opt.take() else {
-                break;
-            };
-            let mut ct = CollisionTracker::new(&layout, protos);
-            let (cand_snap, min_loss) = separate_until_feasible_or_stuck(
-                &mut layout,
-                &mut ct,
-                protos,
-                cfg,
-                &mut rng,
-                target_deadline,
-                t_start,
-            );
-
-            if min_loss == 0.0 {
-                layout.restore(protos, &cand_snap);
-                if verify_exact_feasible(&layout, protos) {
-                    solved_snap = Some(cand_snap);
-                    break;
-                }
-            }
-            if std::env::var_os("XEP_DEBUG_SEP").is_some() {
-                eprintln!(
-                    "[EXPL] target_k={target_sets} round={round} min_loss={min_loss:.2} pool={} t={:.2}s",
-                    pool.len() + 1,
-                    t_start.elapsed().as_secs_f64()
-                );
-            }
-
-            let pos = pool.partition_point(|(_, l)| *l <= min_loss);
-            pool.insert(pos, (cand_snap, min_loss));
-            if pool.len() > 16 {
-                pool.truncate(16);
-            }
-            round += 1;
+        SEP_CANCEL.store(false, AtOrd::Relaxed);
+        let n_thr = cfg.sep_threads.max(1);
+        let mut seeds: Vec<u64> = Vec::new();
+        for _ in 0..n_thr {
+            seeds.push(rng.next_u64());
         }
+        let results: Vec<(Option<Vec<(usize, Transform2D)>>, usize)> = if n_thr == 1 {
+            vec![solve_target(l, w, protos, cfg, &cur_snap, target_sets, add, target_deadline, t_start, seeds[0], &lbf_seed_fn)]
+        } else {
+            std::thread::scope(|sc| {
+                let hs: Vec<_> = seeds
+                    .iter()
+                    .map(|&sd| {
+                        let cs = &cur_snap;
+                        let f = &lbf_seed_fn;
+                        sc.spawn(move || solve_target(l, w, protos, cfg, cs, target_sets, add, target_deadline, t_start, sd, f))
+                    })
+                    .collect();
+                hs.into_iter().map(|h| h.join().unwrap()).collect()
+            })
+        };
+        let mut solved_snap: Option<Vec<(usize, Transform2D)>> = None;
+        for (snap, rounds) in results {
+            total_rounds += rounds;
+            if solved_snap.is_none() {
+                solved_snap = snap;
+            }
+        }
+        SEP_CANCEL.store(false, AtOrd::Relaxed);
 
         if let Some(win_snap) = solved_snap {
             let (output, used_len) = snap_to_output(protos, &win_snap, target_sets, l, w);
@@ -1850,6 +1935,8 @@ where
                 output,
                 sep_rounds: total_rounds,
             });
+        } else if is_jump {
+            continue;
         } else {
             break;
         }
