@@ -39,3 +39,5 @@ Nếu gói không cho `maxDuration` đủ lớn, thay thế: (1) giới hạn th
 
 ## Đã kiểm tra trên Vercel (preview, set_000005)
 Python thường 20 bộ 8,3 s; Rust thường 20 bộ 0,13 s; TS thường 20 bộ 0,29 s; Rust deep 20 bộ; Rust deep+Sparrow 21 bộ; TS deep+Sparrow 21 bộ (30 s). Chạy đủ 82 giây: TS deep+Sparrow set_000749, 34 bộ 79,63%, hợp lệ. Postgres: `dataset_source` = `postgres`, 1000 file.
+
+Repo nối Vercel: Tlerd/5050_hackathon (fork của Rewolft/5050_hackathon). Nhánh web-demo tạo bản preview.
