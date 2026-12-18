@@ -62,6 +62,11 @@ pub struct SparrowSepConfig {
     /// Give up on a target set count after this many seconds without solving it.
     /// 0 disables the early stop (old behaviour: search until the deadline).
     pub stall_seconds: f64,
+    /// Density stop rule: do not try a target whose inflated density (n*A'_set/(L*W)) exceeds this. 0 = off.
+    pub max_density: f64,
+    /// A'_set = sum q*(A + P*g/2 + pi*g^2/16). Filled in by the packer, not by config.
+    #[serde(skip)]
+    pub set_area_infl: f64,
 }
 
 impl Default for SparrowSepConfig {
@@ -78,6 +83,8 @@ impl Default for SparrowSepConfig {
             solution_pool_stddev: 0.25,
             large_item_ch_percentile: 0.75,
             stall_seconds: 0.0,
+            max_density: 0.0,
+            set_area_infl: 0.0,
         }
     }
 }
@@ -1723,6 +1730,9 @@ where
     loop {
         let target_sets = cur_sets + 1;
         if (target_sets as f64) * set_area > l * w + 1e-6 {
+            break;
+        }
+        if cfg.max_density > 0.0 && (target_sets as f64) * cfg.set_area_infl > cfg.max_density * l * w {
             break;
         }
         if t_start.elapsed().as_secs_f64() >= deadline - 0.1 {

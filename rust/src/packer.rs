@@ -2396,7 +2396,14 @@ pub fn pack_data(data: &InputData, cfg: &SearchConfig, t_start: Instant) -> Pack
     // Phase 3: Sparrow-style overlap-then-push-out separation for n+1 (and n+2 if time remains).
     if cfg.enable_sparrow_sep && t_start.elapsed().as_secs_f64() < han - 0.3 {
         let set_area: f64 = metas.iter().map(|m| m.area * (m.quantity as f64)).sum();
-        if ((final_best.sets + 1) as f64) * set_area <= l * w_fabric + 1e-6 {
+        let mut sep_cfg = cfg.sparrow_sep.clone();
+        sep_cfg.set_area_infl = metas
+            .iter()
+            .map(|m| (m.quantity as f64) * (m.area + m.perimeter * 0.5 + std::f64::consts::PI / 16.0))
+            .sum();
+        let density_ok = sep_cfg.max_density <= 0.0
+            || ((final_best.sets + 1) as f64) * sep_cfg.set_area_infl <= sep_cfg.max_density * l * w_fabric;
+        if density_ok && ((final_best.sets + 1) as f64) * set_area <= l * w_fabric + 1e-6 {
             let protos: Vec<SepItemProto> = metas
                 .iter()
                 .enumerate()
@@ -2445,7 +2452,7 @@ pub fn pack_data(data: &InputData, cfg: &SearchConfig, t_start: Instant) -> Pack
                 final_best.sets,
                 &final_best.placed_transforms,
                 set_area,
-                &cfg.sparrow_sep,
+                &sep_cfg,
                 cfg.seed,
                 han,
                 t_start,
