@@ -1,4 +1,4 @@
-"""Density stats of hybrid results: d = n*A'_set/(L*W), A'_i = A_i + P_i*g/2 + pi*g^2/16."""
+"""Density stats of hybrid results: d = n*A'_set/(L*W), A'_i = A_i + P_i*g/2 + pi*g^2/4."""
 import json, math, sys
 from pathlib import Path
 def aset(p, g=1.0):
@@ -10,7 +10,7 @@ def aset(p, g=1.0):
             v = pc["vertices"]; k = len(v)
             a = abs(sum(v[i][0]*v[(i+1)%k][1]-v[(i+1)%k][0]*v[i][1] for i in range(k)))/2
             per = sum(math.dist(v[i], v[(i+1)%k]) for i in range(k))
-        t += pc["quantity"]*(a+per*g/2+math.pi*g*g/16)
+        t += pc["quantity"]*(a+per*g/2+math.pi*g*g/4)
     return t
 rows = []
 for line in open(sys.argv[1], encoding="utf-8"):

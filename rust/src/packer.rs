@@ -2399,7 +2399,7 @@ pub fn pack_data(data: &InputData, cfg: &SearchConfig, t_start: Instant) -> Pack
         let mut sep_cfg = cfg.sparrow_sep.clone();
         sep_cfg.set_area_infl = metas
             .iter()
-            .map(|m| (m.quantity as f64) * (m.area + m.perimeter * 0.5 + std::f64::consts::PI / 16.0))
+            .map(|m| (m.quantity as f64) * (m.area + m.perimeter * 0.5 + std::f64::consts::PI / 4.0))
             .sum();
         let density_ok = sep_cfg.max_density <= 0.0
             || sep_cfg.over_cap_seconds > 0.0

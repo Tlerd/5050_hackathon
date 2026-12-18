@@ -71,7 +71,7 @@ pub struct SparrowSepConfig {
     pub jump_seconds: f64,
     /// Soft density cap: a target above `max_density` still gets this many seconds (0 = hard stop).
     pub over_cap_seconds: f64,
-    /// A'_set = sum q*(A + P*g/2 + pi*g^2/16). Filled in by the packer, not by config.
+    /// A'_set = sum q*(A + P*g/2 + pi*g^2/4). Filled in by the packer, not by config.
     #[serde(skip)]
     pub set_area_infl: f64,
 }
