@@ -2405,7 +2405,8 @@ pub fn pack_data(data: &InputData, cfg: &SearchConfig, t_start: Instant) -> Pack
         let density_ok = sep_cfg.max_density <= 0.0
             || sep_cfg.over_cap_seconds > 0.0
             || ((final_best.sets + 1) as f64) * sep_cfg.set_area_infl <= sep_cfg.max_density * l * w_fabric;
-        if density_ok && ((final_best.sets + 1) as f64) * set_area <= l * w_fabric + 1e-6 {
+        let below_bound = sep_cfg.max_sets == 0 || final_best.sets < sep_cfg.max_sets;
+        if density_ok && below_bound && ((final_best.sets + 1) as f64) * set_area <= l * w_fabric + 1e-6 {
             let protos: Vec<SepItemProto> = metas
                 .iter()
                 .enumerate()

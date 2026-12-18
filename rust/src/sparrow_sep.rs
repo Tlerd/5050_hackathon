@@ -77,6 +77,12 @@ pub struct SparrowSepConfig {
     pub rr_every: usize,
     /// Share of the sheet area that ruin-and-recreate clears (0..1).
     pub rr_frac: f64,
+    /// Helium idea: additive GLS weights w += eta*loss/max (zero loss: w = 1 + 0.95(w-1)), capped at rmax * mean.
+    pub gls_additive: bool,
+    pub gls_eta: f64,
+    pub gls_rmax: f64,
+    /// Proven upper bound on the set count (Helium's pigeonhole bound, computed by the caller). 0 = none.
+    pub max_sets: usize,
     /// A'_set = sum q*(A + P*g/2 + pi*g^2/4). Filled in by the packer, not by config.
     #[serde(skip)]
     pub set_area_infl: f64,
@@ -103,6 +109,10 @@ impl Default for SparrowSepConfig {
             two_tier_every: 0,
             rr_every: 0,
             rr_frac: 0.2,
+            gls_additive: false,
+            gls_eta: 1.0,
+            gls_rmax: 50.0,
+            max_sets: 0,
             set_area_infl: 0.0,
         }
     }
@@ -662,6 +672,49 @@ impl CollisionTracker {
         }
         for (a, b) in self.cont.iter_mut().zip(&saved.cont) {
             a.loss = b.loss;
+        }
+    }
+
+    fn update_weights_additive(&mut self, eta: f64, rmax: f64) {
+        let n = self.n;
+        let mut max_loss = 0.0_f64;
+        for c in &self.cont {
+            max_loss = max_loss.max(c.loss);
+        }
+        for i in 0..n {
+            for j in (i + 1)..n {
+                max_loss = max_loss.max(self.pair[i * n + j].loss);
+            }
+        }
+        if max_loss <= 0.0 {
+            return;
+        }
+        let step = |w: f64, l: f64| if l == 0.0 { 1.0 + GLS_WEIGHT_DECAY * (w - 1.0) } else { w + eta * l / max_loss };
+        for c in &mut self.cont {
+            c.weight = step(c.weight, c.loss).max(1.0);
+        }
+        let mut sum = 0.0;
+        let mut cnt = 0usize;
+        for i in 0..n {
+            for j in (i + 1)..n {
+                let e = &mut self.pair[i * n + j];
+                e.weight = step(e.weight, e.loss).max(1.0);
+                if e.weight > 1.0 {
+                    sum += e.weight;
+                    cnt += 1;
+                }
+            }
+        }
+        let cap = if cnt > 0 { (rmax * sum / cnt as f64).max(1.0) } else { GLS_WEIGHT_MAX };
+        for i in 0..n {
+            for j in (i + 1)..n {
+                let w = self.pair[i * n + j].weight.min(cap);
+                self.pair[i * n + j].weight = w;
+                self.pair[j * n + i].weight = w;
+            }
+        }
+        for c in &mut self.cont {
+            c.weight = c.weight.min(cap.max(1.0));
         }
     }
 
@@ -1756,7 +1809,11 @@ fn separate_until_feasible_or_stuck(
             if !moved_any {
                 break;
             }
-            ct.update_weights();
+            if cfg.gls_additive {
+                ct.update_weights_additive(cfg.gls_eta, cfg.gls_rmax);
+            } else {
+                ct.update_weights();
+            }
         }
         if dbg {
             eprintln!(
@@ -2038,6 +2095,9 @@ where
             }
         }
         if (target_sets as f64) * set_area > l * w + 1e-6 {
+            break;
+        }
+        if cfg.max_sets > 0 && target_sets > cfg.max_sets {
             break;
         }
         let over_cap = cfg.max_density > 0.0 && (target_sets as f64) * cfg.set_area_infl > cfg.max_density * l * w;

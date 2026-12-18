@@ -8,6 +8,7 @@ Env (all optional):
   XEP_LATTICE      0 = never run the lattice solver, 1 = always, unset = by rule (estimated sets >= LATTICE_MIN_SETS)
   XEP_SEP_THREADS  threads of the Rust n+1 search (0 = auto)
   XEP_TWO_TIER     0 = off, 1 = on, unset = on only when the file has circles
+  XEP_UPPER_BOUND  0 = do not pass the pigeonhole upper bound to Rust (default: pass it)
 No network is used.
 """
 import json
@@ -53,6 +54,46 @@ def est_sets(problem):
     return problem.get("L", 6000) * problem.get("W", 1500) / area
 
 
+def pigeonhole_ub(problem, g=1.0):
+    """Proven upper bound on the set count (idea from Gemini Helium).
+
+    Every piece i holds a disk of radius rho_i (circle radius, or the polylabel inscribed radius for a polygon).
+    For a radius r0, the m(r0) pieces per set with rho >= r0 need disk centres in [r0, L-r0] x [r0, W-r0]
+    that are >= d = 2 r0 + g apart. With H = W - 2 r0 and any k with k d > H, two of k+1 centres in one
+    column band are at most H/k apart in y, so they are >= sqrt(d^2 - (H/k)^2) apart in x. That bounds
+    the number of disks by k (1 + floor((L - 2 r0) / sqrt(d^2 - (H/k)^2))).
+    """
+    from shapely.geometry import Polygon
+    from shapely.ops import polylabel
+    L, W = problem.get("L", 6000), problem.get("W", 1500)
+    rl = []
+    for pc in problem["pieces"]:
+        if pc.get("radius"):
+            rho = float(pc["radius"])
+        else:
+            poly = Polygon(pc["vertices"])
+            rho = 0.999 * poly.exterior.distance(polylabel(poly, tolerance=0.5))
+        rl.append((rho, pc["quantity"]))
+    best = None
+    for r0, _ in rl:
+        m = sum(q for r, q in rl if r >= r0 - 1e-9)
+        d, h = 2 * r0 + g, W - 2 * r0
+        if h < 0 or L - 2 * r0 < 0:
+            return 0
+        nmax = None
+        k0 = max(1, int(h // d) + 1)
+        for k in range(k0, k0 + 60):
+            if h < k * d:
+                dx2 = d * d - (h / k) ** 2
+                if dx2 > 0:
+                    v = k * (1 + math.floor((L - 2 * r0) / math.sqrt(dx2)))
+                    nmax = v if nmax is None else min(nmax, v)
+        if nmax is not None:
+            b = nmax // m
+            best = b if best is None else min(best, b)
+    return best
+
+
 def main():
     inp, outp = sys.argv[1], sys.argv[2]
     t0 = time.time()
@@ -82,13 +123,16 @@ def main():
         rout = Path(td) / "rust.json"
         # Two-tier starts (separate large items first) helped only on files with circles (+2 sets on 3/3 seeds
         # for mixed circles, noise elsewhere), so they are switched on only there. XEP_TWO_TIER=0/1 overrides.
+        c = json.loads(Path(cfg).read_text(encoding="utf-8"))
+        ub = pigeonhole_ub(problem) if os.environ.get("XEP_UPPER_BOUND") != "0" else None
+        if ub:
+            c.setdefault("sparrow_sep", {})["max_sets"] = int(ub)
         tt_flag = os.environ.get("XEP_TWO_TIER")
         has_circle = any(pc.get("radius") for pc in problem["pieces"])
         if tt_flag == "1" or (tt_flag is None and has_circle):
-            c = json.loads(Path(cfg).read_text(encoding="utf-8"))
             c.setdefault("sparrow_sep", {})["two_tier_every"] = 3
-            cfg = str(Path(td) / "cfg_tt.json")
-            Path(cfg).write_text(json.dumps(c), encoding="utf-8")
+        cfg = str(Path(td) / "cfg_run.json")
+        Path(cfg).write_text(json.dumps(c), encoding="utf-8")
         subprocess.run([binp, inp, str(rout), "--mode", "deep", "--config", cfg,
                         "--time-limit", str(tl - (time.time() - t0)), "--safety-margin", str(safety)],
                        capture_output=True, text=True)
