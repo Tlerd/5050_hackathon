@@ -105,11 +105,12 @@ def main() -> None:
         default=ROOT / "results" / "ts_eval_heldout.json",
         help="Summary JSON path",
     )
+    parser.add_argument("--cli", type=str, default="typescript/dist/cli.js", help="Built CLI path relative to repo root")
     args = parser.parse_args()
 
     workers = max(1, min(args.workers, 7))
     data_root = _find_dataset_root()
-    ts_cli = ROOT / "typescript" / "dist" / "cli.js"
+    ts_cli = ROOT / args.cli
     if not ts_cli.is_file():
         raise FileNotFoundError(f"Missing built CLI: {ts_cli}. Run npm run build in typescript/.")
 
