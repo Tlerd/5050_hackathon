@@ -1,7 +1,7 @@
 """Vercel Function entry (WSGI). Same routes as backend/server/demo_server.py, but runs are synchronous:
 POST /api/runs blocks until the CLI ends and returns {"job_id", "job"} with the result.
 Config: backend/config/demo.vercel.json. Env: see backend/.env.example.
-Also POST /api/validate (judge a layout made by api/ts-run.mjs).
+Also POST /api/validate (judge a layout produced elsewhere).
 Local check of sync mode: DEMO_RUN_MODE=sync python backend/server/demo_server.py
 """
 import json

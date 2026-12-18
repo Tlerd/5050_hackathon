@@ -55,9 +55,6 @@ class Demo:
         if not cwd.is_dir():
             return False
         exe = mode["command"][0]
-        if mode.get("runner") == "node":  # run by api/ts-run.mjs, not by this process
-            script = next((a for a in mode["command"][1:] if not a.startswith("{")), None)
-            return script is not None and (cwd / script).is_file()
         target = cwd / exe
         if exe in ("python", "node"):
             script = next((a for a in mode["command"][1:] if not a.startswith("{")), None)
@@ -69,7 +66,7 @@ class Demo:
         for lid, lang in self.cfg["languages"].items():
             modes = [
                 {"id": mid, "label": m["label"], "description": m.get("description", ""),
-                 "uses_time_limit": bool(m.get("uses_time_limit")), "runner": m.get("runner", "cli")}
+                 "uses_time_limit": bool(m.get("uses_time_limit"))}
                 for mid, m in lang["modes"].items() if self._mode_available(m)
             ]
             if modes:
@@ -92,8 +89,6 @@ class Demo:
         mode = lang["modes"].get(mode_id) if lang else None
         if not mode or not self._mode_available(mode):
             raise ValueError("ngôn ngữ hoặc chế độ không có")
-        if mode.get("runner") == "node":
-            raise ValueError("chế độ này chạy qua /api/ts-run rồi /api/validate")
         if body.get("dataset_id"):
             ds = str(body["dataset_id"])
             problem = self.store.get(ds) if ID_RE.match(ds) else None
@@ -160,9 +155,25 @@ class Demo:
         exe = self.workspace / mode["cwd"] / cmd[0]
         if cmd[0] == "python":
             cmd[0] = sys.executable  # serverless images may have no "python" on PATH
+        elif cmd[0] == "node":
+            cmd[0] = self._node_exe()
         elif cmd[0] not in ("node",) and exe.is_file():
             cmd[0] = str(self._executable(exe))  # Windows resolves a relative exe against the server cwd, not the job cwd
         return cmd
+
+    @staticmethod
+    def _node_exe() -> str:
+        """Node binary: the PyPI package nodejs-wheel-binaries when installed (Vercel Python runtime has no node)."""
+        try:
+            from nodejs_wheel import executable as nw
+
+            for rel in ("bin/node", "node.exe", "node"):
+                cand = Path(nw.ROOT_DIR) / rel
+                if cand.is_file():
+                    return str(Demo._executable(cand))
+        except ImportError:
+            pass
+        return "node"
 
     @staticmethod
     def _executable(exe: Path) -> Path:
@@ -187,7 +198,10 @@ class Demo:
             job["_t0"] = time.time()
             cwd = self.workspace / job["_mode"]["cwd"]
             try:
-                proc = subprocess.Popen(self._build_cmd(job), cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+                env = dict(os.environ)
+                # serverless runtimes add site-packages through sys.path: pass it on so Python CLIs can import numpy/shapely
+                env["PYTHONPATH"] = os.pathsep.join(p for p in sys.path if p)
+                proc = subprocess.Popen(self._build_cmd(job), cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)
                 self.procs[job_id] = proc
                 limit = (job["time_limit"] or 0) + 60 if job["time_limit"] else 300
                 try:

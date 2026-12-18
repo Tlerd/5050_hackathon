@@ -28,14 +28,14 @@ Ba phần tách riêng:
 
 Nếu gói không cho `maxDuration` đủ lớn, thay thế: (1) giới hạn thời gian deep xuống 10–30 giây (kết quả thấp hơn một chút), hoặc (2) đặt backend trên máy chạy lâu (VM, container) và để Vercel chỉ host frontend, trỏ `frontend/config.js` `apiBase` tới backend đó, đặt `DEMO_ALLOWED_ORIGIN`.
 
-## Cách chạy trên Vercel (một project, build thẳng từ git)
+## Cách chạy trên Vercel (một project, đã thử trên gói Hobby)
 
-- `vercel.json` ở gốc repo: site tĩnh lấy từ `frontend/`, hai function: `api/index.py` (Python: cấu hình, dataset, chạy Python và Rust, chấm bằng `kiem_tra.py`) và `api/ts-run.mjs` (Node: chạy 3 chế độ TypeScript). Trình duyệt gọi `/api/ts-run` rồi `/api/validate`.
-- `maxDuration` = 120 giây cho cả hai function. Nếu gói không cho, build báo lỗi: hạ số này và `time_limits.max` trong `backend/config/demo.vercel.json`.
-- Binary Rust Linux và `dist` TypeScript nằm trong `backend/vendor/` (đã commit, ~2,3 MB). Dựng lại bằng `backend/build_vendor.sh`.
-- Dữ liệu: có `DATABASE_URL` thì đọc Postgres. Không có thì đọc `ITHackathon/train/` đi kèm function (14 MB).
-- Nạp 1000 file vào Postgres: `DATABASE_URL=... python database/load_dataset.py`.
-- Biến môi trường (xem `backend/.env.example`): `DATABASE_URL` (Neon tự thêm), `DEMO_MAX_TIME_LIMIT` (tuỳ chọn).
+- `vercel.json` ở gốc repo: site tĩnh lấy từ `frontend/`, một function Python `api/index.py` với `maxDuration` 120 giây (Hobby nhận 120, đã chạy thật 82 giây).
+- Function chạy mọi chế độ: Python, Rust (binary Linux trong `backend/vendor/`), TypeScript (`dist` trong `backend/vendor/ts`, chạy bằng Node từ gói PyPI `nodejs-wheel-binaries`). Chấm bằng `kiem_tra.py`.
+- Không dùng thêm function Node: trộn Node và Python trong một project làm bước build Python lỗi (`.venv/lib does not exist`).
+- Dữ liệu: có `DATABASE_URL` (hoặc `POSTGRES_URL`) thì đọc Postgres. Bảng rỗng thì function tự tạo bảng và nạp 1000 file đi kèm ở request đầu tiên. Không có biến thì đọc `ITHackathon/train/`.
+- Vercel đánh dấu chuỗi kết nối Neon là "sensitive", nên `vercel env pull` không lấy được. Vì vậy `database/load_dataset.py` chỉ chạy được khi bạn tự có chuỗi kết nối.
+- Dựng lại binary: `backend/build_vendor.sh` (WSL/Linux).
 
-## Chưa kiểm tra
-- Kết nối Postgres thật. Chạy thật trên Vercel: xem báo cáo cuối phiên.
+## Đã kiểm tra trên Vercel (preview, set_000005)
+Python thường 20 bộ 8,3 s; Rust thường 20 bộ 0,13 s; TS thường 20 bộ 0,29 s; Rust deep 20 bộ; Rust deep+Sparrow 21 bộ; TS deep+Sparrow 21 bộ (30 s). Chạy đủ 82 giây: TS deep+Sparrow set_000749, 34 bộ 79,63%, hợp lệ. Postgres: `dataset_source` = `postgres`, 1000 file.

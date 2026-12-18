@@ -111,8 +111,7 @@
             "{input}",
             "{output}"
           ],
-          "uses_time_limit": false,
-          "runner": "node"
+          "uses_time_limit": false
         },
         "deep": {
           "label": "Deep",
@@ -131,8 +130,7 @@
             "{time_limit}",
             "--safety-margin",
             "{safety_margin}"
-          ],
-          "runner": "node"
+          ]
         },
         "deep_sparrow": {
           "label": "Deep + Sparrow",
@@ -150,8 +148,7 @@
             "{time_limit}",
             "--safety-margin",
             "{safety_margin}"
-          ],
-          "runner": "node"
+          ]
         }
       }
     }
