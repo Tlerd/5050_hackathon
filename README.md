@@ -13,6 +13,15 @@ This project solves a 2D irregular fabric cutting problem. It packs full sets of
 - `docs/` contains design notes, reports, and logs.
 - `archive/` contains older Python prototypes.
 
+## Dataset
+
+`ITHackathon/` holds the 1000 public training inputs. Source: https://github.com/miqua2308/ITHackathon (commit `74dc598`). It is the data for the back-end and the web viewer.
+
+## Web viewer and images
+
+- `web/index.html` draws a layout in SVG at one uniform scale (1 mm = 0.5 px by default). Run `python -m http.server 8000` at the repository root and open `/web/`.
+- `python tools/ve_bo_cuc.py <input.json> <layout.json> <out.png> [px_per_mm]` writes a PNG with exact size `L*scale x W*scale` (4:1, no crop, no stretch). Test: `tests/test_ve_bo_cuc.py`.
+
 ## Run the Packer and Judge
 
 Run the Python packer from the repository root:
