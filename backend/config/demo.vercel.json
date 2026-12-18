@@ -8,9 +8,9 @@
     "run_mode": "sync"
   },
   "paths": {
-    "workspace_root": "vendor",
-    "dataset": "",
-    "judge_dir": "vendor/python",
+    "workspace_root": ".",
+    "dataset": "ITHackathon/train",
+    "judge_dir": "python",
     "work_dir": "/tmp/demo_runs"
   },
   "time_limits": {
@@ -48,7 +48,7 @@
         "normal": {
           "label": "Chạy thường",
           "description": "Baseline Rust, một lần xếp, dưới 2 giây.",
-          "cwd": "rust",
+          "cwd": "backend/vendor/rust",
           "command": [
             "xep_rust",
             "{input}",
@@ -61,7 +61,7 @@
         "deep": {
           "label": "Deep",
           "description": "Tìm kiếm sâu: nhiều cấu hình, thử lại nhiều lần, ép đuôi bộ cuối.",
-          "cwd": "rust",
+          "cwd": "backend/vendor/rust",
           "command": [
             "xep_rust",
             "{input}",
@@ -80,7 +80,7 @@
         "deep_sparrow": {
           "label": "Deep + Sparrow",
           "description": "Deep, rồi dùng Sparrow tách chồng để ép thêm bộ.",
-          "cwd": "hybrid",
+          "cwd": "backend/vendor/hybrid",
           "command": [
             "xep_rust",
             "{input}",
@@ -95,6 +95,63 @@
             "--safety-margin",
             "{safety_margin}"
           ]
+        }
+      }
+    },
+    "typescript": {
+      "label": "TypeScript",
+      "modes": {
+        "normal": {
+          "label": "Chạy thường",
+          "description": "Bản port TypeScript của baseline, khoảng nửa giây.",
+          "cwd": "backend/vendor/ts",
+          "command": [
+            "node",
+            "dist/cli.js",
+            "{input}",
+            "{output}"
+          ],
+          "uses_time_limit": false,
+          "runner": "node"
+        },
+        "deep": {
+          "label": "Deep",
+          "description": "Tìm kiếm sâu port từ Rust, không dùng Sparrow.",
+          "cwd": "backend/vendor/ts",
+          "command": [
+            "node",
+            "dist/cli_deep.js",
+            "{input}",
+            "{output}",
+            "--no-sparrow"
+          ],
+          "uses_time_limit": true,
+          "time_limit_args": [
+            "--time-limit",
+            "{time_limit}",
+            "--safety-margin",
+            "{safety_margin}"
+          ],
+          "runner": "node"
+        },
+        "deep_sparrow": {
+          "label": "Deep + Sparrow",
+          "description": "Tìm kiếm sâu rồi tách chồng kiểu Sparrow để ép thêm bộ.",
+          "cwd": "backend/vendor/ts",
+          "command": [
+            "node",
+            "dist/cli_deep.js",
+            "{input}",
+            "{output}"
+          ],
+          "uses_time_limit": true,
+          "time_limit_args": [
+            "--time-limit",
+            "{time_limit}",
+            "--safety-margin",
+            "{safety_margin}"
+          ],
+          "runner": "node"
         }
       }
     }

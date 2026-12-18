@@ -41,6 +41,8 @@ export const api = {
   datasets: () => request("/datasets"),
   dataset: (id) => request(`/datasets/${encodeURIComponent(id)}`),
   startRun: (payload) => request("/runs", { method: "POST", body: payload }),
+  tsRun: (payload) => request("/ts-run", { method: "POST", body: payload }),
+  validate: (payload) => request("/validate", { method: "POST", body: payload }),
   run: (jobId) => request(`/runs/${encodeURIComponent(jobId)}`),
   cancel: (jobId) => request(`/runs/${encodeURIComponent(jobId)}/cancel`, { method: "POST", body: {} }),
 };

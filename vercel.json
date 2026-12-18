@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": "frontend",
+  "rewrites": [
+    { "source": "/api/runs", "destination": "/api/index" },
+    { "source": "/api/validate", "destination": "/api/index" },
+    { "source": "/api/config", "destination": "/api/index" },
+    { "source": "/api/datasets", "destination": "/api/index" },
+    { "source": "/api/datasets/:id", "destination": "/api/index" }
+  ],
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 120,
+      "includeFiles": "{backend/server/**,backend/config/**,backend/vendor/rust/**,backend/vendor/hybrid/**,python/kiem_tra.py,python/xep_hinh.py,ITHackathon/train/**}"
+    },
+    "api/ts-run.mjs": {
+      "maxDuration": 120,
+      "includeFiles": "{backend/config/**,backend/vendor/ts/**}"
+    }
+  }
+}

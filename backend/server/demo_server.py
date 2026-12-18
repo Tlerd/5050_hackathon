@@ -55,6 +55,9 @@ class Demo:
         if not cwd.is_dir():
             return False
         exe = mode["command"][0]
+        if mode.get("runner") == "node":  # run by api/ts-run.mjs, not by this process
+            script = next((a for a in mode["command"][1:] if not a.startswith("{")), None)
+            return script is not None and (cwd / script).is_file()
         target = cwd / exe
         if exe in ("python", "node"):
             script = next((a for a in mode["command"][1:] if not a.startswith("{")), None)
@@ -66,7 +69,7 @@ class Demo:
         for lid, lang in self.cfg["languages"].items():
             modes = [
                 {"id": mid, "label": m["label"], "description": m.get("description", ""),
-                 "uses_time_limit": bool(m.get("uses_time_limit"))}
+                 "uses_time_limit": bool(m.get("uses_time_limit")), "runner": m.get("runner", "cli")}
                 for mid, m in lang["modes"].items() if self._mode_available(m)
             ]
             if modes:
@@ -89,6 +92,8 @@ class Demo:
         mode = lang["modes"].get(mode_id) if lang else None
         if not mode or not self._mode_available(mode):
             raise ValueError("ngôn ngữ hoặc chế độ không có")
+        if mode.get("runner") == "node":
+            raise ValueError("chế độ này chạy qua /api/ts-run rồi /api/validate")
         if body.get("dataset_id"):
             ds = str(body["dataset_id"])
             problem = self.store.get(ds) if ID_RE.match(ds) else None
@@ -153,9 +158,25 @@ class Demo:
             cmd += mode.get("time_limit_args", [])
         cmd = [re.sub(r"\{(\w+)\}", lambda m: subs.get(m.group(1), m.group(0)), a) for a in cmd]
         exe = self.workspace / mode["cwd"] / cmd[0]
-        if cmd[0] not in ("python", "node") and exe.is_file():
-            cmd[0] = str(exe)  # Windows resolves a relative exe against the server cwd, not the job cwd
+        if cmd[0] == "python":
+            cmd[0] = sys.executable  # serverless images may have no "python" on PATH
+        elif cmd[0] not in ("node",) and exe.is_file():
+            cmd[0] = str(self._executable(exe))  # Windows resolves a relative exe against the server cwd, not the job cwd
         return cmd
+
+    @staticmethod
+    def _executable(exe: Path) -> Path:
+        """A git checkout or function bundle may drop the execute bit: use an executable copy in /tmp."""
+        if os.name == "nt" or os.access(exe, os.X_OK):
+            return exe
+        import shutil
+
+        dst = Path("/tmp/demo_bin") / exe.parent.name / exe.name
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if not dst.exists():
+            shutil.copy2(exe, dst)
+        dst.chmod(0o755)
+        return dst
 
     def _run(self, job_id: str) -> None:
         job = self.jobs[job_id]
@@ -194,6 +215,19 @@ class Demo:
                 job.update(status="error", error=f"{type(e).__name__}: {e}")
             finally:
                 self.procs.pop(job_id, None)
+
+    def validate_only(self, body: dict) -> dict:
+        """Judge a layout produced elsewhere (the Node function for TypeScript). Returns a finished job view."""
+        problem, layout = body.get("problem"), body.get("layout")
+        self._check_problem(problem)
+        if not isinstance(layout, dict):
+            raise ValueError("thiếu layout")
+        res = self.validate(problem, layout)
+        seconds = round(float(body.get("seconds") or 0), 3)
+        return {"status": "done", "elapsed": seconds, "time_limit": body.get("time_limit"), "result": {
+            "valid": bool(res["valid"]), "sets": int(res["sets"]), "util": float(res["util"]),
+            "waste_mm2": res["waste_mm2"], "seconds": seconds, "errors": list(res["errors"][:20]),
+            "stdout_tail": str(body.get("stdout_tail") or "")[-300:], "layout": layout}}
 
     def cancel(self, job_id: str) -> bool:
         job = self.jobs.get(job_id)
@@ -274,6 +308,12 @@ class Handler(SimpleHTTPRequestHandler):
                 if DEMO.run_mode == "sync":
                     out["job"] = DEMO.view(DEMO.jobs[jid])
                 return self._json(out, HTTPStatus.ACCEPTED)
+            except (ValueError, TypeError, KeyError) as e:
+                return self._err(str(e))
+        if parts == ["validate"]:
+            try:
+                n = int(self.headers.get("Content-Length") or 0)
+                return self._json({"job": DEMO.validate_only(json.loads(self.rfile.read(n) or b"{}"))})
             except (ValueError, TypeError, KeyError) as e:
                 return self._err(str(e))
         if len(parts) == 3 and parts[0] == "runs" and parts[2] == "cancel":

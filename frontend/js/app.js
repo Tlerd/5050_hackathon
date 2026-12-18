@@ -479,7 +479,17 @@ async function startRun(langId, modeId, { focus = true } = {}) {
       const t0 = performance.now();
       const tick = setInterval(() => { rec.elapsed = (performance.now() - t0) / 1000; rec.seenAt = performance.now(); renderStage(); }, 500);
       try {
-        const { job } = await api.startRun(payload);
+        let job;
+        if (mode.runner === "node") {
+          // TypeScript: the Node function runs the CLI, the Python function judges the layout.
+          const made = await api.tsRun({ ...payload, problem: input.problem });
+          ({ job } = await api.validate({
+            problem: input.problem, layout: made.layout, seconds: made.seconds,
+            time_limit: made.time_limit, stdout_tail: made.stdout_tail,
+          }));
+        } else {
+          ({ job } = await api.startRun(payload));
+        }
         rec.status = job.status;
         rec.elapsed = job.elapsed ?? rec.elapsed;
         if (job.time_limit != null && rec.usesTL) rec.timeLimit = job.time_limit;

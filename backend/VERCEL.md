@@ -28,18 +28,14 @@ Ba phần tách riêng:
 
 Nếu gói không cho `maxDuration` đủ lớn, thay thế: (1) giới hạn thời gian deep xuống 10–30 giây (kết quả thấp hơn một chút), hoặc (2) đặt backend trên máy chạy lâu (VM, container) và để Vercel chỉ host frontend, trỏ `frontend/config.js` `apiBase` tới backend đó, đặt `DEMO_ALLOWED_ORIGIN`.
 
-## Các bước
+## Cách chạy trên Vercel (một project, build thẳng từ git)
 
-1. Tạo Postgres (Marketplace, ví dụ Neon). Lấy `DATABASE_URL`.
-2. Nạp dữ liệu: `DATABASE_URL=... python database/load_dataset.py` (thử khô: `--dry-run`).
-3. Dựng binary Rust Linux (WSL hoặc CI): `cargo build --release` ở nhánh `rust-core` và `rust-sparrow-hybrid`.
-4. `python backend/scripts_prepare_vendor.py --rust-bin <rust-core bin> --hybrid-bin <hybrid bin>`.
-5. Project backend: root `backend/`, biến môi trường theo `backend/.env.example` (`DATABASE_URL`, `DEMO_RUN_MODE=sync`, `DEMO_MAX_TIME_LIMIT`, `DEMO_ALLOWED_ORIGIN`). Cấu hình dùng `config/demo.vercel.json`.
-6. Project frontend: root `frontend/`, sửa `frontend/config.js` `apiBase` thành URL backend.
+- `vercel.json` ở gốc repo: site tĩnh lấy từ `frontend/`, hai function: `api/index.py` (Python: cấu hình, dataset, chạy Python và Rust, chấm bằng `kiem_tra.py`) và `api/ts-run.mjs` (Node: chạy 3 chế độ TypeScript). Trình duyệt gọi `/api/ts-run` rồi `/api/validate`.
+- `maxDuration` = 120 giây cho cả hai function. Nếu gói không cho, build báo lỗi: hạ số này và `time_limits.max` trong `backend/config/demo.vercel.json`.
+- Binary Rust Linux và `dist` TypeScript nằm trong `backend/vendor/` (đã commit, ~2,3 MB). Dựng lại bằng `backend/build_vendor.sh`.
+- Dữ liệu: có `DATABASE_URL` thì đọc Postgres. Không có thì đọc `ITHackathon/train/` đi kèm function (14 MB).
+- Nạp 1000 file vào Postgres: `DATABASE_URL=... python database/load_dataset.py`.
+- Biến môi trường (xem `backend/.env.example`): `DATABASE_URL` (Neon tự thêm), `DEMO_MAX_TIME_LIMIT` (tuỳ chọn).
 
-Không có khóa thật trong code. Mọi bí mật nằm trong biến môi trường. `.env` đã nằm trong `.gitignore`.
-
-## Đã kiểm tra / chưa kiểm tra
-
-- Đã chạy local: server async với 1000 file; `index.app` (WSGI) chế độ sync trả kết quả hợp lệ (Rust thường, set_000005: 20 bộ, 76,25%, 0,115 s); trang web tải được, không lỗi console.
-- Chưa chạy: kết nối Postgres thật, deploy Vercel, binary Linux, function Node cho TypeScript.
+## Chưa kiểm tra
+- Kết nối Postgres thật. Chạy thật trên Vercel: xem báo cáo cuối phiên.
