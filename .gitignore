@@ -18,3 +18,6 @@ results/do_gio_tmp/
 results/kq_*.json
 # Mọi file lớn hơn 50 MB nên thêm vào đây khi xuất hiện (hiện chưa có)
 
+
+# Demo run outputs (regenerated on every run)
+results/demo_runs/
