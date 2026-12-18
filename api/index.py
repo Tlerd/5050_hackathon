@@ -39,13 +39,30 @@ def _reply(start_response, obj, status="200 OK"):
     return [data]
 
 
+KNOWN = {"config", "datasets", "runs", "validate", "_debug"}
+
+
+def _route_parts(environ) -> list[str]:
+    """Route segments after /api. Vercel rewrites may leave the original path in a header or in PATH_INFO."""
+    keys = ("PATH_INFO", "HTTP_X_VERCEL_FORWARDED_PATH", "HTTP_X_MATCHED_PATH", "REQUEST_URI", "RAW_URI", "RAW_PATH")
+    for k in keys:
+        raw = (environ.get(k) or "").split("?")[0]
+        parts = [p for p in raw.split("/") if p]
+        if parts[:1] == ["api"]:
+            parts = parts[1:]
+        if parts and parts[0] in KNOWN:
+            return parts
+    return []
+
+
 def app(environ, start_response):
     method = environ["REQUEST_METHOD"]
-    parts = [p for p in environ.get("PATH_INFO", "").split("/") if p]
-    if parts[:1] == ["api"]:
-        parts = parts[1:]
+    parts = _route_parts(environ)
     if method == "OPTIONS":
         return _reply(start_response, {}, "204 No Content")
+    if parts == ["_debug"]:
+        keys = ("PATH_INFO", "HTTP_X_VERCEL_FORWARDED_PATH", "HTTP_X_MATCHED_PATH", "REQUEST_URI", "RAW_URI", "RAW_PATH", "SCRIPT_NAME")
+        return _reply(start_response, {k: environ.get(k) for k in keys})
     try:
         demo = _get_demo()
         if method == "GET" and parts == ["config"]:
