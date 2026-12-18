@@ -9,6 +9,8 @@ Env (all optional):
   XEP_SEP_THREADS  threads of the Rust n+1 search (0 = auto)
   XEP_TWO_TIER     0 = off, 1 = on, unset = on only when the file has circles
   XEP_UPPER_BOUND  0 = do not pass the pigeonhole upper bound to Rust (default: pass it)
+  XEP_PAIR         1 = pair concave pieces with their 180-degree copy before the Rust run (tools/ghep_cap.py)
+  XEP_SWAP         1 = swap move in the Rust n+1 search; XEP_EXACT_CIRCLE 1 = true circles in Rust phase 1/2
 No network is used.
 """
 import json
@@ -133,11 +135,20 @@ def main():
             c.setdefault("sparrow_sep", {})["two_tier_every"] = 3
         cfg = str(Path(td) / "cfg_run.json")
         Path(cfg).write_text(json.dumps(c), encoding="utf-8")
-        subprocess.run([binp, inp, str(rout), "--mode", "deep", "--config", cfg,
+        rinp, pair_info = inp, None
+        if os.environ.get("XEP_PAIR") == "1":
+            import ghep_cap
+            paired, pair_info = ghep_cap.make_pairs(problem)
+            if pair_info:
+                rinp = str(Path(td) / "paired.json")
+                Path(rinp).write_text(json.dumps(paired), encoding="utf-8")
+        subprocess.run([binp, rinp, str(rout), "--mode", "deep", "--config", cfg,
                         "--time-limit", str(tl - (time.time() - t0)), "--safety-margin", str(safety)],
                        capture_output=True, text=True)
         if rout.exists():
             out = json.loads(rout.read_text(encoding="utf-8"))
+            if pair_info:
+                out = ghep_cap.expand(out, pair_info)
             res = validate_layout(problem, out)
             if res["valid"]:
                 results["rust"] = (res["sets"], out)

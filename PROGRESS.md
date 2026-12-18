@@ -1,0 +1,34 @@
+# Progress
+
+Utilisation = piece area of the packed sets / sheet area. "200 held-out" = files in `splits/`, judged by
+`python/kiem_tra.py`. All layouts below were valid unless a line says otherwise.
+
+## Solver versions on the 200 held-out files
+
+| Version | Branch | Mean utilisation | Mean / max time |
+|---|---|---|---|
+| Python baseline | `main` | 70.05% | - |
+| Rust deep | `rust-core` | 72.52% | - |
+| Rust + Sparrow hybrid | `rust-sparrow-hybrid` | 77.98% | - |
+| v4 (soft density cap, two-tier for circles, pigeonhole bound) | `portable-v4` | 78.27% (19 better, 175 same, 6 worse vs hybrid) | 59.8 s / 82.7 s |
+
+## Ideas tried (decision: on / off)
+
+| Idea | Where | Result | Decision |
+|---|---|---|---|
+| Lattice of 1-2 set tiles + Rust fill | `tools/lattice_v2.py` | Wins on tiny pieces (3920 vs 2588 sets) and small equal circles; loses below ~150 sets | on when estimated sets >= 150 |
+| Soft density cap 0.8478, 15 s over cap | `sparrow_sep.rs` | faster, no loss | on |
+| Phase 1/2 budget ratio 0.25 / 0.15 / 0.10 / 0.05 | config | 0.10 best | on (0.10) |
+| Two-tier start (large items first) | `sparrow_sep.rs` | circles 309 -> 315 sets over 3 seeds; noise elsewhere | on for circle files |
+| Ruin and recreate start | `sparrow_sep.rs` | neutral | off |
+| Additive GLS weights (Gemini Helium) | `sparrow_sep.rs` | neutral over 3 seeds | off |
+| Pigeonhole upper bound on sets (Gemini Helium) | `tools/giai_v4.py` | no violation on 244 files; 82 s -> 8 s on easy circle files | on |
+| Lower lattice gate to 6 sets, strip-fitted rows, shape-aware caps (agy models) | - | worse or no gain | off |
+| Swap move on stuck strikes (Imamichi et al. 2009), `XEP_SWAP=1` | `sparrow_sep.rs` | see below | see below |
+| Pair clustering, 180-degree self pairs (Elkeran 2013), `XEP_PAIR=1` | `tools/ghep_cap.py` | see below | see below |
+| Exact circles in phase 1/2, `XEP_EXACT_CIRCLE=1` | `packer.rs` | see below | see below |
+
+## Open ideas
+
+- Pair a piece with a different piece type (only self pairs are tried).
+- Hidden test files may differ from train: keep `tests/cuc_doan/` extreme cases in every check.

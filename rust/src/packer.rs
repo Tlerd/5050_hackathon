@@ -8,7 +8,7 @@ use std::time::Instant;
 use rstar::{RTree, RTreeObject, AABB};
 use serde::{Deserialize, Serialize};
 
-use crate::geom::{
+use crate::geom::{point_in_polygon, point_seg_dist_sq,
     circumscribed_circle_poly, compute_bbox, compute_edge_bboxes, convex_hull, norm_deg,
     piece_special_angles, poly_within_dist, polygon_area, polygon_perimeter,
     rotate_and_normalize, rotate_and_normalize_full, BBox, GeomScratch,
@@ -760,6 +760,27 @@ struct JaguaPlaced {
     bbox: BBox,
     edge_boxes: EdgeBoxes,
     ff_poles: Vec<Pole>,
+    circ: Option<(f64, f64, f64)>,
+}
+
+/// True when a circle at (px, py) with radius r is outside the polygon `pts`
+/// and at least `gap` away from every edge.
+#[inline]
+fn circle_clear_of_poly(px: f64, py: f64, r: f64, pts: &[[f64; 2]], gap: f64) -> bool {
+    if point_in_polygon(px, py, pts) {
+        return false;
+    }
+    let need = r + gap;
+    let need_sq = need * need;
+    let n = pts.len();
+    for i in 0..n {
+        let a = pts[i];
+        let b = pts[(i + 1) % n];
+        if point_seg_dist_sq(px, py, a[0], a[1], b[0], b[1]) < need_sq {
+            return false;
+        }
+    }
+    true
 }
 
 #[derive(Clone)]
@@ -769,6 +790,7 @@ struct JaguaPackChecker {
     check_gap: f64,
     check_gap_sq: f64,
     use_poles: bool,
+    exact_circles: bool,
     da_dat: Vec<JaguaPlaced>,
     index: HazardIndex,
     used_len: f64,
@@ -783,6 +805,7 @@ impl JaguaPackChecker {
             check_gap: clamped_gap,
             check_gap_sq: clamped_gap * clamped_gap,
             use_poles,
+            exact_circles: std::env::var("XEP_EXACT_CIRCLE").map(|v| v == "1").unwrap_or(false),
             da_dat: Vec::new(),
             index: HazardIndex::default(),
             used_len: 0.0,
@@ -798,7 +821,7 @@ impl JaguaPackChecker {
     }
 
     #[inline]
-    fn hop_le(&self, goc_pts: &[[f64; 2]], ff_poles: &[Pole], nx: f64, ny: f64, vw: f64, vh: f64) -> bool {
+    fn hop_le(&self, goc_pts: &[[f64; 2]], ff_poles: &[Pole], circ: Option<f64>, nx: f64, ny: f64, vw: f64, vh: f64) -> bool {
         if nx < 0.0 || ny < 0.0 || nx + vw > self.l || ny + vh > self.w {
             return false;
         }
@@ -812,8 +835,26 @@ impl JaguaPackChecker {
             ny + vh + self.check_gap,
         ];
         let poles_a: &[Pole] = if self.use_poles { ff_poles } else { &[] };
+        let circ_a = if self.exact_circles { circ } else { None };
         !self.index.any_overlapping(query, |idx| {
             let p = &self.da_dat[idx];
+            if self.exact_circles {
+                match (circ_a, p.circ) {
+                    (Some(ra), Some((cx, cy, rb))) => {
+                        let dx = nx + ra - cx;
+                        let dy = ny + ra - cy;
+                        let need = ra + rb + self.check_gap;
+                        return dx * dx + dy * dy < need * need;
+                    }
+                    (Some(ra), None) => {
+                        return !circle_clear_of_poly(nx + ra, ny + ra, ra, &p.pts, self.check_gap);
+                    }
+                    (None, Some((cx, cy, rb))) => {
+                        return !circle_clear_of_poly(cx - nx, cy - ny, rb, goc_pts, self.check_gap);
+                    }
+                    (None, None) => {}
+                }
+            }
             let poles_b: &[Pole] = if self.use_poles { &p.ff_poles } else { &[] };
             poly_within_dist_jagua(
                 goc_pts,
@@ -836,6 +877,7 @@ impl JaguaPackChecker {
         &self,
         goc_pts: &[[f64; 2]],
         ff_poles: &[Pole],
+        circ: Option<f64>,
         mut x: f64,
         mut y: f64,
         vw: f64,
@@ -861,7 +903,7 @@ impl JaguaPackChecker {
                 while buoc >= min_step {
                     let nx = x + dx * buoc;
                     let ny = y + dy * buoc;
-                    if self.hop_le(goc_pts, ff_poles, nx, ny, vw, vh) {
+                    if self.hop_le(goc_pts, ff_poles, circ, nx, ny, vw, vh) {
                         x = nx;
                         y = ny;
                         di = true;
@@ -874,18 +916,20 @@ impl JaguaPackChecker {
         Ok((x, y))
     }
 
-    fn place_piece(&mut self, pts: Vec<[f64; 2]>, ff_poles: Vec<Pole>) -> BBox {
+    fn place_piece(&mut self, pts: Vec<[f64; 2]>, ff_poles: Vec<Pole>, circ: Option<f64>) -> BBox {
         let bbox = compute_bbox(&pts);
         let edge_boxes = EdgeBoxes::new(&pts);
         let idx = self.da_dat.len();
         if bbox[2] > self.used_len {
             self.used_len = bbox[2];
         }
+        let circ = circ.map(|r| (0.5 * (bbox[0] + bbox[2]), 0.5 * (bbox[1] + bbox[3]), r));
         self.da_dat.push(JaguaPlaced {
             pts,
             bbox,
             edge_boxes,
             ff_poles,
+            circ,
         });
         self.index.insert(idx, bbox);
         bbox
@@ -1541,7 +1585,7 @@ fn try_pack_batch(
                 if ay + var.h > w_fabric
                     || !state
                         .checker
-                        .hop_le(&var.pts, &var.ff_poles, ax, ay, var.w, var.h)
+                        .hop_le(&var.pts, &var.ff_poles, pt.radius, ax, ay, var.w, var.h)
                 {
                     if valid_seen == 0 {
                         state.anchors.mark_dead_tracked(slot, pt_id, &mut dead_undo);
@@ -1552,6 +1596,7 @@ fn try_pack_batch(
                 let (sx, sy) = match state.checker.truot(
                     &var.pts,
                     &var.ff_poles,
+                    pt.radius,
                     ax,
                     ay,
                     var.w,
@@ -1657,7 +1702,7 @@ fn try_pack_batch(
             ));
         }
 
-        let bbox = state.checker.place_piece(placed_pts, placed_poles);
+        let bbox = state.checker.place_piece(placed_pts, placed_poles, pt.radius);
         state
             .anchors
             .add_bbox_tracked(bbox, gap, cfg.anchors, &mut added_pts);

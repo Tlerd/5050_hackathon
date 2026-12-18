@@ -1762,6 +1762,7 @@ fn separate_until_feasible_or_stuck(
     let mut n_strikes = 0usize;
 
     let dbg = std::env::var_os("XEP_DEBUG_SEP").is_some();
+    let swap_enabled = std::env::var("XEP_SWAP").map(|v| v == "1").unwrap_or(false);
     let mut n_iter_total = 0usize;
 
     while n_strikes < cfg.strike_limit && !timed_out(t_start, deadline) {
@@ -1829,6 +1830,52 @@ fn separate_until_feasible_or_stuck(
         }
         layout.restore(protos, &min_snap);
         ct.restore_losses_keep_weights(&min_ct);
+
+        // Swap move (Imamichi, Yagiura, Nagamochi 2009): when a strike makes no progress,
+        // exchange the worst colliding item with another item of a different type, then
+        // re-place each of the two at its best spot.
+        if swap_enabled && initial_strike_loss * 0.98 <= min_loss && n >= 2 {
+            let mut worst = 0usize;
+            let mut worst_loss = -1.0f64;
+            for i in 0..n {
+                let l = ct.get_loss(i);
+                if l > worst_loss {
+                    worst_loss = l;
+                    worst = i;
+                }
+            }
+            let t1 = layout.items[worst].type_idx;
+            let cands: Vec<usize> = (0..n)
+                .filter(|&j| j != worst && layout.items[j].type_idx != t1)
+                .collect();
+            if worst_loss > 0.0 && !cands.is_empty() {
+                let other = cands[rng.range_usize(cands.len())];
+                let t2 = layout.items[other].type_idx;
+                let dt1 = layout.items[worst].dt;
+                let dt2 = layout.items[other].dt;
+                layout.move_item(worst, &protos[t1], dt2);
+                layout.move_item(other, &protos[t2], dt1);
+                ct.recompute_item(worst, layout, protos);
+                ct.recompute_item(other, layout, protos);
+                for &(idx, t) in &[(worst, t1), (other, t2)] {
+                    if let Some((new_dt, _)) =
+                        search_placement(layout, protos, t, Some(idx), Some(ct), cfg, rng)
+                    {
+                        layout.move_item(idx, &protos[t], new_dt);
+                        ct.recompute_item(idx, layout, protos);
+                    }
+                }
+                let loss = ct.total_loss();
+                if loss == 0.0 {
+                    return (layout.snapshot(), 0.0);
+                }
+                if loss < min_loss {
+                    min_snap = layout.snapshot();
+                    min_ct = ct.clone();
+                    min_loss = loss;
+                }
+            }
+        }
     }
 
     (min_snap, min_loss)
