@@ -2153,6 +2153,7 @@ pub fn pack_data(data: &InputData, cfg: &SearchConfig, t_start: Instant) -> Pack
     );
 
     if !metas.is_empty()
+        && std::env::var_os("XEP_NO_GRID").is_none()
         && metas
             .iter()
             .enumerate()

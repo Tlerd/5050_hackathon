@@ -180,6 +180,17 @@ fn main() {
     }
     if let Some(t) = opts.threads {
         cfg.threads = t.max(1);
+    } else if let Some(t) = env::var("XEP_THREADS").ok().and_then(|v| v.parse::<usize>().ok()) {
+        cfg.threads = t.max(1);
+    }
+    // Threads for the n+1 separation attempts: XEP_SEP_THREADS overrides the config;
+    // 0 (in config or env) = auto = half the logical CPUs, between 1 and 4.
+    if let Some(t) = env::var("XEP_SEP_THREADS").ok().and_then(|v| v.parse::<usize>().ok()) {
+        cfg.sparrow_sep.sep_threads = t;
+    }
+    if cfg.sparrow_sep.sep_threads == 0 {
+        let cpus = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(2);
+        cfg.sparrow_sep.sep_threads = (cpus / 2).clamp(1, 4);
     }
     if let Some(s) = opts.seed {
         cfg.seed = s;
