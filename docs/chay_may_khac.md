@@ -17,6 +17,7 @@ Khi giải, chương trình không dùng mạng. Mạng chỉ cần lúc cài đ
 | `XEP_SEP_THREADS` | 0 | Số luồng thử thêm bộ. 0 là tự chọn: nửa số CPU, trong khoảng 1 đến 4 |
 | `XEP_THREADS` | 1 | Số luồng của pha đầu Rust |
 | `XEP_LATTICE` | (trống) | 0: chỉ chạy Rust. 1: luôn chạy thêm lát lưới. Trống: theo luật 150 bộ |
+| `XEP_TWO_TIER` | (trống) | 0: tắt tách tầng. 1: luôn bật. Trống: chỉ bật khi file có hình tròn |
 | `XEP_BIN` | tự tìm | Đường dẫn file chạy Rust |
 | `XEP_CONFIG` | tự tìm | Đường dẫn file cấu hình Rust |
 

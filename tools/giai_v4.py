@@ -7,6 +7,7 @@ Env (all optional):
   XEP_TIME_LIMIT   total seconds the Rust solver may use (default 85); XEP_SAFETY margin (default 3)
   XEP_LATTICE      0 = never run the lattice solver, 1 = always, unset = by rule (estimated sets >= LATTICE_MIN_SETS)
   XEP_SEP_THREADS  threads of the Rust n+1 search (0 = auto)
+  XEP_TWO_TIER     0 = off, 1 = on, unset = on only when the file has circles
 No network is used.
 """
 import json
@@ -79,6 +80,15 @@ def main():
         th.start()
     with tempfile.TemporaryDirectory() as td:
         rout = Path(td) / "rust.json"
+        # Two-tier starts (separate large items first) helped only on files with circles (+2 sets on 3/3 seeds
+        # for mixed circles, noise elsewhere), so they are switched on only there. XEP_TWO_TIER=0/1 overrides.
+        tt_flag = os.environ.get("XEP_TWO_TIER")
+        has_circle = any(pc.get("radius") for pc in problem["pieces"])
+        if tt_flag == "1" or (tt_flag is None and has_circle):
+            c = json.loads(Path(cfg).read_text(encoding="utf-8"))
+            c.setdefault("sparrow_sep", {})["two_tier_every"] = 3
+            cfg = str(Path(td) / "cfg_tt.json")
+            Path(cfg).write_text(json.dumps(c), encoding="utf-8")
         subprocess.run([binp, inp, str(rout), "--mode", "deep", "--config", cfg,
                         "--time-limit", str(tl - (time.time() - t0)), "--safety-margin", str(safety)],
                        capture_output=True, text=True)

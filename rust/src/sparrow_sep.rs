@@ -71,6 +71,12 @@ pub struct SparrowSepConfig {
     pub jump_seconds: f64,
     /// Soft density cap: a target above `max_density` still gets this many seconds (0 = hard stop).
     pub over_cap_seconds: f64,
+    /// Every k-th round (k > 0) starts with a two-tier build: separate the large items alone, then add the small ones.
+    pub two_tier_every: usize,
+    /// Every k-th round (k > 0) starts with ruin-and-recreate on the best pool layout: remove a region, reinsert.
+    pub rr_every: usize,
+    /// Share of the sheet area that ruin-and-recreate clears (0..1).
+    pub rr_frac: f64,
     /// A'_set = sum q*(A + P*g/2 + pi*g^2/4). Filled in by the packer, not by config.
     #[serde(skip)]
     pub set_area_infl: f64,
@@ -94,6 +100,9 @@ impl Default for SparrowSepConfig {
             sep_threads: 1,
             jump_seconds: 0.0,
             over_cap_seconds: 0.0,
+            two_tier_every: 0,
+            rr_every: 0,
+            rr_frac: 0.2,
             set_area_infl: 0.0,
         }
     }
@@ -1535,6 +1544,151 @@ fn build_fresh_compressed_start(
     Some(layout)
 }
 
+/// Large-item mask: types whose convex hull area is in the top share `pct` of the total hull area.
+fn large_type_mask(protos: &[SepItemProto], pct: f64) -> Vec<bool> {
+    let mut idx: Vec<usize> = (0..protos.len()).collect();
+    idx.sort_by(|&a, &b| protos[b].convex_hull_area.total_cmp(&protos[a].convex_hull_area));
+    let total: f64 = protos.iter().map(|p| p.convex_hull_area * p.quantity as f64).sum();
+    let mut acc = 0.0;
+    let mut mask = vec![false; protos.len()];
+    for i in idx {
+        mask[i] = true;
+        acc += protos[i].convex_hull_area * protos[i].quantity as f64;
+        if acc >= pct * total {
+            break;
+        }
+    }
+    mask
+}
+
+fn insert_items(
+    layout: &mut SepLayout,
+    protos: &[SepItemProto],
+    mut types: Vec<usize>,
+    cfg: &SparrowSepConfig,
+    rng: &mut SepRng,
+    deadline: f64,
+    t_start: Instant,
+) -> bool {
+    types.sort_by(|&a, &b| {
+        (protos[b].convex_hull_area * protos[b].diameter).total_cmp(&(protos[a].convex_hull_area * protos[a].diameter))
+    });
+    for ti in types {
+        if timed_out(t_start, deadline) {
+            return false;
+        }
+        let Some((dt, _)) = search_placement(layout, protos, ti, None, None, cfg, rng) else {
+            return false;
+        };
+        layout.push_item(&protos[ti], dt);
+    }
+    true
+}
+
+/// Two-tier start: separate the large items of all `target_sets` sets alone, then add every small item.
+#[allow(clippy::too_many_arguments)]
+fn build_two_tier_start(
+    l: f64,
+    w: f64,
+    protos: &[SepItemProto],
+    base: &[(usize, Transform2D)],
+    add_sets: usize,
+    cfg: &SparrowSepConfig,
+    rng: &mut SepRng,
+    deadline: f64,
+    t_start: Instant,
+) -> Option<SepLayout> {
+    let large = large_type_mask(protos, cfg.large_item_ch_percentile);
+    let base_large: Vec<(usize, Transform2D)> = base.iter().copied().filter(|(t, _)| large[*t]).collect();
+    let mut layout = SepLayout::new(l, w, cfg.sep_gap, protos, &base_large);
+    let mut new_large = Vec::new();
+    for _ in 0..add_sets {
+        for p in protos {
+            if large[p.type_idx] {
+                for _ in 0..p.quantity {
+                    new_large.push(p.type_idx);
+                }
+            }
+        }
+    }
+    if !insert_items(&mut layout, protos, new_large, cfg, rng, deadline, t_start) {
+        return None;
+    }
+    // Stage A: separate the large skeleton with at most half of the remaining time.
+    let now = t_start.elapsed().as_secs_f64();
+    let stage_dl = now + 0.5 * (deadline - now).max(0.0);
+    let mut ct = CollisionTracker::new(&layout, protos);
+    let (snap, _) = separate_until_feasible_or_stuck(&mut layout, &mut ct, protos, cfg, rng, stage_dl, t_start);
+    layout.restore(protos, &snap);
+    // Stage B: add all small items (those of the base sets too, since they were removed).
+    let mut small = Vec::new();
+    for (t, _) in base.iter() {
+        if !large[*t] {
+            small.push(*t);
+        }
+    }
+    for _ in 0..add_sets {
+        for p in protos {
+            if !large[p.type_idx] {
+                for _ in 0..p.quantity {
+                    small.push(p.type_idx);
+                }
+            }
+        }
+    }
+    if !insert_items(&mut layout, protos, small, cfg, rng, deadline, t_start) {
+        return None;
+    }
+    Some(layout)
+}
+
+/// Ruin-and-recreate: remove every item whose bbox centre lies in a random window covering `frac` of the
+/// sheet (centred on a high-loss item when the tracker is given), then reinsert them largest-first.
+fn build_ruin_recreate(
+    l: f64,
+    w: f64,
+    protos: &[SepItemProto],
+    snap: &[(usize, Transform2D)],
+    cfg: &SparrowSepConfig,
+    rng: &mut SepRng,
+    deadline: f64,
+    t_start: Instant,
+) -> Option<SepLayout> {
+    let full = SepLayout::new(l, w, cfg.sep_gap, protos, snap);
+    let n = full.items.len();
+    if n == 0 {
+        return None;
+    }
+    let frac = cfg.rr_frac.clamp(0.02, 0.9);
+    // window with the sheet's aspect ratio
+    let ww = l * frac.sqrt();
+    let hh = w * frac.sqrt();
+    let pick = &full.items[rng.range_usize(n)];
+    let cx = 0.5 * (pick.bbox[0] + pick.bbox[2]);
+    let cy = 0.5 * (pick.bbox[1] + pick.bbox[3]);
+    let x0 = (cx - 0.5 * ww).clamp(0.0, (l - ww).max(0.0));
+    let y0 = (cy - 0.5 * hh).clamp(0.0, (w - hh).max(0.0));
+    let mut keep = Vec::with_capacity(n);
+    let mut removed = Vec::new();
+    for (i, it) in full.items.iter().enumerate() {
+        let mx = 0.5 * (it.bbox[0] + it.bbox[2]);
+        let my = 0.5 * (it.bbox[1] + it.bbox[3]);
+        if mx >= x0 && mx <= x0 + ww && my >= y0 && my <= y0 + hh {
+            removed.push(it.type_idx);
+        } else {
+            keep.push(snap[i]);
+        }
+    }
+    if removed.is_empty() {
+        return None;
+    }
+    let mut layout = SepLayout::new(l, w, cfg.sep_gap, protos, &keep);
+    if !insert_items(&mut layout, protos, removed, cfg, rng, deadline, t_start) {
+        return None;
+    }
+    Some(layout)
+}
+
 fn separate_until_feasible_or_stuck(
     layout: &mut SepLayout,
     ct: &mut CollisionTracker,
@@ -1757,6 +1911,11 @@ where
                 target_deadline,
                 t_start,
             )
+        } else if cfg.two_tier_every > 0 && round % cfg.two_tier_every == 0 {
+            build_two_tier_start(l, w, protos, cur_snap, add_sets, cfg, &mut rng, target_deadline, t_start)
+        } else if cfg.rr_every > 0 && !pool.is_empty() && round % cfg.rr_every == 0 {
+            let sel = rng.range_usize(pool.len().min(3));
+            build_ruin_recreate(l, w, protos, &pool[sel].0, cfg, &mut rng, target_deadline, t_start)
         } else if cfg.lbf_restart_every > 0 && round % cfg.lbf_restart_every == 1 {
             if let Some(seed_snap) = (lbf_seed_fn)(target_sets, rng.next_u64()) {
                 Some(SepLayout::new(l, w, cfg.sep_gap, protos, &seed_snap))
