@@ -11,6 +11,7 @@
     // Apply the saved theme before first paint to avoid a flash.
     try { const t = localStorage.getItem("bancat-theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
   </script>
+  <script src="config.js"></script>
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -36,7 +37,7 @@
     <div>
       <h2>Chưa kết nối được máy chủ demo</h2>
       <p>Chạy lệnh sau từ thư mục gốc repo, rồi thử lại. Trang tự thử lại sau vài giây.</p>
-      <pre><code>python server/demo_server.py</code></pre>
+      <pre><code>python backend/server/demo_server.py</code></pre>
       <p class="offline-detail" id="offline-detail"></p>
       <button type="button" class="btn" id="retry-btn">Thử lại ngay</button>
     </div>

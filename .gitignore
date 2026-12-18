@@ -21,3 +21,8 @@ results/kq_*.json
 
 # Demo run outputs (regenerated on every run)
 results/demo_runs/
+
+# Local secrets
+.env
+.env.local
+backend/vendor/

@@ -1,4 +1,4 @@
-// Thin client for the demo backend (docs/web_demo_api.md). Same origin: the server serves web/ at "/".
+// Thin client for the demo backend (backend/API.md). Base URL comes from frontend/config.js (default: same origin "/api").
 
 export class ApiError extends Error {
   constructor(message, status = 0, unreachable = false) {
@@ -8,10 +8,12 @@ export class ApiError extends Error {
   }
 }
 
+const API_BASE = (window.APP_CONFIG && window.APP_CONFIG.apiBase) || "/api";
+
 async function request(path, { method = "GET", body, signal } = {}) {
   let res;
   try {
-    res = await fetch(`/api${path}`, {
+    res = await fetch(`${API_BASE}${path}`, {
       method,
       signal,
       headers: body === undefined ? {} : { "Content-Type": "application/json" },

@@ -447,6 +447,7 @@ function refreshRunButton() {
   }
 }
 
+let syncSeq = 0;
 async function startRun(langId, modeId, { focus = true } = {}) {
   const input = S.input;
   const mode = modeOf(langId, modeId);
@@ -455,21 +456,50 @@ async function startRun(langId, modeId, { focus = true } = {}) {
   if (input.kind === "dataset") payload.dataset_id = input.id;
   else Object.assign(payload, { problem: input.problem, name: input.name });
   if (mode.uses_time_limit) payload.time_limit = S.timeLimit;
-  try {
-    const { job_id } = await api.startRun(payload);
-    const rec = {
-      id: job_id, lang: langId, mode: modeId, langLabel: langOf(langId).label, modeLabel: mode.label,
-      inputKey: input.key, inputName: input.name, status: "queued", elapsed: 0, seenAt: performance.now(),
-      usesTL: !!mode.uses_time_limit, timeLimit: mode.uses_time_limit ? S.timeLimit : null, result: null, error: null,
-    };
-    S.jobs.set(job_id, rec);
+  const sync = S.config.run_mode === "sync";
+  const makeRec = (id) => ({
+    id, lang: langId, mode: modeId, langLabel: langOf(langId).label, modeLabel: mode.label,
+    inputKey: input.key, inputName: input.name, status: sync ? "running" : "queued", elapsed: 0, seenAt: performance.now(),
+    usesTL: !!mode.uses_time_limit, timeLimit: mode.uses_time_limit ? S.timeLimit : null, result: null, error: null,
+  });
+  const show = (rec) => {
+    S.jobs.set(rec.id, rec);
     if (focus) {
-      S.focusA = job_id;
+      S.focusA = rec.id;
       $("run-error").hidden = true;
     }
-    ensurePolling();
     renderStage();
     renderCompare();
+  };
+  try {
+    if (sync) {
+      // Serverless back-end: one request runs the CLI and returns the finished job.
+      const rec = makeRec(`sync-${++syncSeq}`);
+      show(rec);
+      const t0 = performance.now();
+      const tick = setInterval(() => { rec.elapsed = (performance.now() - t0) / 1000; rec.seenAt = performance.now(); renderStage(); }, 500);
+      try {
+        const { job } = await api.startRun(payload);
+        rec.status = job.status;
+        rec.elapsed = job.elapsed ?? rec.elapsed;
+        if (job.time_limit != null && rec.usesTL) rec.timeLimit = job.time_limit;
+        if (job.status === "done") rec.result = job.result;
+        else rec.error = job.error || "Lần chạy lỗi, máy chủ không gửi chi tiết.";
+      } catch (err) {
+        rec.status = "error";
+        rec.error = err.unreachable ? "Mất kết nối máy chủ (có thể function hết thời gian tối đa)." : err.message;
+      } finally {
+        clearInterval(tick);
+      }
+      renderStage();
+      renderCompare();
+      onJobFinished(rec);
+      return rec;
+    }
+    const { job_id } = await api.startRun(payload);
+    const rec = makeRec(job_id);
+    show(rec);
+    ensurePolling();
     return rec;
   } catch (err) {
     showRunError(err.unreachable ? "Mất kết nối máy chủ khi gửi lần chạy." : `Máy chủ từ chối lần chạy: ${err.message}`);
@@ -504,6 +534,7 @@ $("run-all-btn").addEventListener("click", async () => {
 $("cancel-btn").addEventListener("click", async () => {
   const job = S.jobs.get(S.focusA);
   if (!job || !ACTIVE.has(job.status)) return;
+  if (S.config.run_mode === "sync") { toast("Chế độ serverless không hủy được lần chạy đang xử lý."); return; }
   $("cancel-btn").disabled = true;
   try {
     await api.cancel(job.id);

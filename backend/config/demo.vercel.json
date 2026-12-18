@@ -1,0 +1,102 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8765,
+    "max_parallel_runs": 1,
+    "max_upload_bytes": 2000000,
+    "job_ttl_seconds": 3600,
+    "run_mode": "sync"
+  },
+  "paths": {
+    "workspace_root": "vendor",
+    "dataset": "",
+    "judge_dir": "vendor/python",
+    "work_dir": "/tmp/demo_runs"
+  },
+  "time_limits": {
+    "default": 85,
+    "min": 5,
+    "max": 100,
+    "presets": [
+      10,
+      30,
+      85
+    ],
+    "safety_margin_arg": 3
+  },
+  "languages": {
+    "python": {
+      "label": "Python",
+      "modes": {
+        "normal": {
+          "label": "Chạy thường",
+          "description": "Bản baseline: 8 góc xoay, xếp theo diện tích giảm dần.",
+          "cwd": ".",
+          "command": [
+            "python",
+            "python/xep_hinh.py",
+            "{input}",
+            "{output}"
+          ],
+          "uses_time_limit": false
+        }
+      }
+    },
+    "rust": {
+      "label": "Rust",
+      "modes": {
+        "normal": {
+          "label": "Chạy thường",
+          "description": "Baseline Rust, một lần xếp, dưới 2 giây.",
+          "cwd": "rust",
+          "command": [
+            "xep_rust",
+            "{input}",
+            "{output}",
+            "--mode",
+            "default"
+          ],
+          "uses_time_limit": false
+        },
+        "deep": {
+          "label": "Deep",
+          "description": "Tìm kiếm sâu: nhiều cấu hình, thử lại nhiều lần, ép đuôi bộ cuối.",
+          "cwd": "rust",
+          "command": [
+            "xep_rust",
+            "{input}",
+            "{output}",
+            "--mode",
+            "deep"
+          ],
+          "uses_time_limit": true,
+          "time_limit_args": [
+            "--time-limit",
+            "{time_limit}",
+            "--safety-margin",
+            "{safety_margin}"
+          ]
+        },
+        "deep_sparrow": {
+          "label": "Deep + Sparrow",
+          "description": "Deep, rồi dùng Sparrow tách chồng để ép thêm bộ.",
+          "cwd": "hybrid",
+          "command": [
+            "xep_rust",
+            "{input}",
+            "{output}",
+            "--mode",
+            "deep"
+          ],
+          "uses_time_limit": true,
+          "time_limit_args": [
+            "--time-limit",
+            "{time_limit}",
+            "--safety-margin",
+            "{safety_margin}"
+          ]
+        }
+      }
+    }
+  }
+}

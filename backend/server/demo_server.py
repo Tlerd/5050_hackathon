@@ -1,11 +1,14 @@
-"""Small back-end for the web demo. Runs the real CLIs configured in config/demo.json.
+"""Back-end for the web demo. Runs the real CLIs configured in backend/config/demo.json.
 
-Usage (from the repository root): python server/demo_server.py [--config config/demo.json]
-No third-party web framework: only the standard library plus the judge (python/kiem_tra.py).
+Usage (from the repository root): python backend/server/demo_server.py [--config backend/config/demo.json]
+Standard library plus the judge (python/kiem_tra.py). Optional: psycopg when DATABASE_URL is set.
+Environment (see backend/.env.example): DATABASE_URL, DEMO_RUN_MODE (async|sync), DEMO_REPO_ROOT,
+DEMO_MAX_TIME_LIMIT, DEMO_JUDGE_DIR, DEMO_ALLOWED_ORIGIN.
 """
 import argparse
 import json
 import mimetypes
+import os
 import re
 import subprocess
 import sys
@@ -17,8 +20,10 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-ROOT = Path(__file__).resolve().parent.parent
-ID_RE = re.compile(r"^[A-Za-z0-9_\-]+$")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from datastore import ID_RE, make_store  # noqa: E402
+
+ROOT = Path(os.environ.get("DEMO_REPO_ROOT") or Path(__file__).resolve().parents[2]).resolve()
 
 
 class Demo:
@@ -27,10 +32,13 @@ class Demo:
         self.cfg = json.loads(config_path.read_text(encoding="utf-8"))
         paths = self.cfg["paths"]
         self.workspace = (ROOT / paths["workspace_root"]).resolve()
-        self.dataset_dir = ROOT / paths["dataset"]
+        self.store = make_store(ROOT / paths["dataset"], os.environ.get("DATABASE_URL", "").strip())
+        self.run_mode = os.environ.get("DEMO_RUN_MODE", self.cfg["server"].get("run_mode", "async"))
+        if os.environ.get("DEMO_MAX_TIME_LIMIT"):
+            self.cfg["time_limits"]["max"] = float(os.environ["DEMO_MAX_TIME_LIMIT"])
         self.work_dir = ROOT / paths["work_dir"]
         self.work_dir.mkdir(parents=True, exist_ok=True)
-        judge_dir = str(ROOT / paths["judge_dir"])
+        judge_dir = os.environ.get("DEMO_JUDGE_DIR") or str(ROOT / paths["judge_dir"])
         if judge_dir not in sys.path:
             sys.path.insert(0, judge_dir)
         from kiem_tra import validate_layout  # noqa: E402
@@ -40,7 +48,6 @@ class Demo:
         self.procs: dict[str, subprocess.Popen] = {}
         self.lock = threading.Lock()
         self.slots = threading.BoundedSemaphore(int(self.cfg["server"]["max_parallel_runs"]))
-        self.datasets = self._scan_datasets()
 
     # ---- configuration views ----
     def _mode_available(self, mode: dict) -> bool:
@@ -71,18 +78,9 @@ class Demo:
             "limits": {"max_upload_bytes": self.cfg["server"]["max_upload_bytes"],
                        "max_parallel_runs": self.cfg["server"]["max_parallel_runs"]},
             "fabric": {"L": 6000, "W": 1500},
+            "run_mode": self.run_mode,
+            "dataset_source": self.store.kind,
         }
-
-    def _scan_datasets(self) -> list[dict]:
-        out = []
-        for p in sorted(self.dataset_dir.glob("*.json")):
-            try:
-                d = json.loads(p.read_text(encoding="utf-8"))
-                out.append({"id": p.stem, "types": len(d["pieces"]),
-                            "pieces": sum(int(x["quantity"]) for x in d["pieces"])})
-            except (OSError, ValueError, KeyError):
-                continue
-        return out
 
     # ---- jobs ----
     def create_job(self, body: dict) -> str:
@@ -93,10 +91,10 @@ class Demo:
             raise ValueError("ngôn ngữ hoặc chế độ không có")
         if body.get("dataset_id"):
             ds = str(body["dataset_id"])
-            if not ID_RE.match(ds) or not (self.dataset_dir / f"{ds}.json").is_file():
+            problem = self.store.get(ds) if ID_RE.match(ds) else None
+            if problem is None:
                 raise ValueError("không có bộ dữ liệu này")
-            problem_path = self.dataset_dir / f"{ds}.json"
-            problem = json.loads(problem_path.read_text(encoding="utf-8"))
+            problem_path = None
             name = ds
         else:
             problem = body.get("problem")
@@ -123,7 +121,10 @@ class Demo:
         with self.lock:
             self._gc()
             self.jobs[job_id] = job
-        threading.Thread(target=self._run, args=(job_id,), daemon=True).start()
+        if self.run_mode == "sync":
+            self._run(job_id)  # serverless: no background thread survives the response
+        else:
+            threading.Thread(target=self._run, args=(job_id,), daemon=True).start()
         return job_id
 
     @staticmethod
@@ -221,7 +222,7 @@ DEMO: Demo
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw):
-        super().__init__(*a, directory=str(ROOT / "web"), **kw)
+        super().__init__(*a, directory=str(ROOT / "frontend"), **kw)
 
     def log_message(self, fmt, *args):  # quiet
         pass
@@ -246,17 +247,11 @@ class Handler(SimpleHTTPRequestHandler):
         if parts == ["config"]:
             return self._json(DEMO.public_config())
         if parts == ["datasets"]:
-            return self._json({"count": len(DEMO.datasets), "files": DEMO.datasets})
+            files = DEMO.store.list()
+            return self._json({"count": len(files), "files": files})
         if len(parts) == 2 and parts[0] == "datasets" and ID_RE.match(parts[1]):
-            p = DEMO.dataset_dir / f"{parts[1]}.json"
-            if p.is_file():
-                data = p.read_bytes()
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json; charset=utf-8")
-                self.send_header("Content-Length", str(len(data)))
-                self.end_headers()
-                return self.wfile.write(data)
-            return self._err("không có bộ dữ liệu", 404)
+            d = DEMO.store.get(parts[1])
+            return self._json(d) if d is not None else self._err("không có bộ dữ liệu", 404)
         if parts == ["runs"]:
             jobs = sorted(DEMO.jobs.values(), key=lambda j: -j["_t0"])[:50]
             return self._json({"runs": [DEMO.view(j, False) for j in jobs]})
@@ -274,7 +269,11 @@ class Handler(SimpleHTTPRequestHandler):
                 return self._err("file quá lớn", 413)
             try:
                 body = json.loads(self.rfile.read(n) or b"{}")
-                return self._json({"job_id": DEMO.create_job(body)}, HTTPStatus.ACCEPTED)
+                jid = DEMO.create_job(body)
+                out = {"job_id": jid}
+                if DEMO.run_mode == "sync":
+                    out["job"] = DEMO.view(DEMO.jobs[jid])
+                return self._json(out, HTTPStatus.ACCEPTED)
             except (ValueError, TypeError, KeyError) as e:
                 return self._err(str(e))
         if len(parts) == 3 and parts[0] == "runs" and parts[2] == "cancel":
@@ -285,13 +284,13 @@ class Handler(SimpleHTTPRequestHandler):
 def main() -> None:
     global DEMO
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default=str(ROOT / "config" / "demo.json"))
+    ap.add_argument("--config", default=str(ROOT / "backend" / "config" / "demo.json"))
     args = ap.parse_args()
     mimetypes.add_type("text/javascript", ".js")
     DEMO = Demo(Path(args.config))
     s = DEMO.cfg["server"]
     httpd = ThreadingHTTPServer((s["host"], int(s["port"])), Handler)
-    print(f"Demo at http://{s['host']}:{s['port']}/  ({len(DEMO.datasets)} datasets)", flush=True)
+    print(f"Demo at http://{s['host']}:{s['port']}/  ({len(DEMO.store.list())} datasets, {DEMO.store.kind})", flush=True)
     httpd.serve_forever()
 
 

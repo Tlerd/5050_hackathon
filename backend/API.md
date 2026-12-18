@@ -1,6 +1,6 @@
-# Web demo API (backend: `server/demo_server.py`, config: `config/demo.json`)
+# Web demo API (backend: `backend/server/demo_server.py`, config: `backend/config/demo.json`)
 
-Start: `python server/demo_server.py` (reads `config/demo.json`). It serves `web/` at `/` and the API under `/api`.
+Start: `python backend/server/demo_server.py` (reads `backend/config/demo.json`). It serves `frontend/` at `/` and the API under `/api`.
 All responses are JSON. Errors: `{"error": "message"}` with a 4xx/5xx status.
 
 ## GET /api/config
@@ -54,3 +54,8 @@ Kills the process. Returns `{"status": "cancelled"}`.
 
 ## GET /api/runs
 List of the most recent jobs (same shape as one job, without `result.layout`).
+
+
+## Sync mode (Vercel)
+
+With `DEMO_RUN_MODE=sync`, `POST /api/runs` runs the CLI before it answers and returns `{"job_id": "...", "job": {...finished job...}}`. `GET /api/runs/<id>` and cancel do not exist there. `GET /api/config` returns `run_mode` and `dataset_source` (`files` or `postgres`).
