@@ -3,6 +3,7 @@
 import argparse
 import concurrent.futures
 import json
+import math
 import os
 import subprocess
 import sys
@@ -97,7 +98,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Benchmark TypeScript packer on held-out files")
     parser.add_argument("--count", type=int, default=20, help="Number of held-out files (default: 20)")
     parser.add_argument("--step", type=int, default=10, help="Stride over held_out list when count < 200")
-    parser.add_argument("--workers", type=int, default=6, help="Max parallel processes (1..6)")
+    parser.add_argument("--workers", type=int, default=6, help="Max parallel processes (1..7)")
     parser.add_argument(
         "--out",
         type=Path,
@@ -106,7 +107,7 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    workers = max(1, min(args.workers, 6))
+    workers = max(1, min(args.workers, 7))
     data_root = _find_dataset_root()
     ts_cli = ROOT / "typescript" / "dist" / "cli.js"
     if not ts_cli.is_file():
@@ -158,6 +159,11 @@ def main() -> None:
             "mean_util": sum(ts_utils) / n,
             "median_sec": ts_secs_sorted[n // 2] if n % 2 else 0.5 * (ts_secs_sorted[n // 2 - 1] + ts_secs_sorted[n // 2]),
             "max_sec": max(ts_secs),
+            "p95_sec": ts_secs_sorted[min(n - 1, math.ceil(0.95 * n) - 1)],
+            "min_util": min(ts_utils),
+            "max_util": max(ts_utils),
+            "min_util_file": min(records, key=lambda r: r["util"])["file"],
+            "max_util_file": max(records, key=lambda r: r["util"])["file"],
             "all_under_110s": all(s < 110.0 for s in ts_secs),
         },
         "python_ref": {
