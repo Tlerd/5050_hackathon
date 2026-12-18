@@ -41,7 +41,11 @@ class FileStore:
 class PgStore:
     kind = "postgres"
 
-    def __init__(self, url: str):
+    SCHEMA = ("CREATE TABLE IF NOT EXISTS datasets (id text PRIMARY KEY, types integer NOT NULL, "
+              "pieces integer NOT NULL, problem jsonb NOT NULL)")
+
+    def __init__(self, url: str, seed_dir: Path | None = None):
+        self.seed_dir = seed_dir
         try:
             import psycopg  # noqa: F401
         except ImportError as e:  # pragma: no cover
@@ -54,8 +58,26 @@ class PgStore:
 
         return psycopg.connect(self.url, connect_timeout=10)
 
+    def _seed_if_empty(self, conn) -> None:
+        """First request on an empty database: create the table and load the bundled original files.
+        Same result as database/load_dataset.py. Safe to repeat (ON CONFLICT DO NOTHING)."""
+        with conn.cursor() as cur:
+            cur.execute(self.SCHEMA)
+            cur.execute("SELECT count(*) FROM datasets")
+            if cur.fetchone()[0] > 0 or not self.seed_dir or not self.seed_dir.is_dir():
+                return
+            rows = []
+            for p in sorted(self.seed_dir.glob("*.json")):
+                d = json.loads(p.read_text(encoding="utf-8"))
+                rows.append((p.stem, len(d["pieces"]), sum(int(x["quantity"]) for x in d["pieces"]), json.dumps(d)))
+            cur.executemany("INSERT INTO datasets (id, types, pieces, problem) VALUES (%s, %s, %s, %s::jsonb) "
+                            "ON CONFLICT (id) DO NOTHING", rows)
+        conn.commit()
+
     def list(self) -> list[dict]:
         if self._list is None:
+            with self._connect() as conn:
+                self._seed_if_empty(conn)
             with self._connect() as conn, conn.cursor() as cur:
                 cur.execute("SELECT id, types, pieces FROM datasets ORDER BY id")
                 self._list = [{"id": r[0], "types": r[1], "pieces": r[2]} for r in cur.fetchall()]
@@ -84,4 +106,4 @@ def database_url() -> str:
 
 
 def make_store(dataset_dir: Path, database_url: str):
-    return PgStore(database_url) if database_url else FileStore(dataset_dir)
+    return PgStore(database_url, dataset_dir) if database_url else FileStore(dataset_dir)
