@@ -69,6 +69,8 @@ pub struct SparrowSepConfig {
     pub sep_threads: usize,
     /// If > 0: first try the density-predicted set count directly (budget in seconds), then fall back to n+1.
     pub jump_seconds: f64,
+    /// Soft density cap: a target above `max_density` still gets this many seconds (0 = hard stop).
+    pub over_cap_seconds: f64,
     /// A'_set = sum q*(A + P*g/2 + pi*g^2/16). Filled in by the packer, not by config.
     #[serde(skip)]
     pub set_area_infl: f64,
@@ -91,6 +93,7 @@ impl Default for SparrowSepConfig {
             max_density: 0.0,
             sep_threads: 1,
             jump_seconds: 0.0,
+            over_cap_seconds: 0.0,
             set_area_infl: 0.0,
         }
     }
@@ -1878,7 +1881,8 @@ where
         if (target_sets as f64) * set_area > l * w + 1e-6 {
             break;
         }
-        if cfg.max_density > 0.0 && (target_sets as f64) * cfg.set_area_infl > cfg.max_density * l * w {
+        let over_cap = cfg.max_density > 0.0 && (target_sets as f64) * cfg.set_area_infl > cfg.max_density * l * w;
+        if over_cap && cfg.over_cap_seconds <= 0.0 {
             break;
         }
         if t_start.elapsed().as_secs_f64() >= deadline - 0.1 {
@@ -1887,7 +1891,9 @@ where
 
         // Early stop: each target gets at most `stall_seconds` from its start. A target that is solved
         // restarts the clock for the next one. 0 = no limit (old behaviour).
-        let target_deadline = if is_jump {
+        let target_deadline = if over_cap {
+            (t_start.elapsed().as_secs_f64() + cfg.over_cap_seconds).min(deadline)
+        } else if is_jump {
             (t_start.elapsed().as_secs_f64() + cfg.jump_seconds).min(deadline)
         } else if cfg.stall_seconds > 0.0 {
             (t_start.elapsed().as_secs_f64() + cfg.stall_seconds).min(deadline)

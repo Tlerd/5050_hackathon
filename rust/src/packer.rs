@@ -2402,6 +2402,7 @@ pub fn pack_data(data: &InputData, cfg: &SearchConfig, t_start: Instant) -> Pack
             .map(|m| (m.quantity as f64) * (m.area + m.perimeter * 0.5 + std::f64::consts::PI / 16.0))
             .sum();
         let density_ok = sep_cfg.max_density <= 0.0
+            || sep_cfg.over_cap_seconds > 0.0
             || ((final_best.sets + 1) as f64) * sep_cfg.set_area_infl <= sep_cfg.max_density * l * w_fabric;
         if density_ok && ((final_best.sets + 1) as f64) * set_area <= l * w_fabric + 1e-6 {
             let protos: Vec<SepItemProto> = metas
