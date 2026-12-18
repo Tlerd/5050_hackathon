@@ -175,6 +175,28 @@
         </div>
       </div>
       <div class="run-error" id="run-error" role="alert" hidden></div>
+
+      <section class="io" id="io" aria-labelledby="h-io" hidden>
+        <h3 id="h-io" class="io-title">Dữ liệu JSON</h3>
+        <div class="io-grid">
+          <details class="io-box" open>
+            <summary>Đầu vào <span class="io-meta" id="io-in-meta"></span></summary>
+            <div class="io-tools">
+              <button type="button" class="btn btn-quiet btn-sm" data-copy="in">Chép đầu vào</button>
+              <span class="io-note" id="io-in-note"></span>
+            </div>
+            <pre class="io-pre" tabindex="0" aria-label="JSON đầu vào"><code id="io-in-code"></code></pre>
+          </details>
+          <details class="io-box" open>
+            <summary>Đầu ra <span class="io-meta" id="io-out-meta"></span></summary>
+            <div class="io-tools">
+              <button type="button" class="btn btn-quiet btn-sm" data-copy="out" id="io-copy-out">Chép đầu ra</button>
+              <span class="io-note" id="io-out-note"></span>
+            </div>
+            <pre class="io-pre" tabindex="0" aria-label="JSON đầu ra"><code id="io-out-code"></code></pre>
+          </details>
+        </div>
+      </section>
     </section>
 
     <section class="compare" aria-labelledby="h-compare">

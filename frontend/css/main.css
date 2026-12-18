@@ -481,3 +481,22 @@ svg.has-highlight .fabric-pieces > .in-set { stroke-width: 1.6; }
   .fabric-pieces > * { stroke: CanvasText; }
   .ubar span { background: Highlight; }
 }
+
+/* JSON input and output */
+.io { margin-top: var(--s-5); }
+.io-title { font-family: var(--f-display); font-size: 18px; font-weight: 600; margin-bottom: var(--s-2); }
+.io-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--s-3); }
+.io-box { border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--sheet); min-width: 0; }
+.io-box > summary { cursor: pointer; padding: var(--s-2) var(--s-3); font-weight: 600; }
+.io-box > summary:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+.io-meta { font-weight: 400; color: var(--ink-3); margin-left: var(--s-2); font-size: 13px; }
+.io-tools { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; padding: 0 var(--s-3) var(--s-2); }
+.io-note { color: var(--ink-3); font-size: 12px; }
+.btn-sm { padding: 4px 10px; font-size: 13px; }
+.io-pre {
+  margin: 0; max-height: 420px; overflow: auto; padding: var(--s-3);
+  border-top: 1px solid var(--rule); background: var(--cloth); color: var(--ink);
+  font: 12px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: pre; tab-size: 2;
+  border-radius: 0 0 var(--r-md) var(--r-md);
+}
+.io-pre:focus-visible { outline: 2px solid var(--indigo); outline-offset: -2px; }

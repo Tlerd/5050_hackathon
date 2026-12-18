@@ -702,7 +702,71 @@ function renderStage() {
     $("cap-a").innerHTML = jobA.status === "done" ? `<span class="cap-key">A</span>${escapeHtml(jobA.langLabel)}, ${escapeHtml(jobA.modeLabel)}` : "";
   }
   renderSplit();
+  renderIO();
 }
+
+// ---------------------------------------------------------------- JSON input and output
+
+const IO_MAX_CHARS = 300000; // longer text is cut in the view; copy and download still give the whole file
+
+// Arrays of numbers and of number pairs stay on one line, so a vertex list reads as one row.
+function isFlat(v) {
+  return Array.isArray(v) && v.every((x) => typeof x === "number" || (Array.isArray(x) && x.every((y) => typeof y === "number")));
+}
+// round = true shortens numbers to 3 decimals for the view only.
+const r3 = (k, x) => (typeof x === "number" ? Math.round(x * 1000) / 1000 : x);
+function formatJson(v, ind = "", round = false) {
+  if (v === null || typeof v !== "object" || isFlat(v)) return JSON.stringify(v, round ? r3 : null);
+  const next = ind + "  ";
+  if (Array.isArray(v)) {
+    if (!v.length) return "[]";
+    return `[\n${v.map((x) => next + formatJson(x, next, round)).join(",\n")}\n${ind}]`;
+  }
+  const keys = Object.keys(v);
+  const oneLine = `{${keys.map((k) => `${JSON.stringify(k)}: ${formatJson(v[k], next, round)}`).join(", ")}}`;
+  // An object of plain values (one piece, one placement) stays on one line, however long.
+  if (!oneLine.includes("\n") && (ind || oneLine.length <= 160)) return oneLine;
+  return `{\n${keys.map((k) => `${next}${JSON.stringify(k)}: ${formatJson(v[k], next, round)}`).join(",\n")}\n${ind}}`;
+}
+const ioText = { in: "", out: "" };
+function showJson(which, obj, meta) {
+  ioText[which] = obj ? formatJson(obj) : "";
+  const text = obj ? formatJson(obj, "", true) : "";
+  const cut = text.length > IO_MAX_CHARS;
+  $(`io-${which}-code`).textContent = cut ? `${text.slice(0, IO_MAX_CHARS)}\n…` : text;
+  $(`io-${which}-meta`).textContent = meta;
+  $(`io-${which}-note`).textContent = cut
+    ? `Đang hiện ${nf.format(IO_MAX_CHARS)} trên ${nf.format(text.length)} ký tự, số làm tròn 3 chữ số. Chép hoặc tải tệp để có đủ.`
+    : text ? "Số hiện làm tròn 3 chữ số thập phân. Chép hoặc tải tệp giữ số đầy đủ." : "";
+}
+function renderIO() {
+  const input = S.input;
+  $("io").hidden = !input;
+  if (!input) return;
+  const p = input.problem;
+  const qty = p.pieces.reduce((s, x) => s + x.quantity, 0);
+  showJson("in", p, `${nf.format(p.pieces.length)} loại, ${nf.format(qty)} mảnh mỗi bộ`);
+  const job = S.jobs.get(S.focusA);
+  const layout = job?.status === "done" ? job.result.layout : null;
+  if (layout) {
+    showJson("out", layout, `${nf.format(layout.placements?.length ?? 0)} mảnh, ${nf.format(job.result.sets)} bộ`);
+  } else {
+    showJson("out", null, "");
+    $("io-out-code").textContent = "Chưa có bố cục. Bấm nút chạy để có đầu ra.";
+  }
+  $("io-copy-out").disabled = !layout;
+}
+document.querySelectorAll("[data-copy]").forEach((b) =>
+  b.addEventListener("click", async () => {
+    const which = b.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(ioText[which]);
+      toast(which === "in" ? "Đã chép JSON đầu vào." : "Đã chép JSON đầu ra.");
+    } catch {
+      toast("Trình duyệt không cho chép. Chọn chữ trong khung rồi bấm Ctrl + C.");
+    }
+  }),
+);
 
 function renderSplit() {
   const matB = $("mat-b");
