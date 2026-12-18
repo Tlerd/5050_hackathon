@@ -59,6 +59,9 @@ pub struct SparrowSepConfig {
     pub lbf_restart_every: usize,
     pub solution_pool_stddev: f64,
     pub large_item_ch_percentile: f64,
+    /// Give up on a target set count after this many seconds without solving it.
+    /// 0 disables the early stop (old behaviour: search until the deadline).
+    pub stall_seconds: f64,
 }
 
 impl Default for SparrowSepConfig {
@@ -74,6 +77,7 @@ impl Default for SparrowSepConfig {
             lbf_restart_every: 3,
             solution_pool_stddev: 0.25,
             large_item_ch_percentile: 0.75,
+            stall_seconds: 0.0,
         }
     }
 }
@@ -1728,8 +1732,15 @@ where
         let mut pool: Vec<(Vec<(usize, Transform2D)>, f64)> = Vec::new();
         let mut round = 0usize;
         let mut solved_snap: Option<Vec<(usize, Transform2D)>> = None;
+        // Early stop: each target gets at most `stall_seconds` from its start. A target that is solved
+        // restarts the clock for the next one. 0 = no limit (old behaviour).
+        let target_deadline = if cfg.stall_seconds > 0.0 {
+            (t_start.elapsed().as_secs_f64() + cfg.stall_seconds).min(deadline)
+        } else {
+            deadline
+        };
 
-        while t_start.elapsed().as_secs_f64() < deadline {
+        while t_start.elapsed().as_secs_f64() < target_deadline {
             total_rounds += 1;
             let mut layout_opt = if round == 0 {
                 build_warm_start(
@@ -1741,7 +1752,7 @@ where
                     1,
                     cfg,
                     &mut rng,
-                    deadline,
+                    target_deadline,
                     t_start,
                 )
             } else if cfg.lbf_restart_every > 0 && round % cfg.lbf_restart_every == 1 {
@@ -1756,7 +1767,7 @@ where
                         target_sets,
                         cfg,
                         &mut rng,
-                        deadline,
+                        target_deadline,
                         t_start,
                     )
                 }
@@ -1777,7 +1788,7 @@ where
                     target_sets,
                     cfg,
                     &mut rng,
-                    deadline,
+                    target_deadline,
                     t_start,
                 )
             };
@@ -1792,7 +1803,7 @@ where
                 protos,
                 cfg,
                 &mut rng,
-                deadline,
+                target_deadline,
                 t_start,
             );
 
