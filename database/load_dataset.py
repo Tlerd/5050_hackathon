@@ -3,7 +3,7 @@
 Usage (repository root):
     pip install "psycopg[binary]"
     DATABASE_URL=postgresql://... python database/load_dataset.py [--dir ITHackathon/train] [--dry-run]
-The script reads the connection string only from the DATABASE_URL environment variable.
+The script reads the connection string only from DATABASE_URL (or POSTGRES_URL) in the environment.
 It is safe to run again: existing ids are updated (upsert).
 """
 import argparse
@@ -13,6 +13,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "backend" / "server"))
+from datastore import database_url  # noqa: E402
 
 
 def read_rows(directory: Path) -> list[tuple]:
@@ -32,9 +34,9 @@ def main() -> int:
     print(f"{len(rows)} files read from {args.dir}")
     if args.dry_run:
         return 0
-    url = os.environ.get("DATABASE_URL", "").strip()
+    url = database_url()
     if not url:
-        print("DATABASE_URL is not set (see database/.env.example)", file=sys.stderr)
+        print("DATABASE_URL (or POSTGRES_URL) is not set (see database/.env.example)", file=sys.stderr)
         return 2
     import psycopg
 

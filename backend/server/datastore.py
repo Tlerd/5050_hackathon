@@ -72,5 +72,16 @@ class PgStore:
         return row[0] if isinstance(row[0], dict) else json.loads(row[0])
 
 
+def database_url() -> str:
+    """Connection string from the environment. Vercel's Neon integration adds DATABASE_URL and POSTGRES_URL."""
+    import os
+
+    for name in ("DATABASE_URL", "POSTGRES_URL", "DATABASE_URL_UNPOOLED", "POSTGRES_URL_NON_POOLING"):
+        v = os.environ.get(name, "").strip()
+        if v:
+            return v
+    return ""
+
+
 def make_store(dataset_dir: Path, database_url: str):
     return PgStore(database_url) if database_url else FileStore(dataset_dir)

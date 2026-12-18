@@ -21,7 +21,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from datastore import ID_RE, make_store  # noqa: E402
+from datastore import ID_RE, database_url, make_store  # noqa: E402
 
 ROOT = Path(os.environ.get("DEMO_REPO_ROOT") or Path(__file__).resolve().parents[2]).resolve()
 
@@ -32,7 +32,7 @@ class Demo:
         self.cfg = json.loads(config_path.read_text(encoding="utf-8"))
         paths = self.cfg["paths"]
         self.workspace = (ROOT / paths["workspace_root"]).resolve()
-        self.store = make_store(ROOT / paths["dataset"], os.environ.get("DATABASE_URL", "").strip())
+        self.store = make_store(ROOT / paths["dataset"], database_url())
         self.run_mode = os.environ.get("DEMO_RUN_MODE", self.cfg["server"].get("run_mode", "async"))
         if os.environ.get("DEMO_MAX_TIME_LIMIT"):
             self.cfg["time_limits"]["max"] = float(os.environ["DEMO_MAX_TIME_LIMIT"])
