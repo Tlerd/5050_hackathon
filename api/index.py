@@ -90,4 +90,7 @@ def app(environ, start_response):
         return _reply(start_response, {"error": str(e)}, "400 Bad Request")
     except Exception as e:  # database or CLI failure: report, do not crash the function
         return _reply(start_response, {"error": f"{type(e).__name__}: {e}"}, "500 Internal Server Error")
-    return _reply(start_response, {"error": "không có đường dẫn"}, "404 Not Found")
+    seen = {k: environ.get(k) for k in ("PATH_INFO", "QUERY_STRING") }
+    seen["header_names"] = sorted(k for k in environ if k.startswith("HTTP_"))
+    seen["path_headers"] = {k: v for k, v in environ.items() if k.startswith("HTTP_X_") and isinstance(v, str) and "/api" in v}
+    return _reply(start_response, {"error": "không có đường dẫn", "debug": seen}, "404 Not Found")
