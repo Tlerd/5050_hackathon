@@ -10,7 +10,8 @@ Env (all optional):
   XEP_TWO_TIER     0 = off, 1 = on, unset = on only when the file has circles
   XEP_UPPER_BOUND  0 = do not pass the pigeonhole upper bound to Rust (default: pass it)
   XEP_PAIR         1 = pair concave pieces with their 180-degree copy before the Rust run (tools/ghep_cap.py)
-  XEP_SWAP         1 = swap move in the Rust n+1 search; XEP_EXACT_CIRCLE 1 = true circles in Rust phase 1/2
+  XEP_SWAP         1 = swap move in the Rust n+1 search (off: noise level)
+  XEP_EXACT_CIRCLE 0/1 = true circles in Rust phase 1/2 (default: on when the file has circles)
 No network is used.
 """
 import json
@@ -106,6 +107,10 @@ def main():
     tl = float(os.environ.get("XEP_TIME_LIMIT", "85"))
     safety = float(os.environ.get("XEP_SAFETY", "3"))
     lattice_v2.BIN = binp
+    # Exact circle tests in Rust phase 1/2: +25 sets, 3 better / 0 worse on 21 circle files (results/y3_circle_*.txt).
+    # The held-out files have no circles, so this changes nothing there. XEP_EXACT_CIRCLE=0 turns it off.
+    if os.environ.get("XEP_EXACT_CIRCLE") is None and any(pc.get("radius") for pc in problem["pieces"]):
+        os.environ["XEP_EXACT_CIRCLE"] = "1"
 
     flag = os.environ.get("XEP_LATTICE")
     use_lattice = flag == "1" or (flag is None and est_sets(problem) >= LATTICE_MIN_SETS)

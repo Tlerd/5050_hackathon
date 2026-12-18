@@ -34,12 +34,13 @@
 | `splits/` | Train / held-out split of the 1000 files. |
 | `results/` | Configs (`v4_config.json`), run logs, reports. |
 | `docs/chay_may_khac.md` | How to run on Windows, Linux/WSL, Colab, Docker. |
+| `docs/giai_thich_thuat_toan.md` | Full explanation of the solver for people (Vietnamese), with citations. |
 
 ## Environment switches of `tools/giai_v4.py`
 
 `XEP_BIN`, `XEP_CONFIG`, `XEP_TIME_LIMIT` (85), `XEP_SAFETY` (3), `XEP_LATTICE` (0/1/rule),
 `XEP_SEP_THREADS` (0 = auto), `XEP_THREADS`, `XEP_TWO_TIER` (circle files: on), `XEP_UPPER_BOUND` (on),
-`XEP_PAIR`, `XEP_SWAP`, `XEP_EXACT_CIRCLE` (all off).
+`XEP_PAIR`, `XEP_SWAP` (off), `XEP_EXACT_CIRCLE` (on for circle files).
 
 ## Measure
 

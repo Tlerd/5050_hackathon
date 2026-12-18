@@ -24,9 +24,9 @@ Utilisation = piece area of the packed sets / sheet area. "200 held-out" = files
 | Additive GLS weights (Gemini Helium) | `sparrow_sep.rs` | neutral over 3 seeds | off |
 | Pigeonhole upper bound on sets (Gemini Helium) | `tools/giai_v4.py` | no violation on 244 files; 82 s -> 8 s on easy circle files | on |
 | Lower lattice gate to 6 sets, strip-fitted rows, shape-aware caps (agy models) | - | worse or no gain | off |
-| Swap move on stuck strikes (Imamichi et al. 2009), `XEP_SWAP=1` | `sparrow_sep.rs` | see below | see below |
-| Pair clustering, 180-degree self pairs (Elkeran 2013), `XEP_PAIR=1` | `tools/ghep_cap.py` | see below | see below |
-| Exact circles in phase 1/2, `XEP_EXACT_CIRCLE=1` | `packer.rs` | see below | see below |
+| Swap move on stuck strikes (Imamichi et al. 2009), `XEP_SWAP=1` | `sparrow_sep.rs` | 200/200 valid, 78.26% vs 78.27%, 4 better / 193 same / 3 worse, sets 3563 vs 3562, mean 59.8 s, max 82.7 s (`results/y2_swap_holdout200.txt`) | off (noise level) |
+| Pair clustering, 180-degree self pairs (Elkeran 2013), `XEP_PAIR=1` | `tools/ghep_cap.py` | stopped after 58 files: 58/58 valid, 77.78% vs 78.49%, 0 better / 48 same / 10 worse (`results/y1_pair_holdout200.txt`). A rigid pair takes away freedom from Sparrow | off |
+| Exact circles in phase 1/2, `XEP_EXACT_CIRCLE=1` | `packer.rs` | 21 circle files, 1 seed: 21/21 valid, 3 better / 18 same / 0 worse, sets 5492 vs 5467 (`results/y3_circle_*.txt`). Held-out has no circles: no change there | on for circle files |
 
 ## Open ideas
 
