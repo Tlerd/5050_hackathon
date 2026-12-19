@@ -1,0 +1,16 @@
+fast_v2_best.json tron_lon_sat_vai 1 True 0.4297 8.3
+fast_v2_best.json tron_nhieu_co 24 True 0.8076 8.3
+fast_v2_best.json tron_tron_da_giac_1 43 True 0.8203 8.3
+fast_v2_best.json tron_rat_nho 2588 True 0.3794 0.1
+fast_v2_best.json tron_tron_da_giac_3 18 True 0.8114 15.2
+fast_v2_best.json set_000936 10 True 0.7729 9.5
+fast_v2_best.json set_000047 9 True 0.757 8.8
+fast_v2_best.json tron_tron_da_giac_2 19 True 0.7807 82.1
+hybrid_inner.json tron_rat_nho 2588 True 0.3794 0.1
+hybrid_inner.json tron_lon_sat_vai 1 True 0.4297 82.1
+hybrid_inner.json tron_nhieu_co 25 True 0.8412 82.1
+hybrid_inner.json tron_tron_da_giac_1 44 True 0.8393 82.1
+hybrid_inner.json tron_tron_da_giac_2 19 True 0.7807 82.1
+hybrid_inner.json tron_tron_da_giac_3 18 True 0.8114 82.1
+hybrid_inner.json set_000936 10 True 0.7729 82.1
+hybrid_inner.json set_000047 9 True 0.757 82.1

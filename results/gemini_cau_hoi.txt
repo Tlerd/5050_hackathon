@@ -1,0 +1,14 @@
+Answer only in text. Do not use tools, do not read or write files.
+
+Problem (hackathon, 2D irregular nesting / marker making):
+- Sheet 6000 x 1500 mm. Input: one "set" of pattern pieces (6-16 piece types, 9-40 pieces per set, simple polygons with 4-96 vertices; hidden tests may also contain circles given by radius).
+- Goal: place as many COMPLETE sets as possible. Free rotation allowed, flipping forbidden. Min gap 1 mm between pieces; no gap needed to the sheet edge.
+- Time limit about 2 minutes per file on a normal 8-core PC (we target <= 82 s). No network at run time. Rules forbid recognising test files or shipping precomputed layouts; tuning parameters on the 1000 public training files is allowed. The hidden test set is closed.
+
+Our current solver (Rust):
+1. Phase 1/2: a portfolio of greedy bottom-left placements using anchor points from bounding boxes of placed pieces (no true no-fit polygons), 16 rotation angles, random restarts, then a "tail squeeze" of the last set. Collision detection like jagua-rs (pole of inaccessibility surrogates + exact checks).
+2. Phase 3: Sparrow-style overlap minimisation (guided local search, push-out separation) to fit n+1 sets, warm-started from the best n-set layout plus one inserted set, repeated for n+2...
+3. New: a density stop rule. With A'_i = A_i + P_i*g/2 + pi*g^2/16 (area inflated by half the gap), d(n) = n * sum(A'_i) / (L*W). We stop trying n+1 when d(n+1) > 0.8478 (max density ever reached on 200 held-out files). Also phase-1 budget cut from 25% to 10% of time, and 3 parallel threads for the n+1 attempt.
+Results on 200 held-out training files: old version 77.98% mean utilisation at 82 s per file. New version reaches the same set counts on our 2 test files in ~10-22 s instead of 82 s.
+
+Question: What methods would most likely give MORE complete sets (or the same sets faster and more reliably) on UNSEEN hidden test files that may differ from training (circles, many tiny pieces, a few huge pieces near the sheet height, many vertices)? Give at most 8 concrete ideas, ranked by expected gain per implementation effort, each with: what to do, why it helps on unseen cases, a risk, and a primary source (paper or open-source project) if you know one. Be specific and short. Also say whether "training" a model (ML) is worthwhile here versus parameter tuning.

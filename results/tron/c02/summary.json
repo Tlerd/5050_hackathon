@@ -1,0 +1,24 @@
+{
+ "files": [
+  "ITHackathon/train/set_000000.json",
+  "ITHackathon/train/set_000002.json"
+ ],
+ "ratio": [
+  1,
+  1
+ ],
+ "time_limit": 40.0,
+ "valid": true,
+ "mixed_sets": 14,
+ "full_sets_per_style_mixed": [
+  14,
+  14
+ ],
+ "alone_sets": [
+  29,
+  26
+ ],
+ "sheets_needed_separate": 1.021,
+ "util_mixed_one_sheet": 0.8265,
+ "util_separate": 0.8094
+}

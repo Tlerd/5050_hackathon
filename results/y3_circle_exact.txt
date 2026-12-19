@@ -1,0 +1,21 @@
+v4 cd_tron_deu_1 214 True 0.8404 82.4 | So bo xep duoc: 214 | nguon: lattice | {'lattice': 214, 'rust': 211} | 82.1s
+v4 cd_tron_deu_0 504 True 0.8445 82.5 | So bo xep duoc: 504 | nguon: lattice | {'lattice': 504, 'rust': 455} | 82.2s
+v4 cd_tron_deu_2 24 True 0.754 82.3 | So bo xep duoc: 24 | nguon: rust | {'rust': 24} | 82.0s
+v4 cd_tron_deu_3 22 True 0.6912 82.3 | So bo xep duoc: 22 | nguon: rust | {'rust': 22} | 82.0s
+v4 cd_tron_deu_4 6 True 0.5236 8.5 | So bo xep duoc: 6 | nguon: rust | {'rust': 6} | 8.2s
+v4 cd_tron_deu_5 4 True 0.7646 8.5 | So bo xep duoc: 4 | nguon: rust | {'rust': 4} | 8.2s
+v4 cd_tron_hon_0 1 True 0.4221 23.6 | So bo xep duoc: 1 | nguon: rust | {'rust': 1} | 23.2s
+v4 cd_tron_hon_1 8 True 0.7621 24.1 | So bo xep duoc: 8 | nguon: rust | {'rust': 8} | 23.8s
+v4 cd_tron_hon_2 2 True 0.5677 23.6 | So bo xep duoc: 2 | nguon: rust | {'rust': 2} | 23.2s
+v4 cd_tron_hon_3 2 True 0.6408 23.6 | So bo xep duoc: 2 | nguon: rust | {'rust': 2} | 23.2s
+v4 cd_tron_tron_1 16 True 0.8266 23.6 | So bo xep duoc: 16 | nguon: rust | {'rust': 16} | 23.3s
+v4 cd_tron_tron_2 11 True 0.791 23.7 | So bo xep duoc: 11 | nguon: rust | {'rust': 11} | 23.3s
+v4 cd_tron_tron_0 106 True 0.8399 65.3 | So bo xep duoc: 106 | nguon: rust | {'rust': 106} | 64.9s
+v4 cd_tron_tron_3 93 True 0.8716 48.1 | So bo xep duoc: 93 | nguon: rust | {'rust': 93} | 47.7s
+v4 tron_lon_sat_vai 1 True 0.4297 23.6 | So bo xep duoc: 1 | nguon: rust | {'rust': 1} | 23.2s
+v4 tron_nhieu_co 25 True 0.8412 25.9 | So bo xep duoc: 25 | nguon: rust | {'rust': 25} | 25.4s
+v4 test_de 429 True 0.832 82.6 | So bo xep duoc: 429 | nguon: rust | {'lattice': 392, 'rust': 429} | 82.2s
+v4 tron_tron_da_giac_1 44 True 0.8393 25.9 | So bo xep duoc: 44 | nguon: rust | {'rust': 44} | 25.5s
+v4 tron_rat_nho 3943 True 0.5781 61.4 | So bo xep duoc: 3943 | nguon: lattice | {'rust': 2588, 'lattice': 3943} | 61.0s
+v4 tron_tron_da_giac_3 18 True 0.8114 27.1 | So bo xep duoc: 18 | nguon: rust | {'rust': 18} | 26.8s
+v4 tron_tron_da_giac_2 19 True 0.7807 82.4 | So bo xep duoc: 19 | nguon: rust | {'rust': 19} | 82.1s

@@ -1,6 +1,8 @@
 # Bộ nhớ đệm Python
 __pycache__/
 *.pyc
+# Node / TypeScript
+node_modules/
 # File tạm và đầu ra thử
 *.tmp
 *.out
@@ -15,6 +17,22 @@ archive/kq_hop_bao/
 tests/test_tron/kq_*.json
 tests/test_tron/so_sanh_*.json
 results/do_gio_tmp/
+results/rust_1000_tmp/
+results/tmp_diag/
+results/chinh_rust_tmp/
+results/rust_sau_tmp/
 results/kq_*.json
 # Mọi file lớn hơn 50 MB nên thêm vào đây khi xuất hiện (hiện chưa có)
 
+
+# Demo run outputs (regenerated on every run)
+results/demo_runs/
+
+# Local secrets
+.env
+.env.local
+
+.vercel
+.env*
+# Mã nguồn bên thứ ba (tải riêng, không commit vào repo)
+third_party/

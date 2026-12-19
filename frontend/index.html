@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Bàn cắt: xếp mảnh vải</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Crect width='40' height='10' fill='%2324493f'/%3E%3Cpath d='M2 2h9v6H2zM13 2l8 0-4 6h-4zM23 2h6v6h-6zM31 2h7v3h-7z' fill='%23f0d64a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/main.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    try { const t = localStorage.getItem("bancat-theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <script src="config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#stage">Bỏ qua tới bố cục</a>
+
+  <header class="masthead">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 10" aria-hidden="true"><rect width="40" height="10" rx="1"/><path d="M2 2h9v6H2zM13 2h8l-4 6h-4zM23 2h6v6h-6zM31 2h7v3h-7z"/></svg>
+      <div>
+        <h1>Bàn cắt</h1>
+        <p class="tagline">Xếp mảnh vải lên khổ <span data-fabric-size>6000 × 1500</span> mm. Chạy thuật toán thật, xem bố cục đúng tỉ lệ, so sánh từng cách chạy.</p>
+      </div>
+    </div>
+    <div class="masthead-tools">
+      <p id="server-status" class="server-status" data-state="pending" role="status" aria-live="polite">Đang tìm máy chủ…</p>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện sáng tối">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 7v10a5 5 0 0 0 0-10z" class="fill"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="offline" class="offline" hidden>
+    <div>
+      <h2>Chưa kết nối được máy chủ demo</h2>
+      <p>Chạy lệnh sau từ thư mục gốc repo, rồi thử lại. Trang tự thử lại sau vài giây.</p>
+      <pre><code>python backend/server/demo_server.py</code></pre>
+      <p class="offline-detail" id="offline-detail"></p>
+      <button type="button" class="btn" id="retry-btn">Thử lại ngay</button>
+    </div>
+  </div>
+
+  <main class="shell" id="shell">
+    <aside class="setup" aria-label="Thiết lập lần chạy">
+      <section class="step" aria-labelledby="h-lang">
+        <h2 id="h-lang" class="step-title"><span class="rung-no" aria-hidden="true">1</span>Ngôn ngữ</h2>
+        <fieldset class="lang-list" id="lang-list"><legend class="sr-only">Chọn ngôn ngữ</legend></fieldset>
+      </section>
+
+      <section class="step" aria-labelledby="h-mode">
+        <h2 id="h-mode" class="step-title">Chế độ</h2>
+        <p class="step-note">Mỗi bậc chạy lâu hơn và tìm kỹ hơn bậc trước.</p>
+        <fieldset class="stairs" id="mode-list"><legend class="sr-only">Chọn chế độ chạy</legend></fieldset>
+      </section>
+
+      <section class="step" id="step-time" aria-labelledby="h-time" hidden>
+        <h2 id="h-time" class="step-title">Giới hạn thời gian</h2>
+        <div class="time-ctl">
+          <div class="presets" id="time-presets" role="group" aria-label="Mức có sẵn"></div>
+          <div class="slider-row">
+            <input type="range" id="time-range" aria-describedby="time-out">
+            <output id="time-out" for="time-range"></output>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="h-input">
+        <h2 id="h-input" class="step-title">Đề bài</h2>
+        <div class="tabs" role="tablist" aria-label="Nguồn đề bài">
+          <button role="tab" id="tab-ds" aria-controls="panel-ds" aria-selected="true" type="button">Bộ dữ liệu</button>
+          <button role="tab" id="tab-up" aria-controls="panel-up" aria-selected="false" tabindex="-1" type="button">Tải tệp lên</button>
+        </div>
+        <div role="tabpanel" id="panel-ds" aria-labelledby="tab-ds" class="panel">
+          <div class="ds-tools">
+            <label class="field">
+              <span class="sr-only">Tìm đề</span>
+              <input type="search" id="ds-search" placeholder="Tìm theo mã, ví dụ 749" autocomplete="off" inputmode="search">
+            </label>
+            <label class="field field-sort">
+              <span class="sr-only">Sắp xếp</span>
+              <select id="ds-sort">
+                <option value="id">Theo mã</option>
+                <option value="pieces-desc">Nhiều mảnh trước</option>
+                <option value="pieces-asc">Ít mảnh trước</option>
+                <option value="types-desc">Nhiều loại trước</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn-quiet" id="ds-random">Ngẫu nhiên</button>
+          </div>
+          <p class="ds-count" id="ds-count" aria-live="polite">Đang tải danh sách…</p>
+          <fieldset class="ds-list" id="ds-list"><legend class="sr-only">Danh sách đề</legend></fieldset>
+        </div>
+        <div role="tabpanel" id="panel-up" aria-labelledby="tab-up" class="panel" hidden>
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="file-input" accept=".json,application/json" class="sr-only">
+            <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M4 20h40M24 4v12M18 10l6-6 6 6"/></svg>
+            <span class="dz-main">Kéo tệp JSON vào đây, hoặc bấm để chọn</span>
+            <span class="dz-sub" id="dz-limit"></span>
+          </label>
+          <details class="mix-box" id="mix-box">
+            <summary>Trộn nhiều mã đề (2–5 bộ)</summary>
+            <div class="mix-body">
+              <p class="mix-note">Nhập 2 đến 5 mã đề có sẵn (ví dụ <code>set_000005</code>) và tỉ lệ số nguyên (mặc định 1). Mã mảnh sẽ đổi thành <code>A:&lt;id&gt;</code>, <code>B:&lt;id&gt;</code>, …, khổ vải lấy theo đề đầu tiên.</p>
+              <div class="mix-rows" id="mix-rows"></div>
+              <div class="mix-actions">
+                <button type="button" class="btn btn-quiet btn-sm" id="mix-add">Thêm dòng</button>
+                <button type="button" class="btn btn-sm" id="mix-load">Trộn và nạp đề</button>
+              </div>
+            </div>
+          </details>
+          <div class="upload-msg" id="upload-msg" role="alert" hidden></div>
+        </div>
+      </section>
+
+      <section class="step preview" id="preview" aria-labelledby="h-preview" hidden>
+        <h2 id="h-preview" class="step-title"><span id="preview-name"></span></h2>
+        <p class="preview-stats" id="preview-stats"></p>
+        <ul class="thumbs" id="thumbs"></ul>
+      </section>
+
+      <div class="run-dock">
+        <button type="button" class="btn btn-run" id="run-btn" disabled>
+          <span class="run-label" id="run-label">Chọn đề để chạy</span>
+        </button>
+        <p class="run-note" id="run-note"></p>
+      </div>
+    </aside>
+
+    <section class="stage" id="stage" aria-labelledby="stage-title" tabindex="-1">
+      <div class="stage-head">
+        <div>
+          <h2 id="stage-title" class="stage-title">Tấm vải</h2>
+          <p class="stage-sub" id="stage-sub">Chưa có bố cục. Chọn đề rồi bấm chạy.</p>
+        </div>
+        <div class="view-tools" role="toolbar" aria-label="Công cụ bố cục">
+          <div class="seg" role="radiogroup" aria-label="Tô màu">
+            <label><input type="radio" name="colorby" value="type" checked><span>Theo loại mảnh</span></label>
+            <label><input type="radio" name="colorby" value="set"><span>Theo bộ</span></label>
+          </div>
+          <div class="zoom-btns">
+            <button type="button" class="icon-btn" data-zoom="in" aria-label="Phóng to" title="Phóng to (+)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+            <button type="button" class="icon-btn" data-zoom="out" aria-label="Thu nhỏ" title="Thu nhỏ (-)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="icon-btn" data-zoom="fit" aria-label="Xem cả tấm vải" title="Xem cả tấm (0)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+          </div>
+          <label class="switch"><input type="checkbox" id="split-toggle"><span>Hai bố cục</span></label>
+        </div>
+      </div>
+
+      <div class="live" id="live" hidden aria-live="polite">
+        <div class="live-row">
+          <span class="live-dot" aria-hidden="true"></span>
+          <p class="live-text" id="live-text"></p>
+          <p class="live-time" id="live-time"></p>
+          <button type="button" class="btn btn-quiet btn-danger" id="cancel-btn">Hủy lần chạy</button>
+        </div>
+        <div class="live-track" id="live-track" role="progressbar" aria-label="Thời gian đã chạy so với giới hạn"><span id="live-bar"></span></div>
+      </div>
+
+      <div class="mats" id="mats">
+        <figure class="mat" id="mat-a">
+          <figcaption class="mat-cap" id="cap-a"></figcaption>
+          <div class="ruler" data-ruler></div>
+          <div class="canvas" data-canvas></div>
+          <div class="scale" data-scale aria-live="off"></div>
+        </figure>
+        <figure class="mat" id="mat-b" hidden>
+          <figcaption class="mat-cap" id="cap-b"></figcaption>
+          <div class="ruler" data-ruler></div>
+          <div class="canvas" data-canvas></div>
+          <div class="scale" data-scale aria-live="off"></div>
+        </figure>
+      </div>
+      <p class="mat-hint">Di chuột lên mảnh để xem mã mảnh và bộ. Bấm vào mảnh để tô sáng cả bộ. Ctrl + cuộn để phóng to, kéo để dời.</p>
+
+      <div class="result" id="result" hidden>
+        <div class="verdict" id="verdict"></div>
+        <dl class="kpis" id="kpis"></dl>
+        <div class="errors" id="errors" hidden></div>
+        <div class="exports">
+          <button type="button" class="btn btn-quiet" id="dl-json">Tải bố cục JSON</button>
+          <button type="button" class="btn btn-quiet" id="dl-png">Tải ảnh PNG đúng tỉ lệ</button>
+          <span class="export-note" id="export-note"></span>
+        </div>
+      </div>
+      <div class="run-error" id="run-error" role="alert" hidden></div>
+
+      <section class="io" id="io" aria-labelledby="h-io" hidden>
+        <h3 id="h-io" class="io-title">Dữ liệu JSON</h3>
+        <div class="io-grid">
+          <details class="io-box" open>
+            <summary>Đầu vào <span class="io-meta" id="io-in-meta"></span></summary>
+            <div class="io-tools">
+              <button type="button" class="btn btn-quiet btn-sm" data-copy="in">Chép đầu vào</button>
+              <span class="io-note" id="io-in-note"></span>
+            </div>
+            <pre class="io-pre" tabindex="0" aria-label="JSON đầu vào"><code id="io-in-code"></code></pre>
+          </details>
+          <details class="io-box" open>
+            <summary>Đầu ra <span class="io-meta" id="io-out-meta"></span></summary>
+            <div class="io-tools">
+              <button type="button" class="btn btn-quiet btn-sm" data-copy="out" id="io-copy-out">Chép đầu ra</button>
+              <span class="io-note" id="io-out-note"></span>
+            </div>
+            <pre class="io-pre" tabindex="0" aria-label="JSON đầu ra"><code id="io-out-code"></code></pre>
+          </details>
+        </div>
+      </section>
+    </section>
+
+    <section class="compare" aria-labelledby="h-compare">
+      <div class="compare-head">
+        <div>
+          <h2 id="h-compare" class="stage-title">So sánh trên cùng đề</h2>
+          <p class="stage-sub" id="compare-sub">Các lần chạy trong phiên này hiện ở đây, tốt nhất ở trên.</p>
+        </div>
+        <div class="compare-tools">
+          <label class="field field-inline" id="input-switch-wrap" hidden>
+            <span>Đề khác đã chạy</span>
+            <select id="input-switch"></select>
+          </label>
+          <button type="button" class="btn" id="run-all-btn" disabled>Chạy mọi chế độ</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="cmp" id="cmp">
+          <caption class="sr-only">Kết quả các lần chạy, sắp xếp từ tốt nhất</caption>
+          <thead>
+            <tr>
+              <th scope="col">Lần chạy</th>
+              <th scope="col" class="num">Số bộ</th>
+              <th scope="col" class="bar-col">Tỉ lệ dùng vải</th>
+              <th scope="col" class="num">Thời gian</th>
+              <th scope="col">Kiểm tra</th>
+              <th scope="col"><span class="sr-only">Thao tác</span></th>
+            </tr>
+          </thead>
+          <tbody id="cmp-body"></tbody>
+        </table>
+        <p class="cmp-empty" id="cmp-empty">Chưa có lần chạy nào cho đề này.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

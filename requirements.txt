@@ -1,0 +1,4 @@
+numpy
+shapely==2.2.0
+psycopg[binary]>=3.2
+nodejs-wheel-binaries>=22

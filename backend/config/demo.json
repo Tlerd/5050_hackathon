@@ -1,0 +1,195 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8765,
+    "max_parallel_runs": 4,
+    "max_upload_bytes": 2000000,
+    "job_ttl_seconds": 3600,
+    "run_mode": "async"
+  },
+  "paths": {
+    "workspace_root": "..",
+    "dataset": "ITHackathon/train",
+    "judge_dir": "python",
+    "work_dir": "results/demo_runs"
+  },
+  "time_limits": {
+    "default": 85,
+    "min": 5,
+    "max": 110,
+    "presets": [
+      10,
+      30,
+      85
+    ],
+    "safety_margin_arg": 3
+  },
+  "languages": {
+    "python": {
+      "label": "Python",
+      "modes": {
+        "normal": {
+          "label": "Chạy thường",
+          "description": "Bản baseline: 8 góc xoay, xếp theo diện tích giảm dần.",
+          "cwd": "hackathon2026",
+          "command": [
+            "python",
+            "python/xep_hinh.py",
+            "{input}",
+            "{output}"
+          ],
+          "uses_time_limit": false
+        }
+      }
+    },
+    "rust": {
+      "label": "Rust",
+      "modes": {
+        "normal": {
+          "label": "Chạy thường",
+          "description": "Baseline Rust, một lần xếp, dưới 2 giây.",
+          "cwd": "hackathon2026-rust",
+          "command": [
+            "rust/target/release/xep_rust.exe",
+            "{input}",
+            "{output}",
+            "--mode",
+            "default"
+          ],
+          "uses_time_limit": false
+        },
+        "deep": {
+          "label": "Deep",
+          "description": "Tìm kiếm sâu: nhiều cấu hình, thử lại nhiều lần, ép đuôi bộ cuối.",
+          "cwd": "hackathon2026-rust",
+          "command": [
+            "rust/target/release/xep_rust.exe",
+            "{input}",
+            "{output}",
+            "--mode",
+            "deep"
+          ],
+          "uses_time_limit": true,
+          "time_limit_args": [
+            "--time-limit",
+            "{time_limit}",
+            "--safety-margin",
+            "{safety_margin}"
+          ]
+        },
+        "deep_sparrow": {
+          "label": "Deep + Sparrow",
+          "description": "Deep, rồi dùng Sparrow tách chồng để ép thêm bộ.",
+          "cwd": "hackathon2026-hybrid",
+          "command": [
+            "rust/target/release/xep_rust.exe",
+            "{input}",
+            "{output}",
+            "--mode",
+            "deep"
+          ],
+          "uses_time_limit": true,
+          "time_limit_args": [
+            "--time-limit",
+            "{time_limit}",
+            "--safety-margin",
+            "{safety_margin}"
+          ]
+        },
+        "deep_sparrow_fast": {
+          "label": "Deep + Sparrow nhanh",
+          "description": "Deep + Sparrow có luật dừng theo mật độ (max_density 0.8478): bỏ thử n+1 vô vọng, thường xong trong 20-40 s.",
+          "cwd": "hackathon2026-hybrid",
+          "command": [
+            "rust/target/release/xep_rust.exe",
+            "{input}",
+            "{output}",
+            "--mode",
+            "deep",
+            "--config",
+            "results/fast_density_config.json"
+          ],
+          "uses_time_limit": true,
+          "time_limit_args": [
+            "--time-limit",
+            "{time_limit}",
+            "--safety-margin",
+            "{safety_margin}"
+          ]
+        },
+        "v4": {
+          "label": "v4 + tròn chính xác",
+          "description": "Rust + Sparrow + lưới tuần hoàn + cận trên bồ câu, kiểm tra tròn chính xác ở pha 1/2.",
+          "cwd": "@root",
+          "command": [
+            "python",
+            "tools/giai_v4.py",
+            "{input}",
+            "{output}"
+          ],
+          "env": {
+            "XEP_TIME_LIMIT": "{time_limit}",
+            "XEP_SAFETY": "{safety_margin}",
+            "XEP_SEP_THREADS": "2"
+          },
+          "uses_time_limit": true,
+          "time_limit_args": []
+        }
+      }
+    },
+    "typescript": {
+      "label": "TypeScript",
+      "modes": {
+        "normal": {
+          "label": "Chạy thường",
+          "description": "Bản port TypeScript của baseline, khoảng nửa giây.",
+          "cwd": "hackathon2026-ts",
+          "command": [
+            "node",
+            "typescript/dist/cli.js",
+            "{input}",
+            "{output}"
+          ],
+          "uses_time_limit": false
+        },
+        "deep": {
+          "label": "Deep",
+          "description": "Tìm kiếm sâu port từ Rust, không dùng Sparrow.",
+          "cwd": "hackathon2026-ts-deep",
+          "command": [
+            "node",
+            "typescript/dist/cli_deep.js",
+            "{input}",
+            "{output}",
+            "--no-sparrow"
+          ],
+          "uses_time_limit": true,
+          "time_limit_args": [
+            "--time-limit",
+            "{time_limit}",
+            "--safety-margin",
+            "{safety_margin}"
+          ]
+        },
+        "deep_sparrow": {
+          "label": "Deep + Sparrow",
+          "description": "Tìm kiếm sâu rồi tách chồng kiểu Sparrow để ép thêm bộ.",
+          "cwd": "hackathon2026-ts-deep",
+          "command": [
+            "node",
+            "typescript/dist/cli_deep.js",
+            "{input}",
+            "{output}"
+          ],
+          "uses_time_limit": true,
+          "time_limit_args": [
+            "--time-limit",
+            "{time_limit}",
+            "--safety-margin",
+            "{safety_margin}"
+          ]
+        }
+      }
+    }
+  }
+}
