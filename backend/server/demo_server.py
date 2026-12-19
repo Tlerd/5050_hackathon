@@ -216,6 +216,9 @@ class Demo:
                 for k, v in (job["_mode"].get("env") or {}).items():
                     if k not in os.environ:
                         env[k] = self._apply_subs(v, subs)
+                for k, rel in (job["_mode"].get("bin_env") or {}).items():  # bundled binary: executable copy (Vercel drops the x bit)
+                    if k not in os.environ and (ROOT / rel).is_file():
+                        env[k] = str(self._executable(ROOT / rel))
                 # serverless runtimes add site-packages through sys.path: pass it on so Python CLIs can import numpy/shapely
                 env["PYTHONPATH"] = os.pathsep.join(p for p in sys.path if p)
                 proc = subprocess.Popen(self._build_cmd(job), cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)

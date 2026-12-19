@@ -95,6 +95,27 @@
             "--safety-margin",
             "{safety_margin}"
           ]
+        },
+        "v4": {
+          "label": "v4 + tròn chính xác",
+          "description": "Thuật toán hiện tại: Rust + Sparrow chạy song song với lưới, giữ bộ tốt hơn; file có hình tròn dùng tròn chính xác.",
+          "cwd": "@root",
+          "command": [
+            "python",
+            "tools/giai_v4.py",
+            "{input}",
+            "{output}"
+          ],
+          "bin_env": {
+            "XEP_BIN": "backend/vendor/v4/xep_rust"
+          },
+          "env": {
+            "XEP_TIME_LIMIT": "{time_limit}",
+            "XEP_SAFETY": "{safety_margin}",
+            "XEP_SEP_THREADS": "0"
+          },
+          "uses_time_limit": true,
+          "time_limit_args": []
         }
       }
     },
