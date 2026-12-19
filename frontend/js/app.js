@@ -10,7 +10,7 @@ const nf1 = new Intl.NumberFormat("vi-VN", { minimumFractionDigits: 1, maximumFr
 const nf2 = new Intl.NumberFormat("vi-VN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const POLL_MS = 500;
 const RETRY_MS = 3000;
-const MAX_LIST = 300;
+const MAX_LIST = 2000; // the public dataset has 1000 files: show all of them
 const ACTIVE = new Set(["queued", "running"]);
 
 const S = {
