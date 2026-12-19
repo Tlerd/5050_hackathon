@@ -899,7 +899,7 @@ function renderResult(job) {
     kpi("Số bộ", nf.format(r.sets), `trên tối đa lý thuyết ${nf.format(st.maxSets)}`),
     kpi("Tỉ lệ dùng vải", `${nf2.format(r.util * 100)}<small>%</small>`, "diện tích mảnh chia diện tích vải"),
     kpi("Vải thừa", `${nf2.format(r.waste_mm2 / 1e6)}<small>m²</small>`, `${nf.format(Math.round(r.waste_mm2))} mm²`),
-    kpi("Thời gian", `${nf1.format(r.seconds)}<small>giây</small>`, job.usesTL && job.timeLimit ? `giới hạn ${job.timeLimit} giây` : "không giới hạn riêng"),
+    kpi("Thời gian", `${nf1.format(r.seconds)}<small>giây</small>`, job.usesTL && job.timeLimit ? `giới hạn ${job.timeLimit} giây` : "tự dừng khi xong"),
   ].join("");
   const errs = $("errors");
   if (!r.valid && r.errors?.length) {

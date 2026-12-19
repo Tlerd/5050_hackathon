@@ -53,11 +53,18 @@ class Demo:
     def _mode_cwd(self, mode: dict) -> Path:
         return ROOT if mode["cwd"] == "@root" else self.workspace / mode["cwd"]
 
+    @staticmethod
+    def _native(rel: str) -> str:
+        """Bundled binaries are listed by their Linux name (backend/vendor/.../xep_rust); Windows uses the .exe next to it."""
+        if os.name == "nt" and rel.startswith("backend/vendor/") and not rel.endswith((".exe", ".js")):
+            return rel + ".exe"
+        return rel
+
     def _mode_available(self, mode: dict) -> bool:
         cwd = self._mode_cwd(mode)
         if not cwd.is_dir():
             return False
-        exe = mode["command"][0]
+        exe = self._native(mode["command"][0])
         target = cwd / exe
         if exe in ("python", "node"):
             script = next((a for a in mode["command"][1:] if not a.startswith("{")), None)
@@ -69,7 +76,7 @@ class Demo:
         for lid, lang in self.cfg["languages"].items():
             modes = [
                 {"id": mid, "label": m["label"], "description": m.get("description", ""),
-                 "uses_time_limit": bool(m.get("uses_time_limit"))}
+                 "uses_time_limit": bool(m.get("uses_time_limit")) and not m.get("fixed_time_limit")}
                 for mid, m in lang["modes"].items() if self._mode_available(m)
             ]
             if modes:
@@ -107,8 +114,11 @@ class Demo:
         tl_cfg = self.cfg["time_limits"]
         time_limit = None
         if mode.get("uses_time_limit"):
-            time_limit = float(body.get("time_limit") or tl_cfg["default"])
-            time_limit = min(max(time_limit, tl_cfg["min"]), tl_cfg["max"])
+            if mode.get("fixed_time_limit"):  # one fixed run: the page has no time control, the solver stops by its own rules
+                time_limit = float(mode["fixed_time_limit"])
+            else:
+                time_limit = float(body.get("time_limit") or tl_cfg["default"])
+                time_limit = min(max(time_limit, tl_cfg["min"]), tl_cfg["max"])
         job_id = uuid.uuid4().hex[:12]
         run_dir = self.work_dir / job_id
         run_dir.mkdir(parents=True, exist_ok=True)
@@ -165,6 +175,7 @@ class Demo:
         if mode.get("uses_time_limit"):
             cmd += mode.get("time_limit_args", [])
         cmd = [self._apply_subs(a, subs) for a in cmd]
+        cmd[0] = self._native(cmd[0])
         exe = self._mode_cwd(mode) / cmd[0]
         if cmd[0] == "python":
             cmd[0] = sys.executable  # serverless images may have no "python" on PATH
@@ -217,8 +228,8 @@ class Demo:
                     if k not in os.environ:
                         env[k] = self._apply_subs(v, subs)
                 for k, rel in (job["_mode"].get("bin_env") or {}).items():  # bundled binary: executable copy (Vercel drops the x bit)
-                    if k not in os.environ and (ROOT / rel).is_file():
-                        env[k] = str(self._executable(ROOT / rel))
+                    if k not in os.environ and (ROOT / self._native(rel)).is_file():
+                        env[k] = str(self._executable(ROOT / self._native(rel)))
                 # serverless runtimes add site-packages through sys.path: pass it on so Python CLIs can import numpy/shapely
                 env["PYTHONPATH"] = os.pathsep.join(p for p in sys.path if p)
                 proc = subprocess.Popen(self._build_cmd(job), cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)
