@@ -290,7 +290,7 @@ DEMO: Demo
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw):
-        super().__init__(*a, directory=str(ROOT / "frontend"), **kw)
+        super().__init__(*a, directory=str(ROOT / "public"), **kw)
 
     def log_message(self, fmt, *args):  # quiet
         pass

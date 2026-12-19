@@ -19,7 +19,7 @@ This project solves a 2D irregular fabric cutting problem. It packs full sets of
 
 ## Web demo (real runs)
 
-`python backend/server/demo_server.py` then open http://127.0.0.1:8765/. Pick a language (Python, Rust, TypeScript), a mode (normal, deep, deep + Sparrow; only modes the language has), and a dataset file or an upload. The back-end runs the real CLI of the matching branch, validates with `python/kiem_tra.py`, and the page draws the layout at exact 4:1 scale and compares runs. Paths, commands and time limits live in `backend/config/demo.json`; the API is in `backend/API.md`. Layout: `frontend/` (UI), `backend/` (algorithms API), `database/` (Postgres schema + loader for the 1000 files). Vercel plan and limits: `backend/VERCEL.md`. The CLIs must be built in the sibling worktrees named in the config (`hackathon2026-rust`, `-hybrid`, `-ts`, `-ts-deep`).
+`python backend/server/demo_server.py` then open http://127.0.0.1:8765/. Pick a language (Python, Rust, TypeScript), a mode (normal, deep, deep + Sparrow; only modes the language has), and a dataset file or an upload. The back-end runs the real CLI of the matching branch, validates with `python/kiem_tra.py`, and the page draws the layout at exact 4:1 scale and compares runs. Paths, commands and time limits live in `backend/config/demo.json`; the API is in `backend/API.md`. Layout: `public/` (UI), `backend/` (algorithms API), `database/` (Postgres schema + loader for the 1000 files). Vercel plan and limits: `backend/VERCEL.md`. The CLIs must be built in the sibling worktrees named in the config (`hackathon2026-rust`, `-hybrid`, `-ts`, `-ts-deep`).
 
 ### Run the web demo locally
 
@@ -46,7 +46,7 @@ Open http://127.0.0.1:8765/ in your browser.
 
 ## Web viewer and images
 
-- `frontend/index.html` draws a layout in SVG at one uniform scale (1 mm = 0.5 px by default). Run `python -m http.server 8000` at the repository root and open `/frontend/`.
+- `public/index.html` draws a layout in SVG at one uniform scale (1 mm = 0.5 px by default). Run `python -m http.server 8000` at the repository root and open `/public/`.
 - `python tools/ve_bo_cuc.py <input.json> <layout.json> <out.png> [px_per_mm]` writes a PNG with exact size `L*scale x W*scale` (4:1, no crop, no stretch). Test: `tests/test_ve_bo_cuc.py`.
 
 ## Run the Packer and Judge

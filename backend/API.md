@@ -1,6 +1,6 @@
 # Web demo API (backend: `backend/server/demo_server.py`, config: `backend/config/demo.json`)
 
-Start: `python backend/server/demo_server.py` (reads `backend/config/demo.json`). It serves `frontend/` at `/` and the API under `/api`.
+Start: `python backend/server/demo_server.py` (reads `backend/config/demo.json`). It serves `public/` at `/` and the API under `/api`.
 All responses are JSON. Errors: `{"error": "message"}` with a 4xx/5xx status.
 
 ## GET /api/config

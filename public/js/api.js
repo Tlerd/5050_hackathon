@@ -1,4 +1,4 @@
-// Thin client for the demo backend (backend/API.md). Base URL comes from frontend/config.js (default: same origin "/api").
+// Thin client for the demo backend (backend/API.md). Base URL comes from public/config.js (default: same origin "/api").
 
 export class ApiError extends Error {
   constructor(message, status = 0, unreachable = false) {
