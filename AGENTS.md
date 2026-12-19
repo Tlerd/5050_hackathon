@@ -30,6 +30,9 @@ Read first: `MAP.md` (where things are, how to run them), then `PROGRESS.md` (wh
 
 ## Agy (Antigravity CLI)
 
-- `agy` is at `C:\Users\nguye\AppData\Local\agy\bin\agy`. Its default model is `gemini-helium-high` (Helium).
-- Neon is a model of agy too. The user names it for writing code. Claude Code only reviews the result and does not rewrite it.
-- Split of work for web UI changes: agy writes the code, Claude Code reads the diff, runs the page in Playwright, and reports problems.
+- `agy` (version 1.6.1) is at `C:\Users\nguye\AppData\Local\agy\bin\agy`. Run `agy models` to list model ids.
+- Neon is Gemini 4 Neon, a model of agy. Ids: `gemini-4-neon-low|medium|high|xhigh`.
+- The user wants UI work done with the Orchestrator: `agy --model gemini-pro-orchestrator-neon` (name "Orchestrator (Neon)"). Planner is Neon. Executor is chosen in `/model` with Tab (Helium, Hydrogen, Neon or Claude Sonnet 5.5).
+- `--effort` does not apply to the Orchestrator.
+- Known issue (Google forum, agy 1.5.13): Neon may not be selectable as executor. Check which executor ran.
+- Split of work for web UI changes: agy writes the code. Claude Code reads the diff, runs the page in Playwright, and reports problems. Claude Code does not rewrite agy code except for small fixes.
