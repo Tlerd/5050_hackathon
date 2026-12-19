@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "outputDirectory": "frontend",
+  "outputDirectory": "public",
   "rewrites": [
     {
       "source": "/api/:path*",
@@ -12,5 +12,6 @@
       "maxDuration": 120,
       "includeFiles": "{backend/server/**,backend/config/**,backend/vendor/**,python/kiem_tra.py,python/xep_hinh.py,tools/giai_v4.py,tools/lattice_v2.py,tools/ghep_cap.py,results/v4_config.json,ITHackathon/train/**}"
     }
-  }
+  },
+  "buildCommand": "mkdir -p public && cp -r frontend/. public/"
 }
