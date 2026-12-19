@@ -32,3 +32,5 @@ results/demo_runs/
 
 .vercel
 .env*
+# Mã nguồn bên thứ ba (tải riêng, không commit vào repo)
+third_party/
