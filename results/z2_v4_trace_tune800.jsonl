@@ -1,0 +1,800 @@
+{"name": "set_000000", "sets": 29, "valid": true, "util": 0.8085, "sec": 83.3, "source": "rust", "trace": [["phase12", 26, 8.2], ["sparrow", 27, 8.86], ["sparrow", 28, 10.43], ["sparrow", 29, 22.16]]}
+{"name": "set_000001", "sets": 22, "valid": true, "util": 0.7814, "sec": 83.4, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 10.22]]}
+{"name": "set_000002", "sets": 26, "valid": true, "util": 0.8101, "sec": 32.8, "source": "rust", "trace": [["phase12", 25, 8.21], ["sparrow", 26, 16.29]]}
+{"name": "set_000003", "sets": 16, "valid": true, "util": 0.7788, "sec": 83.4, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 22.35]]}
+{"name": "set_000004", "sets": 13, "valid": true, "util": 0.7502, "sec": 83.3, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 9.76]]}
+{"name": "set_000006", "sets": 15, "valid": true, "util": 0.7443, "sec": 83.1, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 8.58], ["sparrow", 15, 11.08]]}
+{"name": "set_000008", "sets": 10, "valid": true, "util": 0.7611, "sec": 25.6, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 9.46]]}
+{"name": "set_000009", "sets": 25, "valid": true, "util": 0.7856, "sec": 82.4, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 8.36], ["sparrow", 25, 9.66]]}
+{"name": "set_000010", "sets": 22, "valid": true, "util": 0.8217, "sec": 54.5, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 9.1], ["sparrow", 22, 39.05]]}
+{"name": "set_000011", "sets": 9, "valid": true, "util": 0.7948, "sec": 35.4, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 19.83]]}
+{"name": "set_000012", "sets": 23, "valid": true, "util": 0.7901, "sec": 82.4, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 8.5], ["sparrow", 23, 15.79]]}
+{"name": "set_000013", "sets": 27, "valid": true, "util": 0.7977, "sec": 82.5, "source": "rust", "trace": [["phase12", 26, 8.2], ["sparrow", 27, 11.63]]}
+{"name": "set_000014", "sets": 20, "valid": true, "util": 0.8059, "sec": 29.7, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 14.16]]}
+{"name": "set_000016", "sets": 16, "valid": true, "util": 0.786, "sec": 25.5, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 10.11]]}
+{"name": "set_000017", "sets": 13, "valid": true, "util": 0.7492, "sec": 82.4, "source": "rust", "trace": [["phase12", 13, 8.2]]}
+{"name": "set_000018", "sets": 15, "valid": true, "util": 0.7783, "sec": 82.4, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 9.82]]}
+{"name": "set_000019", "sets": 20, "valid": true, "util": 0.7886, "sec": 82.4, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 10.87]]}
+{"name": "set_000020", "sets": 34, "valid": true, "util": 0.8001, "sec": 82.5, "source": "rust", "trace": [["phase12", 32, 8.2], ["sparrow", 33, 10.48], ["sparrow", 34, 55.07]]}
+{"name": "set_000022", "sets": 23, "valid": true, "util": 0.7965, "sec": 82.4, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 8.58], ["sparrow", 23, 14.44]]}
+{"name": "set_000023", "sets": 23, "valid": true, "util": 0.8024, "sec": 28.3, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 8.69], ["sparrow", 23, 12.94]]}
+{"name": "set_000024", "sets": 10, "valid": true, "util": 0.7792, "sec": 23.9, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 8.48]]}
+{"name": "set_000025", "sets": 14, "valid": true, "util": 0.794, "sec": 59.0, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 8.35], ["sparrow", 14, 43.58]]}
+{"name": "set_000026", "sets": 27, "valid": true, "util": 0.7957, "sec": 82.4, "source": "rust", "trace": [["phase12", 26, 8.2], ["sparrow", 27, 11.25]]}
+{"name": "set_000027", "sets": 13, "valid": true, "util": 0.8172, "sec": 27.8, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 12.37]]}
+{"name": "set_000029", "sets": 10, "valid": true, "util": 0.7535, "sec": 82.4, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 9.0]]}
+{"name": "set_000030", "sets": 11, "valid": true, "util": 0.7594, "sec": 82.3, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 8.43]]}
+{"name": "set_000031", "sets": 14, "valid": true, "util": 0.8138, "sec": 37.6, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 22.23]]}
+{"name": "set_000032", "sets": 16, "valid": true, "util": 0.7667, "sec": 82.4, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 9.22]]}
+{"name": "set_000033", "sets": 7, "valid": true, "util": 0.7282, "sec": 82.4, "source": "rust", "trace": [["phase12", 7, 8.2]]}
+{"name": "set_000034", "sets": 18, "valid": true, "util": 0.7866, "sec": 82.4, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 9.36]]}
+{"name": "set_000035", "sets": 15, "valid": true, "util": 0.7991, "sec": 50.5, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 8.39], ["sparrow", 15, 35.08]]}
+{"name": "set_000036", "sets": 22, "valid": true, "util": 0.7614, "sec": 82.6, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 14.33]]}
+{"name": "set_000037", "sets": 26, "valid": true, "util": 0.7603, "sec": 82.4, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 8.91], ["sparrow", 26, 13.41]]}
+{"name": "set_000038", "sets": 14, "valid": true, "util": 0.7779, "sec": 82.5, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 9.43]]}
+{"name": "set_000039", "sets": 15, "valid": true, "util": 0.788, "sec": 27.4, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 12.07]]}
+{"name": "set_000041", "sets": 25, "valid": true, "util": 0.7778, "sec": 82.5, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 10.62]]}
+{"name": "set_000042", "sets": 34, "valid": true, "util": 0.7898, "sec": 82.5, "source": "rust", "trace": [["phase12", 33, 8.2], ["sparrow", 34, 38.42]]}
+{"name": "set_000043", "sets": 22, "valid": true, "util": 0.7531, "sec": 82.4, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 8.82], ["sparrow", 22, 14.49]]}
+{"name": "set_000044", "sets": 8, "valid": true, "util": 0.7529, "sec": 23.8, "source": "rust", "trace": [["phase12", 7, 8.2], ["sparrow", 8, 8.38]]}
+{"name": "set_000045", "sets": 22, "valid": true, "util": 0.7738, "sec": 82.4, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 8.51], ["sparrow", 22, 9.85]]}
+{"name": "set_000046", "sets": 17, "valid": true, "util": 0.7934, "sec": 33.6, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 8.55], ["sparrow", 17, 18.07]]}
+{"name": "set_000048", "sets": 8, "valid": true, "util": 0.7836, "sec": 27.0, "source": "rust", "trace": [["phase12", 7, 8.2], ["sparrow", 8, 11.59]]}
+{"name": "set_000049", "sets": 8, "valid": true, "util": 0.7743, "sec": 46.4, "source": "rust", "trace": [["phase12", 7, 8.2], ["sparrow", 8, 30.92]]}
+{"name": "set_000050", "sets": 18, "valid": true, "util": 0.7644, "sec": 82.4, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 8.57], ["sparrow", 18, 10.31]]}
+{"name": "set_000051", "sets": 10, "valid": true, "util": 0.7799, "sec": 26.8, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 11.3]]}
+{"name": "set_000052", "sets": 13, "valid": true, "util": 0.7893, "sec": 23.6, "source": "rust", "trace": [["phase12", 13, 8.2]]}
+{"name": "set_000053", "sets": 13, "valid": true, "util": 0.8265, "sec": 44.5, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 8.3], ["sparrow", 13, 29.0]]}
+{"name": "set_000054", "sets": 22, "valid": true, "util": 0.7977, "sec": 42.4, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 8.8], ["sparrow", 22, 26.98]]}
+{"name": "set_000055", "sets": 15, "valid": true, "util": 0.796, "sec": 82.5, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 76.53]]}
+{"name": "set_000056", "sets": 7, "valid": true, "util": 0.7762, "sec": 25.5, "source": "rust", "trace": [["phase12", 6, 8.2], ["sparrow", 7, 10.08]]}
+{"name": "set_000057", "sets": 9, "valid": true, "util": 0.7663, "sec": 23.6, "source": "rust", "trace": [["phase12", 9, 8.2]]}
+{"name": "set_000058", "sets": 17, "valid": true, "util": 0.7906, "sec": 33.5, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 18.1]]}
+{"name": "set_000059", "sets": 12, "valid": true, "util": 0.7572, "sec": 82.4, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 8.7]]}
+{"name": "set_000060", "sets": 18, "valid": true, "util": 0.8019, "sec": 26.6, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 11.15]]}
+{"name": "set_000061", "sets": 13, "valid": true, "util": 0.7753, "sec": 82.4, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 9.03]]}
+{"name": "set_000064", "sets": 12, "valid": true, "util": 0.7935, "sec": 66.1, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 50.66]]}
+{"name": "set_000065", "sets": 14, "valid": true, "util": 0.7913, "sec": 25.5, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 10.16]]}
+{"name": "set_000066", "sets": 13, "valid": true, "util": 0.7641, "sec": 82.4, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 10.15]]}
+{"name": "set_000069", "sets": 18, "valid": true, "util": 0.8263, "sec": 82.4, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 10.23], ["sparrow", 18, 67.24]]}
+{"name": "set_000070", "sets": 34, "valid": true, "util": 0.8211, "sec": 82.6, "source": "rust", "trace": [["phase12", 32, 8.2], ["sparrow", 33, 12.23], ["sparrow", 34, 70.28]]}
+{"name": "set_000072", "sets": 31, "valid": true, "util": 0.814, "sec": 44.7, "source": "rust", "trace": [["phase12", 28, 8.2], ["sparrow", 29, 8.99], ["sparrow", 30, 11.84], ["sparrow", 31, 29.28]]}
+{"name": "set_000073", "sets": 19, "valid": true, "util": 0.7614, "sec": 82.5, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 9.98]]}
+{"name": "set_000075", "sets": 27, "valid": true, "util": 0.7946, "sec": 82.5, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 9.3], ["sparrow", 27, 15.97]]}
+{"name": "set_000077", "sets": 13, "valid": true, "util": 0.7959, "sec": 24.9, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 9.49]]}
+{"name": "set_000078", "sets": 24, "valid": true, "util": 0.767, "sec": 82.5, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 9.59]]}
+{"name": "set_000079", "sets": 13, "valid": true, "util": 0.7723, "sec": 82.3, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 8.49]]}
+{"name": "set_000080", "sets": 10, "valid": true, "util": 0.7429, "sec": 82.4, "source": "rust", "trace": [["phase12", 10, 8.2]]}
+{"name": "set_000081", "sets": 20, "valid": true, "util": 0.7735, "sec": 82.4, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 15.53]]}
+{"name": "set_000082", "sets": 14, "valid": true, "util": 0.7777, "sec": 82.5, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 16.52]]}
+{"name": "set_000083", "sets": 8, "valid": true, "util": 0.7863, "sec": 29.8, "source": "rust", "trace": [["phase12", 7, 8.2], ["sparrow", 8, 14.46]]}
+{"name": "set_000084", "sets": 16, "valid": true, "util": 0.7839, "sec": 82.4, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 9.04], ["sparrow", 16, 23.56]]}
+{"name": "set_000085", "sets": 24, "valid": true, "util": 0.7864, "sec": 82.5, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 8.59], ["sparrow", 23, 9.97], ["sparrow", 24, 20.41]]}
+{"name": "set_000086", "sets": 8, "valid": true, "util": 0.7661, "sec": 23.6, "source": "rust", "trace": [["phase12", 8, 8.2]]}
+{"name": "set_000088", "sets": 11, "valid": true, "util": 0.785, "sec": 66.3, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 50.83]]}
+{"name": "set_000089", "sets": 19, "valid": true, "util": 0.7718, "sec": 82.5, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 10.41]]}
+{"name": "set_000090", "sets": 15, "valid": true, "util": 0.8036, "sec": 29.9, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 14.39]]}
+{"name": "set_000092", "sets": 15, "valid": true, "util": 0.7984, "sec": 27.0, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 8.38], ["sparrow", 15, 11.65]]}
+{"name": "set_000094", "sets": 17, "valid": true, "util": 0.7702, "sec": 82.5, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 9.7]]}
+{"name": "set_000097", "sets": 30, "valid": true, "util": 0.8115, "sec": 23.7, "source": "rust", "trace": [["phase12", 30, 8.2]]}
+{"name": "set_000098", "sets": 29, "valid": true, "util": 0.7972, "sec": 82.5, "source": "rust", "trace": [["phase12", 27, 8.2], ["sparrow", 28, 8.56], ["sparrow", 29, 12.37]]}
+{"name": "set_000099", "sets": 18, "valid": true, "util": 0.7964, "sec": 24.9, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 9.48]]}
+{"name": "set_000100", "sets": 17, "valid": true, "util": 0.8084, "sec": 75.8, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 9.75], ["sparrow", 17, 60.27]]}
+{"name": "set_000101", "sets": 29, "valid": true, "util": 0.8118, "sec": 71.7, "source": "rust", "trace": [["phase12", 26, 8.2], ["sparrow", 27, 8.86], ["sparrow", 28, 11.96], ["sparrow", 29, 56.27]]}
+{"name": "set_000102", "sets": 16, "valid": true, "util": 0.8081, "sec": 32.4, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 17.01]]}
+{"name": "set_000103", "sets": 11, "valid": true, "util": 0.7837, "sec": 25.3, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 9.98]]}
+{"name": "set_000104", "sets": 30, "valid": true, "util": 0.7986, "sec": 82.4, "source": "rust", "trace": [["phase12", 27, 8.2], ["sparrow", 28, 8.77], ["sparrow", 29, 10.45], ["sparrow", 30, 30.21]]}
+{"name": "set_000105", "sets": 22, "valid": true, "util": 0.7739, "sec": 82.4, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 8.53], ["sparrow", 22, 14.22]]}
+{"name": "set_000106", "sets": 17, "valid": true, "util": 0.7971, "sec": 27.5, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 8.33], ["sparrow", 17, 12.1]]}
+{"name": "set_000107", "sets": 31, "valid": true, "util": 0.8096, "sec": 82.4, "source": "rust", "trace": [["phase12", 27, 8.2], ["sparrow", 28, 8.31], ["sparrow", 29, 8.69], ["sparrow", 30, 9.74], ["sparrow", 31, 30.8]]}
+{"name": "set_000108", "sets": 11, "valid": true, "util": 0.7494, "sec": 82.3, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 8.38]]}
+{"name": "set_000109", "sets": 16, "valid": true, "util": 0.7949, "sec": 34.6, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 19.2]]}
+{"name": "set_000110", "sets": 17, "valid": true, "util": 0.7734, "sec": 82.5, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 10.15]]}
+{"name": "set_000111", "sets": 23, "valid": true, "util": 0.8026, "sec": 33.9, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 8.52], ["sparrow", 23, 18.44]]}
+{"name": "set_000112", "sets": 20, "valid": true, "util": 0.8049, "sec": 42.6, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 8.91], ["sparrow", 20, 27.15]]}
+{"name": "set_000114", "sets": 33, "valid": true, "util": 0.814, "sec": 28.5, "source": "rust", "trace": [["phase12", 32, 8.2], ["sparrow", 33, 12.91]]}
+{"name": "set_000115", "sets": 5, "valid": true, "util": 0.6962, "sec": 82.3, "source": "rust", "trace": [["phase12", 5, 8.2]]}
+{"name": "set_000116", "sets": 11, "valid": true, "util": 0.7464, "sec": 82.5, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 8.48]]}
+{"name": "set_000117", "sets": 17, "valid": true, "util": 0.7614, "sec": 82.4, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 8.91]]}
+{"name": "set_000119", "sets": 15, "valid": true, "util": 0.7853, "sec": 82.4, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 8.75], ["sparrow", 15, 10.93]]}
+{"name": "set_000120", "sets": 16, "valid": true, "util": 0.8128, "sec": 76.6, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 8.74], ["sparrow", 16, 61.19]]}
+{"name": "set_000121", "sets": 17, "valid": true, "util": 0.8138, "sec": 36.5, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 21.16]]}
+{"name": "set_000122", "sets": 6, "valid": true, "util": 0.7298, "sec": 23.6, "source": "rust", "trace": [["phase12", 6, 8.2]]}
+{"name": "set_000124", "sets": 28, "valid": true, "util": 0.8066, "sec": 82.4, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 8.49], ["sparrow", 27, 9.53], ["sparrow", 28, 13.41]]}
+{"name": "set_000125", "sets": 22, "valid": true, "util": 0.8023, "sec": 40.7, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 25.23]]}
+{"name": "set_000126", "sets": 25, "valid": true, "util": 0.7973, "sec": 82.4, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 8.92], ["sparrow", 25, 17.26]]}
+{"name": "set_000127", "sets": 16, "valid": true, "util": 0.7753, "sec": 82.5, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 9.4], ["sparrow", 16, 34.98]]}
+{"name": "set_000128", "sets": 27, "valid": true, "util": 0.7966, "sec": 82.5, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 8.72], ["sparrow", 26, 9.95], ["sparrow", 27, 15.86]]}
+{"name": "set_000129", "sets": 21, "valid": true, "util": 0.7918, "sec": 82.5, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 10.96]]}
+{"name": "set_000130", "sets": 35, "valid": true, "util": 0.8162, "sec": 60.4, "source": "rust", "trace": [["phase12", 34, 8.2], ["sparrow", 35, 44.89]]}
+{"name": "set_000131", "sets": 28, "valid": true, "util": 0.8005, "sec": 82.5, "source": "rust", "trace": [["phase12", 26, 8.2], ["sparrow", 27, 10.87], ["sparrow", 28, 17.78]]}
+{"name": "set_000132", "sets": 15, "valid": true, "util": 0.763, "sec": 82.5, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 13.79]]}
+{"name": "set_000133", "sets": 27, "valid": true, "util": 0.796, "sec": 82.5, "source": "rust", "trace": [["phase12", 26, 8.2], ["sparrow", 27, 33.41]]}
+{"name": "set_000134", "sets": 26, "valid": true, "util": 0.7857, "sec": 82.5, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 9.38], ["sparrow", 25, 16.45], ["sparrow", 26, 61.07]]}
+{"name": "set_000135", "sets": 9, "valid": true, "util": 0.7911, "sec": 28.1, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 12.64]]}
+{"name": "set_000136", "sets": 28, "valid": true, "util": 0.7977, "sec": 82.4, "source": "rust", "trace": [["phase12", 26, 8.2], ["sparrow", 27, 9.2], ["sparrow", 28, 24.93]]}
+{"name": "set_000137", "sets": 10, "valid": true, "util": 0.7597, "sec": 82.3, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 8.83]]}
+{"name": "set_000140", "sets": 11, "valid": true, "util": 0.7884, "sec": 24.8, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 9.43]]}
+{"name": "set_000141", "sets": 13, "valid": true, "util": 0.7746, "sec": 82.3, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 9.29]]}
+{"name": "set_000143", "sets": 18, "valid": true, "util": 0.8036, "sec": 39.2, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 8.64], ["sparrow", 18, 23.79]]}
+{"name": "set_000144", "sets": 9, "valid": true, "util": 0.7451, "sec": 82.4, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 8.49]]}
+{"name": "set_000145", "sets": 16, "valid": true, "util": 0.766, "sec": 82.4, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 8.7]]}
+{"name": "set_000147", "sets": 25, "valid": true, "util": 0.7803, "sec": 82.5, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 21.99], ["sparrow", 25, 62.48]]}
+{"name": "set_000148", "sets": 21, "valid": true, "util": 0.7907, "sec": 82.4, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 8.75], ["sparrow", 21, 49.58]]}
+{"name": "set_000149", "sets": 21, "valid": true, "util": 0.7989, "sec": 24.9, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 9.44]]}
+{"name": "set_000150", "sets": 8, "valid": true, "util": 0.7405, "sec": 82.4, "source": "rust", "trace": [["phase12", 8, 8.2]]}
+{"name": "set_000151", "sets": 19, "valid": true, "util": 0.8191, "sec": 64.7, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 9.92], ["sparrow", 19, 49.24]]}
+{"name": "set_000152", "sets": 19, "valid": true, "util": 0.7665, "sec": 82.5, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 8.81]]}
+{"name": "set_000153", "sets": 27, "valid": true, "util": 0.7979, "sec": 82.5, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 8.4], ["sparrow", 25, 9.06], ["sparrow", 26, 12.23], ["sparrow", 27, 28.86]]}
+{"name": "set_000154", "sets": 18, "valid": true, "util": 0.7836, "sec": 82.4, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 12.03]]}
+{"name": "set_000155", "sets": 20, "valid": true, "util": 0.7895, "sec": 82.4, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 8.63], ["sparrow", 20, 14.08]]}
+{"name": "set_000156", "sets": 13, "valid": true, "util": 0.7954, "sec": 55.4, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 8.46], ["sparrow", 13, 39.95]]}
+{"name": "set_000157", "sets": 11, "valid": true, "util": 0.7849, "sec": 60.8, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 45.38]]}
+{"name": "set_000158", "sets": 28, "valid": true, "util": 0.8096, "sec": 26.4, "source": "rust", "trace": [["phase12", 26, 8.2], ["sparrow", 27, 8.54], ["sparrow", 28, 10.98]]}
+{"name": "set_000160", "sets": 22, "valid": true, "util": 0.7737, "sec": 82.5, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 13.92]]}
+{"name": "set_000161", "sets": 11, "valid": true, "util": 0.787, "sec": 24.5, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 9.11]]}
+{"name": "set_000162", "sets": 10, "valid": true, "util": 0.7485, "sec": 82.4, "source": "rust", "trace": [["phase12", 10, 8.2]]}
+{"name": "set_000163", "sets": 31, "valid": true, "util": 0.8037, "sec": 82.4, "source": "rust", "trace": [["phase12", 28, 8.2], ["sparrow", 29, 8.94], ["sparrow", 30, 13.08], ["sparrow", 31, 23.37]]}
+{"name": "set_000164", "sets": 31, "valid": true, "util": 0.8061, "sec": 82.5, "source": "rust", "trace": [["phase12", 28, 8.2], ["sparrow", 29, 8.56], ["sparrow", 30, 10.06], ["sparrow", 31, 27.71]]}
+{"name": "set_000165", "sets": 22, "valid": true, "util": 0.7945, "sec": 82.5, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 8.56], ["sparrow", 22, 12.3]]}
+{"name": "set_000166", "sets": 29, "valid": true, "util": 0.8175, "sec": 43.0, "source": "rust", "trace": [["phase12", 27, 8.2], ["sparrow", 28, 13.36], ["sparrow", 29, 27.47]]}
+{"name": "set_000167", "sets": 9, "valid": true, "util": 0.7782, "sec": 30.1, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 14.63]]}
+{"name": "set_000169", "sets": 32, "valid": true, "util": 0.7664, "sec": 82.5, "source": "rust", "trace": [["phase12", 32, 8.21]]}
+{"name": "set_000170", "sets": 19, "valid": true, "util": 0.7904, "sec": 82.4, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 9.63]]}
+{"name": "set_000171", "sets": 12, "valid": true, "util": 0.8176, "sec": 60.6, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 45.18]]}
+{"name": "set_000172", "sets": 17, "valid": true, "util": 0.8172, "sec": 56.3, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 8.99], ["sparrow", 17, 40.82]]}
+{"name": "set_000173", "sets": 18, "valid": true, "util": 0.7923, "sec": 23.7, "source": "rust", "trace": [["phase12", 18, 8.2]]}
+{"name": "set_000174", "sets": 18, "valid": true, "util": 0.792, "sec": 29.9, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 14.44]]}
+{"name": "set_000175", "sets": 15, "valid": true, "util": 0.7482, "sec": 82.4, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 10.19]]}
+{"name": "set_000177", "sets": 20, "valid": true, "util": 0.7648, "sec": 82.4, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 10.48]]}
+{"name": "set_000179", "sets": 13, "valid": true, "util": 0.7417, "sec": 82.5, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 8.53]]}
+{"name": "set_000180", "sets": 16, "valid": true, "util": 0.7556, "sec": 82.5, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 9.39]]}
+{"name": "set_000183", "sets": 30, "valid": true, "util": 0.8209, "sec": 37.6, "source": "rust", "trace": [["phase12", 28, 8.2], ["sparrow", 29, 9.69], ["sparrow", 30, 22.05]]}
+{"name": "set_000184", "sets": 26, "valid": true, "util": 0.8097, "sec": 25.1, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 9.62]]}
+{"name": "set_000186", "sets": 12, "valid": true, "util": 0.7648, "sec": 82.5, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 11.02]]}
+{"name": "set_000187", "sets": 15, "valid": true, "util": 0.7572, "sec": 82.5, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 9.91]]}
+{"name": "set_000188", "sets": 12, "valid": true, "util": 0.7998, "sec": 29.2, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 13.68]]}
+{"name": "set_000190", "sets": 9, "valid": true, "util": 0.7577, "sec": 24.3, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 8.84]]}
+{"name": "set_000191", "sets": 15, "valid": true, "util": 0.7844, "sec": 28.9, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 13.42]]}
+{"name": "set_000192", "sets": 11, "valid": true, "util": 0.7874, "sec": 37.2, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 21.68]]}
+{"name": "set_000193", "sets": 22, "valid": true, "util": 0.791, "sec": 82.4, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 8.51], ["sparrow", 22, 12.34]]}
+{"name": "set_000194", "sets": 30, "valid": true, "util": 0.7938, "sec": 82.5, "source": "rust", "trace": [["phase12", 27, 8.2], ["sparrow", 28, 8.45], ["sparrow", 29, 8.98], ["sparrow", 30, 12.85]]}
+{"name": "set_000195", "sets": 22, "valid": true, "util": 0.7826, "sec": 82.5, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 9.84]]}
+{"name": "set_000196", "sets": 34, "valid": true, "util": 0.7916, "sec": 82.5, "source": "rust", "trace": [["phase12", 31, 8.2], ["sparrow", 32, 8.74], ["sparrow", 33, 9.93], ["sparrow", 34, 18.71]]}
+{"name": "set_000197", "sets": 10, "valid": true, "util": 0.7624, "sec": 23.8, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 8.45]]}
+{"name": "set_000199", "sets": 28, "valid": true, "util": 0.8028, "sec": 82.4, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 8.5], ["sparrow", 27, 9.46], ["sparrow", 28, 36.91]]}
+{"name": "set_000202", "sets": 19, "valid": true, "util": 0.8157, "sec": 33.0, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 8.47], ["sparrow", 19, 17.62]]}
+{"name": "set_000203", "sets": 23, "valid": true, "util": 0.8345, "sec": 44.7, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 9.9], ["sparrow", 23, 29.38]]}
+{"name": "set_000204", "sets": 20, "valid": true, "util": 0.7767, "sec": 82.6, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 12.81]]}
+{"name": "set_000206", "sets": 16, "valid": true, "util": 0.7634, "sec": 82.4, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 9.0]]}
+{"name": "set_000207", "sets": 18, "valid": true, "util": 0.7493, "sec": 82.4, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 9.49]]}
+{"name": "set_000208", "sets": 14, "valid": true, "util": 0.7978, "sec": 25.0, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 9.59]]}
+{"name": "set_000209", "sets": 19, "valid": true, "util": 0.7708, "sec": 82.4, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 10.93]]}
+{"name": "set_000210", "sets": 33, "valid": true, "util": 0.8263, "sec": 49.3, "source": "rust", "trace": [["phase12", 31, 8.2], ["sparrow", 32, 9.15], ["sparrow", 33, 33.81]]}
+{"name": "set_000211", "sets": 14, "valid": true, "util": 0.7864, "sec": 25.5, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 10.08]]}
+{"name": "set_000212", "sets": 12, "valid": true, "util": 0.7882, "sec": 50.5, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 35.04]]}
+{"name": "set_000214", "sets": 21, "valid": true, "util": 0.7748, "sec": 82.5, "source": "rust", "trace": [["phase12", 20, 8.21], ["sparrow", 21, 23.79]]}
+{"name": "set_000217", "sets": 31, "valid": true, "util": 0.8027, "sec": 82.5, "source": "rust", "trace": [["phase12", 28, 8.2], ["sparrow", 29, 8.61], ["sparrow", 30, 10.13], ["sparrow", 31, 18.83]]}
+{"name": "set_000219", "sets": 17, "valid": true, "util": 0.7661, "sec": 82.5, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 9.74]]}
+{"name": "set_000220", "sets": 9, "valid": true, "util": 0.7491, "sec": 82.4, "source": "rust", "trace": [["phase12", 9, 8.2]]}
+{"name": "set_000221", "sets": 29, "valid": true, "util": 0.8299, "sec": 47.8, "source": "rust", "trace": [["phase12", 27, 8.2], ["sparrow", 28, 10.46], ["sparrow", 29, 32.32]]}
+{"name": "set_000222", "sets": 9, "valid": true, "util": 0.7334, "sec": 82.4, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 8.33]]}
+{"name": "set_000223", "sets": 9, "valid": true, "util": 0.7667, "sec": 25.8, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 10.39]]}
+{"name": "set_000224", "sets": 11, "valid": true, "util": 0.7477, "sec": 82.4, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 8.43]]}
+{"name": "set_000225", "sets": 9, "valid": true, "util": 0.7932, "sec": 24.5, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 9.06]]}
+{"name": "set_000227", "sets": 13, "valid": true, "util": 0.7922, "sec": 35.0, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 8.35], ["sparrow", 13, 19.51]]}
+{"name": "set_000228", "sets": 24, "valid": true, "util": 0.7764, "sec": 82.4, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 9.33]]}
+{"name": "set_000229", "sets": 27, "valid": true, "util": 0.8113, "sec": 43.0, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 8.71], ["sparrow", 27, 27.59]]}
+{"name": "set_000232", "sets": 12, "valid": true, "util": 0.806, "sec": 60.4, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 45.03]]}
+{"name": "set_000233", "sets": 16, "valid": true, "util": 0.7914, "sec": 23.8, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 8.38]]}
+{"name": "set_000234", "sets": 16, "valid": true, "util": 0.8004, "sec": 28.4, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 12.88]]}
+{"name": "set_000235", "sets": 17, "valid": true, "util": 0.7746, "sec": 82.4, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 21.65]]}
+{"name": "set_000236", "sets": 29, "valid": true, "util": 0.8077, "sec": 69.0, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 8.46], ["sparrow", 27, 9.29], ["sparrow", 28, 13.15], ["sparrow", 29, 53.61]]}
+{"name": "set_000238", "sets": 9, "valid": true, "util": 0.775, "sec": 24.0, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 8.61]]}
+{"name": "set_000239", "sets": 33, "valid": true, "util": 0.8029, "sec": 82.4, "source": "rust", "trace": [["phase12", 29, 8.2], ["sparrow", 30, 8.37], ["sparrow", 31, 8.68], ["sparrow", 32, 10.1], ["sparrow", 33, 24.35]]}
+{"name": "set_000240", "sets": 34, "valid": true, "util": 0.8146, "sec": 24.7, "source": "rust", "trace": [["phase12", 33, 8.2], ["sparrow", 34, 9.24]]}
+{"name": "set_000242", "sets": 10, "valid": true, "util": 0.7991, "sec": 28.3, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 12.88]]}
+{"name": "set_000243", "sets": 8, "valid": true, "util": 0.7919, "sec": 82.4, "source": "rust", "trace": [["phase12", 7, 8.2], ["sparrow", 8, 74.64]]}
+{"name": "set_000244", "sets": 22, "valid": true, "util": 0.7927, "sec": 82.5, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 8.44], ["sparrow", 22, 11.3]]}
+{"name": "set_000246", "sets": 19, "valid": true, "util": 0.7737, "sec": 82.4, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 8.64], ["sparrow", 19, 29.69]]}
+{"name": "set_000248", "sets": 9, "valid": true, "util": 0.7691, "sec": 23.8, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 8.41]]}
+{"name": "set_000249", "sets": 14, "valid": true, "util": 0.8015, "sec": 27.2, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 8.53], ["sparrow", 14, 11.78]]}
+{"name": "set_000250", "sets": 34, "valid": true, "util": 0.8094, "sec": 46.4, "source": "rust", "trace": [["phase12", 32, 8.2], ["sparrow", 33, 11.03], ["sparrow", 34, 30.9]]}
+{"name": "set_000251", "sets": 25, "valid": true, "util": 0.8003, "sec": 82.4, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 11.84], ["sparrow", 25, 20.99]]}
+{"name": "set_000252", "sets": 13, "valid": true, "util": 0.7748, "sec": 82.5, "source": "rust", "trace": [["phase12", 13, 8.2]]}
+{"name": "set_000253", "sets": 22, "valid": true, "util": 0.7624, "sec": 82.5, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 8.74], ["sparrow", 22, 13.39]]}
+{"name": "set_000254", "sets": 15, "valid": true, "util": 0.8055, "sec": 70.9, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 55.46]]}
+{"name": "set_000255", "sets": 22, "valid": true, "util": 0.7741, "sec": 82.4, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 8.65], ["sparrow", 22, 11.1]]}
+{"name": "set_000256", "sets": 11, "valid": true, "util": 0.7824, "sec": 26.9, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 11.4]]}
+{"name": "set_000258", "sets": 30, "valid": true, "util": 0.8153, "sec": 39.9, "source": "rust", "trace": [["phase12", 28, 8.2], ["sparrow", 29, 10.96], ["sparrow", 30, 24.33]]}
+{"name": "set_000259", "sets": 15, "valid": true, "util": 0.7876, "sec": 30.1, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 8.31], ["sparrow", 15, 14.64]]}
+{"name": "set_000260", "sets": 25, "valid": true, "util": 0.7923, "sec": 82.4, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 8.56], ["sparrow", 25, 25.65]]}
+{"name": "set_000261", "sets": 18, "valid": true, "util": 0.7743, "sec": 82.5, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 9.95]]}
+{"name": "set_000264", "sets": 9, "valid": true, "util": 0.7687, "sec": 24.3, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 8.96]]}
+{"name": "set_000265", "sets": 21, "valid": true, "util": 0.767, "sec": 82.4, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 10.32], ["sparrow", 21, 15.43]]}
+{"name": "set_000266", "sets": 17, "valid": true, "util": 0.813, "sec": 46.7, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 31.28]]}
+{"name": "set_000267", "sets": 12, "valid": true, "util": 0.8102, "sec": 25.9, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 10.48]]}
+{"name": "set_000268", "sets": 15, "valid": true, "util": 0.7775, "sec": 82.4, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 8.64], ["sparrow", 15, 52.02]]}
+{"name": "set_000269", "sets": 23, "valid": true, "util": 0.8194, "sec": 64.3, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 8.32], ["sparrow", 21, 8.62], ["sparrow", 22, 10.34], ["sparrow", 23, 48.91]]}
+{"name": "set_000270", "sets": 11, "valid": true, "util": 0.809, "sec": 70.7, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 8.33], ["sparrow", 11, 55.3]]}
+{"name": "set_000271", "sets": 7, "valid": true, "util": 0.7684, "sec": 24.3, "source": "rust", "trace": [["phase12", 6, 8.2], ["sparrow", 7, 8.9]]}
+{"name": "set_000272", "sets": 15, "valid": true, "util": 0.8061, "sec": 65.5, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 8.32], ["sparrow", 15, 50.19]]}
+{"name": "set_000273", "sets": 15, "valid": true, "util": 0.8215, "sec": 44.0, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 28.53]]}
+{"name": "set_000274", "sets": 24, "valid": true, "util": 0.7636, "sec": 82.4, "source": "rust", "trace": [["phase12", 22, 8.2], ["sparrow", 23, 11.77], ["sparrow", 24, 28.42]]}
+{"name": "set_000276", "sets": 18, "valid": true, "util": 0.7876, "sec": 82.5, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 8.41], ["sparrow", 18, 13.68]]}
+{"name": "set_000277", "sets": 21, "valid": true, "util": 0.7931, "sec": 82.5, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 9.12], ["sparrow", 21, 13.99]]}
+{"name": "set_000278", "sets": 18, "valid": true, "util": 0.8184, "sec": 38.6, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 23.11]]}
+{"name": "set_000279", "sets": 19, "valid": true, "util": 0.8017, "sec": 24.0, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 8.57]]}
+{"name": "set_000280", "sets": 12, "valid": true, "util": 0.7977, "sec": 64.6, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 8.3], ["sparrow", 12, 49.15]]}
+{"name": "set_000281", "sets": 13, "valid": true, "util": 0.7896, "sec": 26.4, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 11.02]]}
+{"name": "set_000282", "sets": 27, "valid": true, "util": 0.818, "sec": 63.0, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 8.62], ["sparrow", 26, 11.28], ["sparrow", 27, 47.45]]}
+{"name": "set_000283", "sets": 15, "valid": true, "util": 0.7537, "sec": 82.4, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 8.73]]}
+{"name": "set_000284", "sets": 22, "valid": true, "util": 0.7627, "sec": 82.4, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 8.48], ["sparrow", 22, 11.39]]}
+{"name": "set_000285", "sets": 10, "valid": true, "util": 0.8022, "sec": 56.0, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 40.53]]}
+{"name": "set_000286", "sets": 26, "valid": true, "util": 0.7936, "sec": 82.5, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 8.99], ["sparrow", 26, 13.37]]}
+{"name": "set_000287", "sets": 11, "valid": true, "util": 0.7697, "sec": 24.3, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 8.85]]}
+{"name": "set_000288", "sets": 23, "valid": true, "util": 0.7948, "sec": 82.8, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 8.59], ["sparrow", 23, 13.88]]}
+{"name": "set_000289", "sets": 16, "valid": true, "util": 0.7984, "sec": 39.4, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 8.42], ["sparrow", 16, 23.92]]}
+{"name": "set_000290", "sets": 17, "valid": true, "util": 0.7568, "sec": 82.6, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 26.89]]}
+{"name": "set_000291", "sets": 18, "valid": true, "util": 0.7787, "sec": 82.6, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 8.56]]}
+{"name": "set_000292", "sets": 13, "valid": true, "util": 0.7674, "sec": 82.4, "source": "rust", "trace": [["phase12", 13, 8.2]]}
+{"name": "set_000293", "sets": 12, "valid": true, "util": 0.7548, "sec": 82.5, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 8.98]]}
+{"name": "set_000294", "sets": 8, "valid": true, "util": 0.8021, "sec": 57.3, "source": "rust", "trace": [["phase12", 7, 8.2], ["sparrow", 8, 41.88]]}
+{"name": "set_000295", "sets": 30, "valid": true, "util": 0.8261, "sec": 26.1, "source": "rust", "trace": [["phase12", 30, 8.2]]}
+{"name": "set_000296", "sets": 19, "valid": true, "util": 0.8115, "sec": 46.1, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 9.35], ["sparrow", 19, 30.61]]}
+{"name": "set_000297", "sets": 17, "valid": true, "util": 0.7896, "sec": 82.4, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 8.36], ["sparrow", 17, 64.02]]}
+{"name": "set_000298", "sets": 15, "valid": true, "util": 0.776, "sec": 82.4, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 8.75]]}
+{"name": "set_000299", "sets": 11, "valid": true, "util": 0.8018, "sec": 33.9, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 18.33]]}
+{"name": "set_000300", "sets": 17, "valid": true, "util": 0.7768, "sec": 82.5, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 10.22]]}
+{"name": "set_000302", "sets": 11, "valid": true, "util": 0.7434, "sec": 82.3, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 8.79]]}
+{"name": "set_000303", "sets": 17, "valid": true, "util": 0.7956, "sec": 26.7, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 11.25]]}
+{"name": "set_000304", "sets": 15, "valid": true, "util": 0.7741, "sec": 82.4, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 9.12]]}
+{"name": "set_000305", "sets": 19, "valid": true, "util": 0.7867, "sec": 82.4, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 9.01], ["sparrow", 19, 14.65]]}
+{"name": "set_000306", "sets": 21, "valid": true, "util": 0.7793, "sec": 82.5, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 9.7]]}
+{"name": "set_000307", "sets": 15, "valid": true, "util": 0.8006, "sec": 43.5, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 28.0]]}
+{"name": "set_000308", "sets": 32, "valid": true, "util": 0.7823, "sec": 82.6, "source": "rust", "trace": [["phase12", 30, 8.2], ["sparrow", 31, 10.99], ["sparrow", 32, 40.61]]}
+{"name": "set_000310", "sets": 7, "valid": true, "util": 0.7397, "sec": 23.6, "source": "rust", "trace": [["phase12", 7, 8.2]]}
+{"name": "set_000312", "sets": 18, "valid": true, "util": 0.7912, "sec": 23.7, "source": "rust", "trace": [["phase12", 18, 8.2]]}
+{"name": "set_000313", "sets": 34, "valid": true, "util": 0.8269, "sec": 26.4, "source": "rust", "trace": [["phase12", 33, 8.2], ["sparrow", 34, 10.86]]}
+{"name": "set_000314", "sets": 15, "valid": true, "util": 0.7802, "sec": 82.5, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 8.46]]}
+{"name": "set_000316", "sets": 20, "valid": true, "util": 0.814, "sec": 82.5, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 9.38], ["sparrow", 20, 68.81]]}
+{"name": "set_000317", "sets": 30, "valid": true, "util": 0.7611, "sec": 82.5, "source": "rust", "trace": [["phase12", 27, 8.2], ["sparrow", 28, 9.33], ["sparrow", 29, 11.69], ["sparrow", 30, 50.56]]}
+{"name": "set_000320", "sets": 11, "valid": true, "util": 0.7329, "sec": 82.4, "source": "rust", "trace": [["phase12", 11, 8.2]]}
+{"name": "set_000321", "sets": 11, "valid": true, "util": 0.7937, "sec": 45.5, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 30.04]]}
+{"name": "set_000322", "sets": 11, "valid": true, "util": 0.7865, "sec": 36.4, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 20.95]]}
+{"name": "set_000323", "sets": 14, "valid": true, "util": 0.7793, "sec": 26.7, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 11.24]]}
+{"name": "set_000324", "sets": 17, "valid": true, "util": 0.7967, "sec": 48.9, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 8.64], ["sparrow", 17, 33.52]]}
+{"name": "set_000325", "sets": 19, "valid": true, "util": 0.7993, "sec": 41.4, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 10.82], ["sparrow", 19, 25.94]]}
+{"name": "set_000326", "sets": 33, "valid": true, "util": 0.7635, "sec": 82.5, "source": "rust", "trace": [["phase12", 32, 8.2], ["sparrow", 33, 38.87]]}
+{"name": "set_000327", "sets": 27, "valid": true, "util": 0.8247, "sec": 74.0, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 16.61], ["sparrow", 27, 58.51]]}
+{"name": "set_000329", "sets": 35, "valid": true, "util": 0.8097, "sec": 82.5, "source": "rust", "trace": [["phase12", 31, 8.2], ["sparrow", 32, 8.55], ["sparrow", 33, 9.14], ["sparrow", 34, 10.57], ["sparrow", 35, 18.3]]}
+{"name": "set_000330", "sets": 29, "valid": true, "util": 0.7941, "sec": 82.5, "source": "rust", "trace": [["phase12", 27, 8.2], ["sparrow", 28, 9.24], ["sparrow", 29, 37.14]]}
+{"name": "set_000331", "sets": 26, "valid": true, "util": 0.8055, "sec": 42.6, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 8.5], ["sparrow", 25, 9.85], ["sparrow", 26, 27.07]]}
+{"name": "set_000332", "sets": 14, "valid": true, "util": 0.7841, "sec": 33.5, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 18.12]]}
+{"name": "set_000334", "sets": 14, "valid": true, "util": 0.7788, "sec": 82.4, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 10.47]]}
+{"name": "set_000335", "sets": 31, "valid": true, "util": 0.7895, "sec": 82.5, "source": "rust", "trace": [["phase12", 29, 8.2], ["sparrow", 30, 12.89], ["sparrow", 31, 20.45]]}
+{"name": "set_000336", "sets": 12, "valid": true, "util": 0.7586, "sec": 82.5, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 9.54]]}
+{"name": "set_000337", "sets": 12, "valid": true, "util": 0.7612, "sec": 82.4, "source": "rust", "trace": [["phase12", 12, 8.2]]}
+{"name": "set_000340", "sets": 16, "valid": true, "util": 0.8023, "sec": 43.9, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 9.51], ["sparrow", 16, 28.35]]}
+{"name": "set_000341", "sets": 8, "valid": true, "util": 0.7585, "sec": 24.6, "source": "rust", "trace": [["phase12", 7, 8.2], ["sparrow", 8, 9.2]]}
+{"name": "set_000342", "sets": 19, "valid": true, "util": 0.786, "sec": 82.5, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 8.59], ["sparrow", 19, 24.45]]}
+{"name": "set_000343", "sets": 23, "valid": true, "util": 0.7565, "sec": 82.5, "source": "rust", "trace": [["phase12", 22, 8.2], ["sparrow", 23, 10.63]]}
+{"name": "set_000345", "sets": 23, "valid": true, "util": 0.8068, "sec": 46.5, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 8.74], ["sparrow", 22, 10.79], ["sparrow", 23, 31.02]]}
+{"name": "set_000346", "sets": 15, "valid": true, "util": 0.8096, "sec": 36.0, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 8.43], ["sparrow", 15, 20.55]]}
+{"name": "set_000347", "sets": 35, "valid": true, "util": 0.8165, "sec": 36.8, "source": "rust", "trace": [["phase12", 33, 8.2], ["sparrow", 34, 10.3], ["sparrow", 35, 21.18]]}
+{"name": "set_000348", "sets": 24, "valid": true, "util": 0.7802, "sec": 82.4, "source": "rust", "trace": [["phase12", 22, 8.2], ["sparrow", 23, 9.36], ["sparrow", 24, 15.2]]}
+{"name": "set_000349", "sets": 14, "valid": true, "util": 0.7664, "sec": 82.4, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 10.37]]}
+{"name": "set_000350", "sets": 9, "valid": true, "util": 0.7459, "sec": 82.4, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 8.78]]}
+{"name": "set_000351", "sets": 26, "valid": true, "util": 0.8021, "sec": 82.5, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 8.59], ["sparrow", 25, 9.6], ["sparrow", 26, 20.09]]}
+{"name": "set_000352", "sets": 35, "valid": true, "util": 0.7971, "sec": 82.5, "source": "rust", "trace": [["phase12", 33, 8.2], ["sparrow", 34, 10.43], ["sparrow", 35, 50.7]]}
+{"name": "set_000354", "sets": 11, "valid": true, "util": 0.7578, "sec": 82.4, "source": "rust", "trace": [["phase12", 11, 8.2]]}
+{"name": "set_000355", "sets": 18, "valid": true, "util": 0.7698, "sec": 82.4, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 8.59], ["sparrow", 18, 13.5]]}
+{"name": "set_000356", "sets": 21, "valid": true, "util": 0.8127, "sec": 29.5, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 14.03]]}
+{"name": "set_000357", "sets": 24, "valid": true, "util": 0.7711, "sec": 82.4, "source": "rust", "trace": [["phase12", 22, 8.2], ["sparrow", 23, 8.59], ["sparrow", 24, 10.78]]}
+{"name": "set_000358", "sets": 14, "valid": true, "util": 0.8139, "sec": 43.2, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 8.5], ["sparrow", 14, 27.73]]}
+{"name": "set_000359", "sets": 17, "valid": true, "util": 0.7573, "sec": 82.4, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 10.29]]}
+{"name": "set_000360", "sets": 10, "valid": true, "util": 0.8002, "sec": 29.8, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 14.46]]}
+{"name": "set_000362", "sets": 9, "valid": true, "util": 0.7502, "sec": 82.4, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 8.67]]}
+{"name": "set_000363", "sets": 11, "valid": true, "util": 0.7769, "sec": 25.6, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 10.2]]}
+{"name": "set_000364", "sets": 11, "valid": true, "util": 0.7366, "sec": 82.5, "source": "rust", "trace": [["phase12", 11, 8.2]]}
+{"name": "set_000365", "sets": 21, "valid": true, "util": 0.8222, "sec": 46.6, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 9.15], ["sparrow", 21, 31.19]]}
+{"name": "set_000366", "sets": 12, "valid": true, "util": 0.7509, "sec": 82.4, "source": "rust", "trace": [["phase12", 12, 8.2]]}
+{"name": "set_000367", "sets": 8, "valid": true, "util": 0.7256, "sec": 82.5, "source": "rust", "trace": [["phase12", 8, 8.2]]}
+{"name": "set_000368", "sets": 19, "valid": true, "util": 0.798, "sec": 25.4, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 9.91]]}
+{"name": "set_000370", "sets": 34, "valid": true, "util": 0.7855, "sec": 82.5, "source": "rust", "trace": [["phase12", 31, 8.2], ["sparrow", 32, 8.44], ["sparrow", 33, 9.15], ["sparrow", 34, 16.6]]}
+{"name": "set_000372", "sets": 17, "valid": true, "util": 0.7858, "sec": 82.4, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 8.56], ["sparrow", 17, 36.1]]}
+{"name": "set_000373", "sets": 32, "valid": true, "util": 0.7987, "sec": 82.5, "source": "rust", "trace": [["phase12", 31, 8.2], ["sparrow", 32, 21.53]]}
+{"name": "set_000374", "sets": 16, "valid": true, "util": 0.7244, "sec": 82.4, "source": "rust", "trace": [["phase12", 16, 8.2]]}
+{"name": "set_000375", "sets": 24, "valid": true, "util": 0.7645, "sec": 82.5, "source": "rust", "trace": [["phase12", 23, 8.21], ["sparrow", 24, 9.36]]}
+{"name": "set_000376", "sets": 36, "valid": true, "util": 0.8061, "sec": 82.5, "source": "rust", "trace": [["phase12", 34, 8.2], ["sparrow", 35, 9.72], ["sparrow", 36, 16.48]]}
+{"name": "set_000377", "sets": 10, "valid": true, "util": 0.7454, "sec": 82.4, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 8.32]]}
+{"name": "set_000378", "sets": 20, "valid": true, "util": 0.7744, "sec": 82.5, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 14.46]]}
+{"name": "set_000379", "sets": 6, "valid": true, "util": 0.7014, "sec": 82.4, "source": "rust", "trace": [["phase12", 6, 8.2]]}
+{"name": "set_000380", "sets": 11, "valid": true, "util": 0.7432, "sec": 82.4, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 9.0]]}
+{"name": "set_000381", "sets": 13, "valid": true, "util": 0.7691, "sec": 82.4, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 8.68]]}
+{"name": "set_000383", "sets": 6, "valid": true, "util": 0.7009, "sec": 82.4, "source": "rust", "trace": [["phase12", 6, 8.2]]}
+{"name": "set_000384", "sets": 17, "valid": true, "util": 0.7533, "sec": 82.4, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 9.91]]}
+{"name": "set_000385", "sets": 13, "valid": true, "util": 0.7838, "sec": 33.9, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 18.39]]}
+{"name": "set_000386", "sets": 20, "valid": true, "util": 0.7841, "sec": 82.4, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 8.47], ["sparrow", 20, 11.22]]}
+{"name": "set_000390", "sets": 14, "valid": true, "util": 0.803, "sec": 25.2, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 9.81]]}
+{"name": "set_000391", "sets": 18, "valid": true, "util": 0.8209, "sec": 30.2, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 8.37], ["sparrow", 18, 14.77]]}
+{"name": "set_000392", "sets": 11, "valid": true, "util": 0.7636, "sec": 82.4, "source": "rust", "trace": [["phase12", 11, 8.2]]}
+{"name": "set_000393", "sets": 10, "valid": true, "util": 0.7368, "sec": 82.4, "source": "rust", "trace": [["phase12", 10, 8.2]]}
+{"name": "set_000394", "sets": 27, "valid": true, "util": 0.8113, "sec": 48.9, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 9.28], ["sparrow", 26, 10.68], ["sparrow", 27, 33.42]]}
+{"name": "set_000395", "sets": 31, "valid": true, "util": 0.8062, "sec": 82.5, "source": "rust", "trace": [["phase12", 29, 8.2], ["sparrow", 30, 8.84], ["sparrow", 31, 25.32]]}
+{"name": "set_000397", "sets": 15, "valid": true, "util": 0.7473, "sec": 82.4, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 8.45]]}
+{"name": "set_000398", "sets": 28, "valid": true, "util": 0.7994, "sec": 82.4, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 8.39], ["sparrow", 27, 9.05], ["sparrow", 28, 18.77]]}
+{"name": "set_000399", "sets": 13, "valid": true, "util": 0.8014, "sec": 26.6, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 11.19]]}
+{"name": "set_000400", "sets": 30, "valid": true, "util": 0.8127, "sec": 50.3, "source": "rust", "trace": [["phase12", 29, 8.2], ["sparrow", 30, 34.86]]}
+{"name": "set_000401", "sets": 13, "valid": true, "util": 0.775, "sec": 23.6, "source": "rust", "trace": [["phase12", 13, 8.2]]}
+{"name": "set_000402", "sets": 18, "valid": true, "util": 0.7955, "sec": 24.5, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 9.04]]}
+{"name": "set_000403", "sets": 32, "valid": true, "util": 0.8146, "sec": 33.7, "source": "rust", "trace": [["phase12", 30, 8.2], ["sparrow", 31, 9.48], ["sparrow", 32, 18.37]]}
+{"name": "set_000404", "sets": 36, "valid": true, "util": 0.8271, "sec": 77.7, "source": "rust", "trace": [["phase12", 33, 8.2], ["sparrow", 34, 12.68], ["sparrow", 35, 23.4], ["sparrow", 36, 62.2]]}
+{"name": "set_000405", "sets": 12, "valid": true, "util": 0.7448, "sec": 82.4, "source": "rust", "trace": [["phase12", 12, 8.2]]}
+{"name": "set_000406", "sets": 10, "valid": true, "util": 0.8048, "sec": 56.5, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 8.45], ["sparrow", 10, 41.06]]}
+{"name": "set_000407", "sets": 19, "valid": true, "util": 0.7857, "sec": 82.4, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 15.28]]}
+{"name": "set_000408", "sets": 15, "valid": true, "util": 0.7397, "sec": 82.4, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 9.12]]}
+{"name": "set_000409", "sets": 37, "valid": true, "util": 0.8342, "sec": 23.8, "source": "rust", "trace": [["phase12", 37, 8.2]]}
+{"name": "set_000411", "sets": 15, "valid": true, "util": 0.8131, "sec": 26.6, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 11.2]]}
+{"name": "set_000412", "sets": 20, "valid": true, "util": 0.7925, "sec": 82.4, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 8.35], ["sparrow", 20, 19.67]]}
+{"name": "set_000414", "sets": 24, "valid": true, "util": 0.7701, "sec": 82.5, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 16.42]]}
+{"name": "set_000415", "sets": 10, "valid": true, "util": 0.7924, "sec": 40.2, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 24.71]]}
+{"name": "set_000416", "sets": 25, "valid": true, "util": 0.8167, "sec": 43.7, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 8.71], ["sparrow", 25, 28.22]]}
+{"name": "set_000417", "sets": 18, "valid": true, "util": 0.7952, "sec": 26.4, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 10.93]]}
+{"name": "set_000418", "sets": 21, "valid": true, "util": 0.7848, "sec": 82.5, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 9.61]]}
+{"name": "set_000419", "sets": 14, "valid": true, "util": 0.8103, "sec": 50.1, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 34.77]]}
+{"name": "set_000420", "sets": 10, "valid": true, "util": 0.7491, "sec": 82.4, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 8.7]]}
+{"name": "set_000421", "sets": 29, "valid": true, "util": 0.8265, "sec": 40.5, "source": "rust", "trace": [["phase12", 28, 8.2], ["sparrow", 29, 25.0]]}
+{"name": "set_000422", "sets": 12, "valid": true, "util": 0.7497, "sec": 82.5, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 9.39]]}
+{"name": "set_000424", "sets": 26, "valid": true, "util": 0.7896, "sec": 82.6, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 10.22]]}
+{"name": "set_000425", "sets": 22, "valid": true, "util": 0.8115, "sec": 50.6, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 9.09], ["sparrow", 22, 35.17]]}
+{"name": "set_000426", "sets": 10, "valid": true, "util": 0.7828, "sec": 25.3, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 9.86]]}
+{"name": "set_000427", "sets": 26, "valid": true, "util": 0.8157, "sec": 82.5, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 8.62], ["sparrow", 25, 10.1], ["sparrow", 26, 73.62]]}
+{"name": "set_000428", "sets": 24, "valid": true, "util": 0.827, "sec": 82.4, "source": "rust", "trace": [["phase12", 22, 8.2], ["sparrow", 23, 14.56], ["sparrow", 24, 70.4]]}
+{"name": "set_000429", "sets": 26, "valid": true, "util": 0.8188, "sec": 82.5, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 9.97], ["sparrow", 26, 79.23]]}
+{"name": "set_000431", "sets": 26, "valid": true, "util": 0.7947, "sec": 82.4, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 9.45], ["sparrow", 26, 26.07]]}
+{"name": "set_000432", "sets": 28, "valid": true, "util": 0.7936, "sec": 82.4, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 8.32], ["sparrow", 27, 8.69], ["sparrow", 28, 12.27]]}
+{"name": "set_000435", "sets": 28, "valid": true, "util": 0.759, "sec": 82.5, "source": "rust", "trace": [["phase12", 26, 8.2], ["sparrow", 27, 9.28], ["sparrow", 28, 19.78]]}
+{"name": "set_000436", "sets": 14, "valid": true, "util": 0.7781, "sec": 26.1, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 10.72]]}
+{"name": "set_000437", "sets": 13, "valid": true, "util": 0.7567, "sec": 82.5, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 9.11]]}
+{"name": "set_000438", "sets": 11, "valid": true, "util": 0.7413, "sec": 82.4, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 8.65]]}
+{"name": "set_000439", "sets": 21, "valid": true, "util": 0.8299, "sec": 52.3, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 9.01], ["sparrow", 21, 36.82]]}
+{"name": "set_000441", "sets": 21, "valid": true, "util": 0.7608, "sec": 82.5, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 8.75], ["sparrow", 21, 13.51]]}
+{"name": "set_000442", "sets": 35, "valid": true, "util": 0.8034, "sec": 82.5, "source": "rust", "trace": [["phase12", 32, 8.2], ["sparrow", 33, 8.66], ["sparrow", 34, 12.54], ["sparrow", 35, 81.34]]}
+{"name": "set_000443", "sets": 13, "valid": true, "util": 0.7392, "sec": 82.4, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 8.4]]}
+{"name": "set_000444", "sets": 14, "valid": true, "util": 0.7812, "sec": 66.9, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 9.51], ["sparrow", 14, 51.48]]}
+{"name": "set_000445", "sets": 23, "valid": true, "util": 0.818, "sec": 76.9, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 9.16], ["sparrow", 22, 11.77], ["sparrow", 23, 61.47]]}
+{"name": "set_000446", "sets": 13, "valid": true, "util": 0.7769, "sec": 82.4, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 18.99]]}
+{"name": "set_000448", "sets": 15, "valid": true, "util": 0.7866, "sec": 26.7, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 8.47], ["sparrow", 15, 11.32]]}
+{"name": "set_000449", "sets": 16, "valid": true, "util": 0.7847, "sec": 82.5, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 11.18]]}
+{"name": "set_000450", "sets": 28, "valid": true, "util": 0.77, "sec": 82.4, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 8.92], ["sparrow", 26, 10.98], ["sparrow", 27, 21.74], ["sparrow", 28, 58.77]]}
+{"name": "set_000451", "sets": 18, "valid": true, "util": 0.8105, "sec": 38.0, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 22.49]]}
+{"name": "set_000452", "sets": 20, "valid": true, "util": 0.7747, "sec": 82.3, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 8.99], ["sparrow", 20, 29.94]]}
+{"name": "set_000453", "sets": 17, "valid": true, "util": 0.7962, "sec": 25.5, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 10.05]]}
+{"name": "set_000455", "sets": 10, "valid": true, "util": 0.8054, "sec": 54.1, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 38.67]]}
+{"name": "set_000456", "sets": 14, "valid": true, "util": 0.7876, "sec": 43.9, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 8.37], ["sparrow", 14, 28.5]]}
+{"name": "set_000458", "sets": 18, "valid": true, "util": 0.7917, "sec": 31.1, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 8.62], ["sparrow", 18, 15.59]]}
+{"name": "set_000459", "sets": 13, "valid": true, "util": 0.7946, "sec": 52.5, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 37.02]]}
+{"name": "set_000460", "sets": 18, "valid": true, "util": 0.8077, "sec": 32.2, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 16.75]]}
+{"name": "set_000461", "sets": 13, "valid": true, "util": 0.7735, "sec": 82.5, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 12.27]]}
+{"name": "set_000462", "sets": 19, "valid": true, "util": 0.7762, "sec": 82.4, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 10.44]]}
+{"name": "set_000463", "sets": 11, "valid": true, "util": 0.8236, "sec": 44.0, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 28.44]]}
+{"name": "set_000464", "sets": 20, "valid": true, "util": 0.8, "sec": 41.0, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 9.05], ["sparrow", 20, 25.54]]}
+{"name": "set_000465", "sets": 32, "valid": true, "util": 0.8059, "sec": 82.5, "source": "rust", "trace": [["phase12", 30, 8.2], ["sparrow", 31, 8.67], ["sparrow", 32, 35.25]]}
+{"name": "set_000466", "sets": 10, "valid": true, "util": 0.7936, "sec": 24.1, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 8.73]]}
+{"name": "set_000467", "sets": 16, "valid": true, "util": 0.7677, "sec": 82.4, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 8.57]]}
+{"name": "set_000468", "sets": 24, "valid": true, "util": 0.8237, "sec": 28.8, "source": "rust", "trace": [["phase12", 22, 8.2], ["sparrow", 23, 8.57], ["sparrow", 24, 13.34]]}
+{"name": "set_000471", "sets": 17, "valid": true, "util": 0.7963, "sec": 25.7, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 10.14]]}
+{"name": "set_000474", "sets": 18, "valid": true, "util": 0.7995, "sec": 27.3, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 11.94]]}
+{"name": "set_000475", "sets": 31, "valid": true, "util": 0.7978, "sec": 82.6, "source": "rust", "trace": [["phase12", 27, 8.2], ["sparrow", 28, 8.7], ["sparrow", 29, 9.3], ["sparrow", 30, 10.74], ["sparrow", 31, 24.22]]}
+{"name": "set_000476", "sets": 9, "valid": true, "util": 0.7458, "sec": 82.4, "source": "rust", "trace": [["phase12", 9, 8.2]]}
+{"name": "set_000477", "sets": 15, "valid": true, "util": 0.7994, "sec": 49.6, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 34.04]]}
+{"name": "set_000479", "sets": 27, "valid": true, "util": 0.8004, "sec": 82.4, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 9.3], ["sparrow", 26, 11.46], ["sparrow", 27, 61.74]]}
+{"name": "set_000480", "sets": 8, "valid": true, "util": 0.7713, "sec": 26.9, "source": "rust", "trace": [["phase12", 7, 8.2], ["sparrow", 8, 11.4]]}
+{"name": "set_000481", "sets": 14, "valid": true, "util": 0.7699, "sec": 82.4, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 9.05]]}
+{"name": "set_000482", "sets": 27, "valid": true, "util": 0.7569, "sec": 82.6, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 9.06], ["sparrow", 27, 14.02]]}
+{"name": "set_000483", "sets": 21, "valid": true, "util": 0.7791, "sec": 82.5, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 8.63], ["sparrow", 21, 13.6]]}
+{"name": "set_000484", "sets": 30, "valid": true, "util": 0.8029, "sec": 82.5, "source": "rust", "trace": [["phase12", 28, 8.2], ["sparrow", 29, 8.73], ["sparrow", 30, 10.63]]}
+{"name": "set_000485", "sets": 8, "valid": true, "util": 0.7693, "sec": 24.1, "source": "rust", "trace": [["phase12", 7, 8.2], ["sparrow", 8, 8.64]]}
+{"name": "set_000486", "sets": 19, "valid": true, "util": 0.8002, "sec": 26.9, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 8.45], ["sparrow", 19, 11.47]]}
+{"name": "set_000487", "sets": 12, "valid": true, "util": 0.7324, "sec": 82.6, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 8.89]]}
+{"name": "set_000488", "sets": 20, "valid": true, "util": 0.7725, "sec": 82.6, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 8.93], ["sparrow", 20, 21.69]]}
+{"name": "set_000490", "sets": 29, "valid": true, "util": 0.7897, "sec": 82.6, "source": "rust", "trace": [["phase12", 28, 8.2], ["sparrow", 29, 11.55]]}
+{"name": "set_000491", "sets": 15, "valid": true, "util": 0.7836, "sec": 82.6, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 8.43], ["sparrow", 15, 14.29]]}
+{"name": "set_000492", "sets": 13, "valid": true, "util": 0.7533, "sec": 82.4, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 8.65]]}
+{"name": "set_000494", "sets": 17, "valid": true, "util": 0.807, "sec": 35.9, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 20.39]]}
+{"name": "set_000495", "sets": 12, "valid": true, "util": 0.7779, "sec": 25.8, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 10.36]]}
+{"name": "set_000497", "sets": 19, "valid": true, "util": 0.8053, "sec": 27.9, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 12.32]]}
+{"name": "set_000498", "sets": 13, "valid": true, "util": 0.7854, "sec": 82.4, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 8.79], ["sparrow", 13, 76.89]]}
+{"name": "set_000500", "sets": 10, "valid": true, "util": 0.7777, "sec": 25.1, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 9.62]]}
+{"name": "set_000501", "sets": 31, "valid": true, "util": 0.8072, "sec": 78.4, "source": "rust", "trace": [["phase12", 28, 8.2], ["sparrow", 29, 9.01], ["sparrow", 30, 11.04], ["sparrow", 31, 62.82]]}
+{"name": "set_000502", "sets": 21, "valid": true, "util": 0.8114, "sec": 70.1, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 10.2], ["sparrow", 21, 54.6]]}
+{"name": "set_000503", "sets": 14, "valid": true, "util": 0.7814, "sec": 25.7, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 10.15]]}
+{"name": "set_000505", "sets": 17, "valid": true, "util": 0.7935, "sec": 24.4, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 8.87]]}
+{"name": "set_000506", "sets": 28, "valid": true, "util": 0.8194, "sec": 38.6, "source": "rust", "trace": [["phase12", 26, 8.2], ["sparrow", 27, 9.24], ["sparrow", 28, 23.19]]}
+{"name": "set_000507", "sets": 8, "valid": true, "util": 0.7737, "sec": 24.7, "source": "rust", "trace": [["phase12", 7, 8.2], ["sparrow", 8, 9.26]]}
+{"name": "set_000508", "sets": 13, "valid": true, "util": 0.812, "sec": 39.5, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 8.4], ["sparrow", 13, 24.1]]}
+{"name": "set_000509", "sets": 11, "valid": true, "util": 0.7689, "sec": 25.0, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 9.58]]}
+{"name": "set_000511", "sets": 27, "valid": true, "util": 0.7868, "sec": 82.6, "source": "rust", "trace": [["phase12", 26, 8.21], ["sparrow", 27, 13.24]]}
+{"name": "set_000514", "sets": 20, "valid": true, "util": 0.7692, "sec": 82.4, "source": "rust", "trace": [["phase12", 20, 8.2]]}
+{"name": "set_000515", "sets": 9, "valid": true, "util": 0.7559, "sec": 23.8, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 8.35]]}
+{"name": "set_000516", "sets": 16, "valid": true, "util": 0.7823, "sec": 39.0, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 23.39]]}
+{"name": "set_000517", "sets": 11, "valid": true, "util": 0.8117, "sec": 38.8, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 23.27]]}
+{"name": "set_000518", "sets": 17, "valid": true, "util": 0.7869, "sec": 82.5, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 9.01]]}
+{"name": "set_000519", "sets": 26, "valid": true, "util": 0.8224, "sec": 44.3, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 8.74], ["sparrow", 25, 11.08], ["sparrow", 26, 28.75]]}
+{"name": "set_000520", "sets": 26, "valid": true, "util": 0.7567, "sec": 82.5, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 8.55], ["sparrow", 26, 9.77]]}
+{"name": "set_000521", "sets": 12, "valid": true, "util": 0.8117, "sec": 55.4, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 39.85]]}
+{"name": "set_000522", "sets": 33, "valid": true, "util": 0.7814, "sec": 82.4, "source": "rust", "trace": [["phase12", 31, 8.2], ["sparrow", 32, 8.55], ["sparrow", 33, 12.46]]}
+{"name": "set_000524", "sets": 34, "valid": true, "util": 0.799, "sec": 82.5, "source": "rust", "trace": [["phase12", 33, 8.21], ["sparrow", 34, 18.42]]}
+{"name": "set_000525", "sets": 13, "valid": true, "util": 0.8003, "sec": 59.7, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 8.29], ["sparrow", 13, 44.3]]}
+{"name": "set_000526", "sets": 16, "valid": true, "util": 0.7734, "sec": 82.5, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 10.72]]}
+{"name": "set_000527", "sets": 22, "valid": true, "util": 0.8216, "sec": 44.5, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 9.01], ["sparrow", 22, 29.06]]}
+{"name": "set_000529", "sets": 21, "valid": true, "util": 0.8019, "sec": 33.0, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 17.46]]}
+{"name": "set_000531", "sets": 30, "valid": true, "util": 0.8189, "sec": 70.9, "source": "rust", "trace": [["phase12", 26, 8.2], ["sparrow", 27, 8.57], ["sparrow", 28, 9.11], ["sparrow", 29, 14.46], ["sparrow", 30, 55.46]]}
+{"name": "set_000532", "sets": 21, "valid": true, "util": 0.8082, "sec": 52.4, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 8.59], ["sparrow", 21, 36.96]]}
+{"name": "set_000533", "sets": 29, "valid": true, "util": 0.798, "sec": 85.5, "source": "rust", "trace": [["phase12", 28, 8.2], ["sparrow", 29, 11.04]]}
+{"name": "set_000534", "sets": 12, "valid": true, "util": 0.7296, "sec": 85.4, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 8.54]]}
+{"name": "set_000537", "sets": 8, "valid": true, "util": 0.8011, "sec": 26.3, "source": "rust", "trace": [["phase12", 7, 8.2], ["sparrow", 8, 10.86]]}
+{"name": "set_000538", "sets": 7, "valid": true, "util": 0.7518, "sec": 23.7, "source": "rust", "trace": [["phase12", 6, 8.2], ["sparrow", 7, 8.33]]}
+{"name": "set_000539", "sets": 22, "valid": true, "util": 0.7723, "sec": 82.5, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 9.76]]}
+{"name": "set_000540", "sets": 12, "valid": true, "util": 0.781, "sec": 30.2, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 14.78]]}
+{"name": "set_000541", "sets": 29, "valid": true, "util": 0.7986, "sec": 82.5, "source": "rust", "trace": [["phase12", 28, 8.2], ["sparrow", 29, 12.68]]}
+{"name": "set_000542", "sets": 7, "valid": true, "util": 0.7195, "sec": 82.4, "source": "rust", "trace": [["phase12", 7, 8.2]]}
+{"name": "set_000543", "sets": 27, "valid": true, "util": 0.7654, "sec": 82.4, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 8.7], ["sparrow", 27, 62.79]]}
+{"name": "set_000545", "sets": 15, "valid": true, "util": 0.7684, "sec": 82.4, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 8.34], ["sparrow", 15, 9.08]]}
+{"name": "set_000548", "sets": 9, "valid": true, "util": 0.7475, "sec": 82.4, "source": "rust", "trace": [["phase12", 9, 8.2]]}
+{"name": "set_000549", "sets": 9, "valid": true, "util": 0.756, "sec": 24.5, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 9.0]]}
+{"name": "set_000550", "sets": 9, "valid": true, "util": 0.7208, "sec": 82.4, "source": "rust", "trace": [["phase12", 9, 8.2]]}
+{"name": "set_000551", "sets": 22, "valid": true, "util": 0.8166, "sec": 30.8, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 15.36]]}
+{"name": "set_000553", "sets": 12, "valid": true, "util": 0.7593, "sec": 82.5, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 8.96]]}
+{"name": "set_000554", "sets": 19, "valid": true, "util": 0.7985, "sec": 45.2, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 8.8], ["sparrow", 19, 29.73]]}
+{"name": "set_000555", "sets": 18, "valid": true, "util": 0.7621, "sec": 82.5, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 10.9]]}
+{"name": "set_000556", "sets": 18, "valid": true, "util": 0.8202, "sec": 41.5, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 8.54], ["sparrow", 18, 26.03]]}
+{"name": "set_000557", "sets": 14, "valid": true, "util": 0.769, "sec": 82.6, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 11.66]]}
+{"name": "set_000559", "sets": 11, "valid": true, "util": 0.8123, "sec": 34.7, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 19.17]]}
+{"name": "set_000560", "sets": 11, "valid": true, "util": 0.8082, "sec": 82.5, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 8.51], ["sparrow", 11, 75.62]]}
+{"name": "set_000561", "sets": 9, "valid": true, "util": 0.7465, "sec": 82.4, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 8.35]]}
+{"name": "set_000562", "sets": 27, "valid": true, "util": 0.7978, "sec": 82.5, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 9.0], ["sparrow", 27, 13.45]]}
+{"name": "set_000563", "sets": 5, "valid": true, "util": 0.7501, "sec": 24.2, "source": "rust", "trace": [["phase12", 4, 8.2], ["sparrow", 5, 8.79]]}
+{"name": "set_000565", "sets": 16, "valid": true, "util": 0.7698, "sec": 82.5, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 9.42]]}
+{"name": "set_000566", "sets": 16, "valid": true, "util": 0.8119, "sec": 37.2, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 8.44], ["sparrow", 16, 21.75]]}
+{"name": "set_000567", "sets": 27, "valid": true, "util": 0.7881, "sec": 82.5, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 9.65], ["sparrow", 27, 23.66]]}
+{"name": "set_000568", "sets": 31, "valid": true, "util": 0.8268, "sec": 66.7, "source": "rust", "trace": [["phase12", 28, 8.2], ["sparrow", 29, 8.73], ["sparrow", 30, 11.65], ["sparrow", 31, 51.27]]}
+{"name": "set_000569", "sets": 9, "valid": true, "util": 0.7957, "sec": 51.6, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 36.13]]}
+{"name": "set_000570", "sets": 8, "valid": true, "util": 0.7417, "sec": 82.4, "source": "rust", "trace": [["phase12", 7, 8.2], ["sparrow", 8, 8.37]]}
+{"name": "set_000571", "sets": 25, "valid": true, "util": 0.8202, "sec": 50.3, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 9.57], ["sparrow", 25, 34.74]]}
+{"name": "set_000572", "sets": 24, "valid": true, "util": 0.783, "sec": 82.6, "source": "rust", "trace": [["phase12", 22, 8.2], ["sparrow", 23, 9.83], ["sparrow", 24, 18.57]]}
+{"name": "set_000573", "sets": 34, "valid": true, "util": 0.8029, "sec": 82.5, "source": "rust", "trace": [["phase12", 32, 8.2], ["sparrow", 33, 9.83], ["sparrow", 34, 18.36]]}
+{"name": "set_000574", "sets": 15, "valid": true, "util": 0.8159, "sec": 51.6, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 36.2]]}
+{"name": "set_000575", "sets": 29, "valid": true, "util": 0.7923, "sec": 82.4, "source": "rust", "trace": [["phase12", 26, 8.2], ["sparrow", 27, 9.29], ["sparrow", 28, 12.17], ["sparrow", 29, 23.93]]}
+{"name": "set_000576", "sets": 15, "valid": true, "util": 0.7999, "sec": 47.4, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 8.57], ["sparrow", 15, 32.02]]}
+{"name": "set_000577", "sets": 10, "valid": true, "util": 0.7277, "sec": 82.4, "source": "rust", "trace": [["phase12", 10, 8.2]]}
+{"name": "set_000579", "sets": 23, "valid": true, "util": 0.7615, "sec": 82.5, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 8.54], ["sparrow", 23, 13.17]]}
+{"name": "set_000580", "sets": 10, "valid": true, "util": 0.7683, "sec": 26.7, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 11.23]]}
+{"name": "set_000581", "sets": 16, "valid": true, "util": 0.8032, "sec": 59.5, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 8.59], ["sparrow", 16, 44.12]]}
+{"name": "set_000582", "sets": 13, "valid": true, "util": 0.7676, "sec": 82.4, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 9.49]]}
+{"name": "set_000583", "sets": 8, "valid": true, "util": 0.7346, "sec": 82.4, "source": "rust", "trace": [["phase12", 7, 8.2], ["sparrow", 8, 8.47]]}
+{"name": "set_000584", "sets": 26, "valid": true, "util": 0.7751, "sec": 82.6, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 36.6]]}
+{"name": "set_000585", "sets": 10, "valid": true, "util": 0.7647, "sec": 24.4, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 8.99]]}
+{"name": "set_000586", "sets": 15, "valid": true, "util": 0.7712, "sec": 82.4, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 8.8]]}
+{"name": "set_000587", "sets": 25, "valid": true, "util": 0.7819, "sec": 82.4, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 8.98], ["sparrow", 25, 12.25]]}
+{"name": "set_000591", "sets": 19, "valid": true, "util": 0.7803, "sec": 82.5, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 8.8], ["sparrow", 19, 14.53]]}
+{"name": "set_000592", "sets": 25, "valid": true, "util": 0.802, "sec": 26.1, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 8.64], ["sparrow", 25, 10.61]]}
+{"name": "set_000593", "sets": 12, "valid": true, "util": 0.7939, "sec": 25.5, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 10.05]]}
+{"name": "set_000594", "sets": 15, "valid": true, "util": 0.7679, "sec": 82.5, "source": "rust", "trace": [["phase12", 15, 8.2]]}
+{"name": "set_000595", "sets": 13, "valid": true, "util": 0.7743, "sec": 82.5, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 8.87]]}
+{"name": "set_000596", "sets": 14, "valid": true, "util": 0.7471, "sec": 82.4, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 8.84]]}
+{"name": "set_000597", "sets": 16, "valid": true, "util": 0.8053, "sec": 46.9, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 8.75], ["sparrow", 16, 31.44]]}
+{"name": "set_000598", "sets": 6, "valid": true, "util": 0.7347, "sec": 23.7, "source": "rust", "trace": [["phase12", 6, 8.2]]}
+{"name": "set_000599", "sets": 15, "valid": true, "util": 0.8192, "sec": 42.7, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 27.18]]}
+{"name": "set_000600", "sets": 29, "valid": true, "util": 0.7817, "sec": 82.4, "source": "rust", "trace": [["phase12", 28, 8.2], ["sparrow", 29, 9.29]]}
+{"name": "set_000601", "sets": 20, "valid": true, "util": 0.796, "sec": 32.0, "source": "rust", "trace": [["phase12", 19, 8.21], ["sparrow", 20, 16.51]]}
+{"name": "set_000602", "sets": 16, "valid": true, "util": 0.7742, "sec": 82.4, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 9.52]]}
+{"name": "set_000603", "sets": 25, "valid": true, "util": 0.8009, "sec": 67.7, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 52.2]]}
+{"name": "set_000604", "sets": 18, "valid": true, "util": 0.7595, "sec": 82.5, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 8.87]]}
+{"name": "set_000605", "sets": 18, "valid": true, "util": 0.7862, "sec": 82.4, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 10.61]]}
+{"name": "set_000607", "sets": 14, "valid": true, "util": 0.7937, "sec": 38.8, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 8.39], ["sparrow", 14, 23.3]]}
+{"name": "set_000608", "sets": 16, "valid": true, "util": 0.7844, "sec": 82.4, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 16.24]]}
+{"name": "set_000609", "sets": 22, "valid": true, "util": 0.7834, "sec": 82.5, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 8.52], ["sparrow", 22, 10.36]]}
+{"name": "set_000610", "sets": 24, "valid": true, "util": 0.8209, "sec": 29.4, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 13.81]]}
+{"name": "set_000611", "sets": 19, "valid": true, "util": 0.783, "sec": 82.5, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 8.78]]}
+{"name": "set_000612", "sets": 9, "valid": true, "util": 0.7539, "sec": 24.5, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 9.06]]}
+{"name": "set_000613", "sets": 14, "valid": true, "util": 0.7696, "sec": 82.5, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 9.52]]}
+{"name": "set_000614", "sets": 21, "valid": true, "util": 0.7967, "sec": 32.3, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 9.93], ["sparrow", 21, 16.76]]}
+{"name": "set_000615", "sets": 9, "valid": true, "util": 0.7453, "sec": 82.4, "source": "rust", "trace": [["phase12", 9, 8.2]]}
+{"name": "set_000616", "sets": 17, "valid": true, "util": 0.784, "sec": 82.4, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 9.33], ["sparrow", 17, 37.56]]}
+{"name": "set_000617", "sets": 29, "valid": true, "util": 0.7966, "sec": 82.5, "source": "rust", "trace": [["phase12", 26, 8.2], ["sparrow", 27, 9.07], ["sparrow", 28, 15.2], ["sparrow", 29, 36.99]]}
+{"name": "set_000619", "sets": 13, "valid": true, "util": 0.7418, "sec": 82.4, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 8.98]]}
+{"name": "set_000620", "sets": 16, "valid": true, "util": 0.7919, "sec": 24.5, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 8.99]]}
+{"name": "set_000623", "sets": 14, "valid": true, "util": 0.7946, "sec": 32.8, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 8.34], ["sparrow", 14, 17.42]]}
+{"name": "set_000624", "sets": 28, "valid": true, "util": 0.7932, "sec": 82.5, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 8.64], ["sparrow", 27, 9.47], ["sparrow", 28, 15.16]]}
+{"name": "set_000625", "sets": 22, "valid": true, "util": 0.7856, "sec": 82.5, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 8.9], ["sparrow", 22, 27.47]]}
+{"name": "set_000626", "sets": 28, "valid": true, "util": 0.7867, "sec": 82.5, "source": "rust", "trace": [["phase12", 26, 8.2], ["sparrow", 27, 10.12], ["sparrow", 28, 20.44]]}
+{"name": "set_000627", "sets": 32, "valid": true, "util": 0.8238, "sec": 82.6, "source": "rust", "trace": [["phase12", 29, 8.2], ["sparrow", 30, 9.16], ["sparrow", 31, 12.01], ["sparrow", 32, 75.95]]}
+{"name": "set_000628", "sets": 10, "valid": true, "util": 0.7418, "sec": 82.5, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 8.55]]}
+{"name": "set_000629", "sets": 13, "valid": true, "util": 0.753, "sec": 82.5, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 9.02]]}
+{"name": "set_000630", "sets": 16, "valid": true, "util": 0.8208, "sec": 48.5, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 8.57], ["sparrow", 16, 32.99]]}
+{"name": "set_000631", "sets": 8, "valid": true, "util": 0.755, "sec": 23.7, "source": "rust", "trace": [["phase12", 8, 8.2]]}
+{"name": "set_000632", "sets": 34, "valid": true, "util": 0.8007, "sec": 82.6, "source": "rust", "trace": [["phase12", 33, 8.2], ["sparrow", 34, 11.78]]}
+{"name": "set_000633", "sets": 15, "valid": true, "util": 0.7752, "sec": 82.5, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 8.83]]}
+{"name": "set_000635", "sets": 23, "valid": true, "util": 0.7989, "sec": 82.5, "source": "rust", "trace": [["phase12", 22, 8.2], ["sparrow", 23, 10.17]]}
+{"name": "set_000637", "sets": 11, "valid": true, "util": 0.8147, "sec": 82.5, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 68.22]]}
+{"name": "set_000638", "sets": 17, "valid": true, "util": 0.7717, "sec": 82.5, "source": "rust", "trace": [["phase12", 17, 8.2]]}
+{"name": "set_000639", "sets": 15, "valid": true, "util": 0.7753, "sec": 82.5, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 8.71]]}
+{"name": "set_000642", "sets": 16, "valid": true, "util": 0.7925, "sec": 24.4, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 8.89]]}
+{"name": "set_000643", "sets": 34, "valid": true, "util": 0.8205, "sec": 82.6, "source": "rust", "trace": [["phase12", 30, 8.2], ["sparrow", 31, 9.11], ["sparrow", 32, 10.28], ["sparrow", 33, 16.01], ["sparrow", 34, 76.72]]}
+{"name": "set_000644", "sets": 35, "valid": true, "util": 0.7997, "sec": 82.5, "source": "rust", "trace": [["phase12", 32, 8.2], ["sparrow", 33, 8.65], ["sparrow", 34, 10.01], ["sparrow", 35, 32.88]]}
+{"name": "set_000645", "sets": 25, "valid": true, "util": 0.8323, "sec": 41.9, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 9.56], ["sparrow", 25, 26.38]]}
+{"name": "set_000647", "sets": 29, "valid": true, "util": 0.7736, "sec": 82.5, "source": "rust", "trace": [["phase12", 27, 8.2], ["sparrow", 28, 9.21], ["sparrow", 29, 25.26]]}
+{"name": "set_000649", "sets": 21, "valid": true, "util": 0.7947, "sec": 82.5, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 10.28]]}
+{"name": "set_000650", "sets": 15, "valid": true, "util": 0.7949, "sec": 28.2, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 12.73]]}
+{"name": "set_000651", "sets": 21, "valid": true, "util": 0.8305, "sec": 25.0, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 9.46]]}
+{"name": "set_000652", "sets": 37, "valid": true, "util": 0.833, "sec": 32.0, "source": "rust", "trace": [["phase12", 36, 8.2], ["sparrow", 37, 16.59]]}
+{"name": "set_000653", "sets": 9, "valid": true, "util": 0.7916, "sec": 25.5, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 9.94]]}
+{"name": "set_000654", "sets": 14, "valid": true, "util": 0.8, "sec": 28.1, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 12.61]]}
+{"name": "set_000655", "sets": 17, "valid": true, "util": 0.7883, "sec": 35.5, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 19.86]]}
+{"name": "set_000656", "sets": 15, "valid": true, "util": 0.8003, "sec": 27.8, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 12.29]]}
+{"name": "set_000658", "sets": 21, "valid": true, "util": 0.7948, "sec": 48.4, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 8.61], ["sparrow", 21, 32.89]]}
+{"name": "set_000659", "sets": 5, "valid": true, "util": 0.6798, "sec": 82.4, "source": "rust", "trace": [["phase12", 5, 8.2]]}
+{"name": "set_000660", "sets": 12, "valid": true, "util": 0.7738, "sec": 25.6, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 10.07]]}
+{"name": "set_000661", "sets": 11, "valid": true, "util": 0.753, "sec": 82.5, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 9.1]]}
+{"name": "set_000662", "sets": 29, "valid": true, "util": 0.8058, "sec": 32.1, "source": "rust", "trace": [["phase12", 28, 8.21], ["sparrow", 29, 16.55]]}
+{"name": "set_000663", "sets": 19, "valid": true, "util": 0.8126, "sec": 82.4, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 9.01], ["sparrow", 19, 77.76]]}
+{"name": "set_000664", "sets": 13, "valid": true, "util": 0.7961, "sec": 32.4, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 16.9]]}
+{"name": "set_000665", "sets": 20, "valid": true, "util": 0.7954, "sec": 41.7, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 8.87], ["sparrow", 20, 26.26]]}
+{"name": "set_000666", "sets": 11, "valid": true, "util": 0.7787, "sec": 25.6, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 10.03]]}
+{"name": "set_000667", "sets": 35, "valid": true, "util": 0.8277, "sec": 62.6, "source": "rust", "trace": [["phase12", 32, 8.2], ["sparrow", 33, 10.2], ["sparrow", 34, 16.71], ["sparrow", 35, 47.09]]}
+{"name": "set_000668", "sets": 19, "valid": true, "util": 0.8108, "sec": 36.3, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 8.35], ["sparrow", 19, 20.83]]}
+{"name": "set_000669", "sets": 8, "valid": true, "util": 0.8176, "sec": 45.2, "source": "rust", "trace": [["phase12", 7, 8.2], ["sparrow", 8, 29.78]]}
+{"name": "set_000670", "sets": 12, "valid": true, "util": 0.8105, "sec": 24.3, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 8.89]]}
+{"name": "set_000671", "sets": 22, "valid": true, "util": 0.7584, "sec": 82.4, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 8.45], ["sparrow", 22, 13.54]]}
+{"name": "set_000672", "sets": 23, "valid": true, "util": 0.8035, "sec": 25.3, "source": "rust", "trace": [["phase12", 22, 8.2], ["sparrow", 23, 9.88]]}
+{"name": "set_000673", "sets": 8, "valid": true, "util": 0.725, "sec": 82.5, "source": "rust", "trace": [["phase12", 8, 8.2]]}
+{"name": "set_000675", "sets": 24, "valid": true, "util": 0.7932, "sec": 82.5, "source": "rust", "trace": [["phase12", 22, 8.2], ["sparrow", 23, 8.8], ["sparrow", 24, 19.55]]}
+{"name": "set_000676", "sets": 19, "valid": true, "util": 0.8156, "sec": 34.1, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 8.38], ["sparrow", 19, 18.62]]}
+{"name": "set_000677", "sets": 32, "valid": true, "util": 0.8107, "sec": 36.9, "source": "rust", "trace": [["phase12", 31, 8.21], ["sparrow", 32, 21.26]]}
+{"name": "set_000679", "sets": 8, "valid": true, "util": 0.757, "sec": 23.6, "source": "rust", "trace": [["phase12", 8, 8.2]]}
+{"name": "set_000680", "sets": 15, "valid": true, "util": 0.8185, "sec": 30.8, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 15.35]]}
+{"name": "set_000681", "sets": 27, "valid": true, "util": 0.8159, "sec": 66.9, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 12.45], ["sparrow", 27, 51.44]]}
+{"name": "set_000682", "sets": 11, "valid": true, "util": 0.7433, "sec": 82.4, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 8.31]]}
+{"name": "set_000684", "sets": 7, "valid": true, "util": 0.7563, "sec": 24.2, "source": "rust", "trace": [["phase12", 6, 8.2], ["sparrow", 7, 8.84]]}
+{"name": "set_000687", "sets": 21, "valid": true, "util": 0.8279, "sec": 82.5, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 11.89], ["sparrow", 21, 75.63]]}
+{"name": "set_000688", "sets": 27, "valid": true, "util": 0.8059, "sec": 34.7, "source": "rust", "trace": [["phase12", 26, 8.2], ["sparrow", 27, 19.24]]}
+{"name": "set_000690", "sets": 13, "valid": true, "util": 0.7841, "sec": 24.1, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 8.59]]}
+{"name": "set_000691", "sets": 18, "valid": true, "util": 0.8143, "sec": 31.2, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 15.77]]}
+{"name": "set_000692", "sets": 13, "valid": true, "util": 0.7771, "sec": 82.4, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 10.13]]}
+{"name": "set_000694", "sets": 14, "valid": true, "util": 0.7547, "sec": 82.5, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 8.5]]}
+{"name": "set_000695", "sets": 13, "valid": true, "util": 0.7872, "sec": 26.6, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 11.13]]}
+{"name": "set_000696", "sets": 24, "valid": true, "util": 0.8103, "sec": 61.1, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 8.35], ["sparrow", 23, 9.46], ["sparrow", 24, 45.62]]}
+{"name": "set_000697", "sets": 10, "valid": true, "util": 0.7622, "sec": 23.6, "source": "rust", "trace": [["phase12", 10, 8.2]]}
+{"name": "set_000698", "sets": 16, "valid": true, "util": 0.798, "sec": 25.5, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 9.98]]}
+{"name": "set_000699", "sets": 15, "valid": true, "util": 0.7607, "sec": 82.5, "source": "rust", "trace": [["phase12", 15, 8.2]]}
+{"name": "set_000700", "sets": 27, "valid": true, "util": 0.7719, "sec": 82.5, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 8.63], ["sparrow", 27, 16.12]]}
+{"name": "set_000701", "sets": 16, "valid": true, "util": 0.7641, "sec": 82.4, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 8.69]]}
+{"name": "set_000703", "sets": 18, "valid": true, "util": 0.8088, "sec": 24.9, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 9.34]]}
+{"name": "set_000704", "sets": 28, "valid": true, "util": 0.8026, "sec": 82.6, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 8.44], ["sparrow", 27, 9.3], ["sparrow", 28, 20.77]]}
+{"name": "set_000705", "sets": 20, "valid": true, "util": 0.7822, "sec": 82.5, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 8.49], ["sparrow", 20, 15.6]]}
+{"name": "set_000706", "sets": 9, "valid": true, "util": 0.7222, "sec": 82.4, "source": "rust", "trace": [["phase12", 9, 8.2]]}
+{"name": "set_000708", "sets": 10, "valid": true, "util": 0.8049, "sec": 57.7, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 42.27]]}
+{"name": "set_000710", "sets": 23, "valid": true, "util": 0.788, "sec": 82.5, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 8.95], ["sparrow", 23, 16.12]]}
+{"name": "set_000711", "sets": 27, "valid": true, "util": 0.8101, "sec": 34.2, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 9.48], ["sparrow", 27, 18.61]]}
+{"name": "set_000712", "sets": 16, "valid": true, "util": 0.7697, "sec": 82.5, "source": "rust", "trace": [["phase12", 16, 8.2]]}
+{"name": "set_000715", "sets": 14, "valid": true, "util": 0.8114, "sec": 82.5, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 69.52]]}
+{"name": "set_000716", "sets": 29, "valid": true, "util": 0.8205, "sec": 63.7, "source": "rust", "trace": [["phase12", 26, 8.2], ["sparrow", 27, 8.96], ["sparrow", 28, 12.95], ["sparrow", 29, 48.21]]}
+{"name": "set_000717", "sets": 24, "valid": true, "util": 0.8004, "sec": 29.7, "source": "rust", "trace": [["phase12", 22, 8.2], ["sparrow", 23, 8.8], ["sparrow", 24, 14.27]]}
+{"name": "set_000718", "sets": 12, "valid": true, "util": 0.7685, "sec": 82.4, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 10.06]]}
+{"name": "set_000719", "sets": 25, "valid": true, "util": 0.7649, "sec": 82.5, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 12.23], ["sparrow", 25, 21.53]]}
+{"name": "set_000720", "sets": 9, "valid": true, "util": 0.7652, "sec": 24.4, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 8.91]]}
+{"name": "set_000722", "sets": 21, "valid": true, "util": 0.7871, "sec": 82.4, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 8.63], ["sparrow", 21, 11.28]]}
+{"name": "set_000723", "sets": 12, "valid": true, "util": 0.7987, "sec": 35.8, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 20.36]]}
+{"name": "set_000725", "sets": 31, "valid": true, "util": 0.7837, "sec": 82.5, "source": "rust", "trace": [["phase12", 29, 8.2], ["sparrow", 30, 9.99], ["sparrow", 31, 73.0]]}
+{"name": "set_000726", "sets": 18, "valid": true, "util": 0.7824, "sec": 82.5, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 15.22]]}
+{"name": "set_000727", "sets": 15, "valid": true, "util": 0.8217, "sec": 40.1, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 24.61]]}
+{"name": "set_000728", "sets": 14, "valid": true, "util": 0.8037, "sec": 31.2, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 8.52], ["sparrow", 14, 15.81]]}
+{"name": "set_000730", "sets": 28, "valid": true, "util": 0.8028, "sec": 82.5, "source": "rust", "trace": [["phase12", 26, 8.2], ["sparrow", 27, 11.46], ["sparrow", 28, 27.81]]}
+{"name": "set_000731", "sets": 13, "valid": true, "util": 0.8066, "sec": 44.8, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 8.66], ["sparrow", 13, 29.35]]}
+{"name": "set_000732", "sets": 19, "valid": true, "util": 0.792, "sec": 82.6, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 41.66]]}
+{"name": "set_000733", "sets": 14, "valid": true, "util": 0.8186, "sec": 47.3, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 31.74]]}
+{"name": "set_000736", "sets": 24, "valid": true, "util": 0.7892, "sec": 82.6, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 8.46], ["sparrow", 23, 11.07], ["sparrow", 24, 32.48]]}
+{"name": "set_000737", "sets": 20, "valid": true, "util": 0.7658, "sec": 82.6, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 8.74], ["sparrow", 20, 11.33]]}
+{"name": "set_000738", "sets": 18, "valid": true, "util": 0.7808, "sec": 82.6, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 8.52], ["sparrow", 18, 11.3]]}
+{"name": "set_000739", "sets": 11, "valid": true, "util": 0.7632, "sec": 82.5, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 8.5]]}
+{"name": "set_000740", "sets": 26, "valid": true, "util": 0.8136, "sec": 37.8, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 9.06], ["sparrow", 26, 22.16]]}
+{"name": "set_000741", "sets": 12, "valid": true, "util": 0.7766, "sec": 24.3, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 8.79]]}
+{"name": "set_000743", "sets": 24, "valid": true, "util": 0.7894, "sec": 82.5, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 8.41], ["sparrow", 23, 9.0], ["sparrow", 24, 20.59]]}
+{"name": "set_000747", "sets": 13, "valid": true, "util": 0.8086, "sec": 42.9, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 27.33]]}
+{"name": "set_000748", "sets": 16, "valid": true, "util": 0.7664, "sec": 82.6, "source": "rust", "trace": [["phase12", 15, 8.21], ["sparrow", 16, 9.68]]}
+{"name": "set_000749", "sets": 34, "valid": true, "util": 0.7963, "sec": 82.7, "source": "rust", "trace": [["phase12", 33, 8.2], ["sparrow", 34, 9.31]]}
+{"name": "set_000750", "sets": 8, "valid": true, "util": 0.7265, "sec": 82.5, "source": "rust", "trace": [["phase12", 8, 8.2]]}
+{"name": "set_000752", "sets": 32, "valid": true, "util": 0.7903, "sec": 82.4, "source": "rust", "trace": [["phase12", 30, 8.2], ["sparrow", 31, 11.91], ["sparrow", 32, 37.52]]}
+{"name": "set_000754", "sets": 7, "valid": true, "util": 0.7261, "sec": 82.5, "source": "rust", "trace": [["phase12", 6, 8.2], ["sparrow", 7, 8.37]]}
+{"name": "set_000756", "sets": 14, "valid": true, "util": 0.7808, "sec": 24.0, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 8.56]]}
+{"name": "set_000757", "sets": 17, "valid": true, "util": 0.7831, "sec": 82.4, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 8.41], ["sparrow", 17, 11.67]]}
+{"name": "set_000758", "sets": 12, "valid": true, "util": 0.7925, "sec": 34.9, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 8.43], ["sparrow", 12, 19.49]]}
+{"name": "set_000759", "sets": 7, "valid": true, "util": 0.7484, "sec": 23.8, "source": "rust", "trace": [["phase12", 6, 8.2], ["sparrow", 7, 8.4]]}
+{"name": "set_000760", "sets": 25, "valid": true, "util": 0.7619, "sec": 82.4, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 8.44], ["sparrow", 25, 17.45]]}
+{"name": "set_000761", "sets": 17, "valid": true, "util": 0.8032, "sec": 25.4, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 10.05]]}
+{"name": "set_000762", "sets": 15, "valid": true, "util": 0.7501, "sec": 82.5, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 8.72]]}
+{"name": "set_000763", "sets": 22, "valid": true, "util": 0.8079, "sec": 55.9, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 9.43], ["sparrow", 22, 40.51]]}
+{"name": "set_000764", "sets": 24, "valid": true, "util": 0.8189, "sec": 23.6, "source": "rust", "trace": [["phase12", 24, 8.2]]}
+{"name": "set_000765", "sets": 26, "valid": true, "util": 0.794, "sec": 82.5, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 15.01]]}
+{"name": "set_000766", "sets": 14, "valid": true, "util": 0.7961, "sec": 40.7, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 8.52], ["sparrow", 14, 25.32]]}
+{"name": "set_000767", "sets": 32, "valid": true, "util": 0.7904, "sec": 82.5, "source": "rust", "trace": [["phase12", 31, 8.2], ["sparrow", 32, 9.23]]}
+{"name": "set_000768", "sets": 15, "valid": true, "util": 0.7781, "sec": 82.5, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 8.99], ["sparrow", 15, 40.69]]}
+{"name": "set_000770", "sets": 19, "valid": true, "util": 0.7998, "sec": 39.2, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 9.61], ["sparrow", 19, 23.74]]}
+{"name": "set_000771", "sets": 16, "valid": true, "util": 0.7985, "sec": 82.5, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 68.04]]}
+{"name": "set_000772", "sets": 26, "valid": true, "util": 0.8012, "sec": 28.8, "source": "rust", "trace": [["phase12", 24, 8.21], ["sparrow", 25, 9.28], ["sparrow", 26, 13.34]]}
+{"name": "set_000773", "sets": 13, "valid": true, "util": 0.7588, "sec": 82.4, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 8.56]]}
+{"name": "set_000774", "sets": 22, "valid": true, "util": 0.7731, "sec": 82.5, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 31.79]]}
+{"name": "set_000777", "sets": 10, "valid": true, "util": 0.7671, "sec": 24.9, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 9.45]]}
+{"name": "set_000779", "sets": 11, "valid": true, "util": 0.7525, "sec": 82.4, "source": "rust", "trace": [["phase12", 11, 8.2]]}
+{"name": "set_000780", "sets": 14, "valid": true, "util": 0.7923, "sec": 25.6, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 10.17]]}
+{"name": "set_000781", "sets": 25, "valid": true, "util": 0.8184, "sec": 82.6, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 71.96]]}
+{"name": "set_000782", "sets": 29, "valid": true, "util": 0.8149, "sec": 31.0, "source": "rust", "trace": [["phase12", 27, 8.2], ["sparrow", 28, 9.08], ["sparrow", 29, 15.53]]}
+{"name": "set_000784", "sets": 11, "valid": true, "util": 0.7536, "sec": 82.4, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 8.63]]}
+{"name": "set_000785", "sets": 12, "valid": true, "util": 0.8097, "sec": 55.4, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 39.97]]}
+{"name": "set_000786", "sets": 25, "valid": true, "util": 0.8092, "sec": 28.9, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 13.42]]}
+{"name": "set_000787", "sets": 17, "valid": true, "util": 0.8238, "sec": 61.2, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 8.9], ["sparrow", 17, 45.78]]}
+{"name": "set_000788", "sets": 14, "valid": true, "util": 0.7862, "sec": 30.8, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 15.31]]}
+{"name": "set_000789", "sets": 23, "valid": true, "util": 0.8036, "sec": 26.5, "source": "rust", "trace": [["phase12", 22, 8.2], ["sparrow", 23, 11.08]]}
+{"name": "set_000791", "sets": 7, "valid": true, "util": 0.807, "sec": 82.4, "source": "rust", "trace": [["phase12", 6, 8.2], ["sparrow", 7, 77.08]]}
+{"name": "set_000792", "sets": 28, "valid": true, "util": 0.7936, "sec": 82.5, "source": "rust", "trace": [["phase12", 27, 8.2], ["sparrow", 28, 10.27]]}
+{"name": "set_000793", "sets": 9, "valid": true, "util": 0.7793, "sec": 27.9, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 12.46]]}
+{"name": "set_000794", "sets": 13, "valid": true, "util": 0.7619, "sec": 82.5, "source": "rust", "trace": [["phase12", 13, 8.2]]}
+{"name": "set_000795", "sets": 12, "valid": true, "util": 0.7808, "sec": 27.2, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 11.79]]}
+{"name": "set_000797", "sets": 30, "valid": true, "util": 0.7695, "sec": 82.5, "source": "rust", "trace": [["phase12", 28, 8.2], ["sparrow", 29, 8.75], ["sparrow", 30, 18.75]]}
+{"name": "set_000798", "sets": 10, "valid": true, "util": 0.7575, "sec": 82.5, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 9.08]]}
+{"name": "set_000799", "sets": 33, "valid": true, "util": 0.8095, "sec": 82.4, "source": "rust", "trace": [["phase12", 31, 8.2], ["sparrow", 32, 8.46], ["sparrow", 33, 9.96]]}
+{"name": "set_000800", "sets": 13, "valid": true, "util": 0.7394, "sec": 82.5, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 8.6]]}
+{"name": "set_000801", "sets": 32, "valid": true, "util": 0.8093, "sec": 27.9, "source": "rust", "trace": [["phase12", 31, 8.2], ["sparrow", 32, 12.41]]}
+{"name": "set_000803", "sets": 19, "valid": true, "util": 0.7947, "sec": 28.3, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 12.82]]}
+{"name": "set_000804", "sets": 26, "valid": true, "util": 0.7971, "sec": 82.5, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 9.65], ["sparrow", 26, 76.0]]}
+{"name": "set_000806", "sets": 7, "valid": true, "util": 0.7506, "sec": 23.8, "source": "rust", "trace": [["phase12", 6, 8.2], ["sparrow", 7, 8.41]]}
+{"name": "set_000807", "sets": 7, "valid": true, "util": 0.7227, "sec": 82.4, "source": "rust", "trace": [["phase12", 7, 8.2]]}
+{"name": "set_000808", "sets": 24, "valid": true, "util": 0.8087, "sec": 51.4, "source": "rust", "trace": [["phase12", 22, 8.2], ["sparrow", 23, 11.22], ["sparrow", 24, 35.77]]}
+{"name": "set_000809", "sets": 14, "valid": true, "util": 0.786, "sec": 28.6, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 13.11]]}
+{"name": "set_000810", "sets": 23, "valid": true, "util": 0.8221, "sec": 82.4, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 8.61], ["sparrow", 22, 9.85], ["sparrow", 23, 68.86]]}
+{"name": "set_000812", "sets": 14, "valid": true, "util": 0.8143, "sec": 35.1, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 19.61]]}
+{"name": "set_000813", "sets": 10, "valid": true, "util": 0.7981, "sec": 24.6, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 9.17]]}
+{"name": "set_000814", "sets": 8, "valid": true, "util": 0.788, "sec": 29.4, "source": "rust", "trace": [["phase12", 7, 8.2], ["sparrow", 8, 13.93]]}
+{"name": "set_000815", "sets": 21, "valid": true, "util": 0.818, "sec": 82.5, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 8.53], ["sparrow", 20, 10.44], ["sparrow", 21, 79.61]]}
+{"name": "set_000816", "sets": 9, "valid": true, "util": 0.7452, "sec": 82.4, "source": "rust", "trace": [["phase12", 9, 8.2]]}
+{"name": "set_000817", "sets": 19, "valid": true, "util": 0.787, "sec": 82.5, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 8.88]]}
+{"name": "set_000818", "sets": 11, "valid": true, "util": 0.7483, "sec": 82.5, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 8.45]]}
+{"name": "set_000819", "sets": 14, "valid": true, "util": 0.7577, "sec": 82.5, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 10.23]]}
+{"name": "set_000820", "sets": 22, "valid": true, "util": 0.8166, "sec": 34.9, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 19.43]]}
+{"name": "set_000821", "sets": 15, "valid": true, "util": 0.7781, "sec": 82.4, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 9.4]]}
+{"name": "set_000822", "sets": 8, "valid": true, "util": 0.7867, "sec": 34.8, "source": "rust", "trace": [["phase12", 7, 8.2], ["sparrow", 8, 19.35]]}
+{"name": "set_000824", "sets": 35, "valid": true, "util": 0.8148, "sec": 73.2, "source": "rust", "trace": [["phase12", 31, 8.2], ["sparrow", 32, 9.93], ["sparrow", 33, 15.12], ["sparrow", 34, 27.42], ["sparrow", 35, 57.68]]}
+{"name": "set_000825", "sets": 12, "valid": true, "util": 0.8038, "sec": 37.2, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 21.73]]}
+{"name": "set_000826", "sets": 32, "valid": true, "util": 0.8253, "sec": 50.7, "source": "rust", "trace": [["phase12", 30, 8.2], ["sparrow", 31, 10.49], ["sparrow", 32, 35.18]]}
+{"name": "set_000828", "sets": 11, "valid": true, "util": 0.7903, "sec": 25.9, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 10.55]]}
+{"name": "set_000830", "sets": 11, "valid": true, "util": 0.7904, "sec": 67.1, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 51.63]]}
+{"name": "set_000831", "sets": 20, "valid": true, "util": 0.7856, "sec": 82.4, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 8.36], ["sparrow", 20, 30.94]]}
+{"name": "set_000832", "sets": 23, "valid": true, "util": 0.7599, "sec": 82.5, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 8.72], ["sparrow", 23, 14.62]]}
+{"name": "set_000834", "sets": 20, "valid": true, "util": 0.8007, "sec": 28.0, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 8.53], ["sparrow", 20, 12.54]]}
+{"name": "set_000836", "sets": 30, "valid": true, "util": 0.7961, "sec": 82.4, "source": "rust", "trace": [["phase12", 29, 8.2], ["sparrow", 30, 12.3]]}
+{"name": "set_000837", "sets": 17, "valid": true, "util": 0.7875, "sec": 82.5, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 13.32]]}
+{"name": "set_000838", "sets": 17, "valid": true, "util": 0.7707, "sec": 82.4, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 9.47]]}
+{"name": "set_000839", "sets": 19, "valid": true, "util": 0.8048, "sec": 27.8, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 12.29]]}
+{"name": "set_000841", "sets": 33, "valid": true, "util": 0.8158, "sec": 58.7, "source": "rust", "trace": [["phase12", 30, 8.2], ["sparrow", 31, 8.84], ["sparrow", 32, 10.87], ["sparrow", 33, 43.22]]}
+{"name": "set_000844", "sets": 28, "valid": true, "util": 0.7951, "sec": 82.5, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 8.58], ["sparrow", 27, 9.59], ["sparrow", 28, 14.15]]}
+{"name": "set_000845", "sets": 20, "valid": true, "util": 0.7949, "sec": 31.1, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 9.15], ["sparrow", 20, 15.65]]}
+{"name": "set_000846", "sets": 33, "valid": true, "util": 0.81, "sec": 42.4, "source": "rust", "trace": [["phase12", 32, 8.21], ["sparrow", 33, 26.88]]}
+{"name": "set_000848", "sets": 12, "valid": true, "util": 0.7813, "sec": 38.7, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 23.22]]}
+{"name": "set_000849", "sets": 15, "valid": true, "util": 0.824, "sec": 47.3, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 31.84]]}
+{"name": "set_000850", "sets": 13, "valid": true, "util": 0.7738, "sec": 82.5, "source": "rust", "trace": [["phase12", 13, 8.2]]}
+{"name": "set_000852", "sets": 26, "valid": true, "util": 0.7984, "sec": 82.4, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 8.51], ["sparrow", 26, 37.31]]}
+{"name": "set_000854", "sets": 7, "valid": true, "util": 0.7837, "sec": 26.4, "source": "rust", "trace": [["phase12", 6, 8.2], ["sparrow", 7, 10.93]]}
+{"name": "set_000855", "sets": 10, "valid": true, "util": 0.8111, "sec": 50.9, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 35.49]]}
+{"name": "set_000856", "sets": 25, "valid": true, "util": 0.8054, "sec": 43.2, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 9.97], ["sparrow", 25, 27.71]]}
+{"name": "set_000857", "sets": 27, "valid": true, "util": 0.7917, "sec": 82.5, "source": "rust", "trace": [["phase12", 26, 8.2], ["sparrow", 27, 11.4]]}
+{"name": "set_000860", "sets": 11, "valid": true, "util": 0.7788, "sec": 24.1, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 8.73]]}
+{"name": "set_000861", "sets": 20, "valid": true, "util": 0.784, "sec": 82.4, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 9.32], ["sparrow", 20, 47.02]]}
+{"name": "set_000862", "sets": 14, "valid": true, "util": 0.7806, "sec": 34.5, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 18.97]]}
+{"name": "set_000863", "sets": 15, "valid": true, "util": 0.78, "sec": 82.4, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 21.92]]}
+{"name": "set_000865", "sets": 16, "valid": true, "util": 0.8229, "sec": 70.0, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 8.7], ["sparrow", 16, 54.55]]}
+{"name": "set_000867", "sets": 24, "valid": true, "util": 0.8242, "sec": 46.5, "source": "rust", "trace": [["phase12", 22, 8.2], ["sparrow", 23, 8.88], ["sparrow", 24, 31.05]]}
+{"name": "set_000869", "sets": 24, "valid": true, "util": 0.8056, "sec": 35.4, "source": "rust", "trace": [["phase12", 22, 8.2], ["sparrow", 23, 10.42], ["sparrow", 24, 19.85]]}
+{"name": "set_000871", "sets": 33, "valid": true, "util": 0.8094, "sec": 82.4, "source": "rust", "trace": [["phase12", 31, 8.2], ["sparrow", 32, 8.96], ["sparrow", 33, 16.35]]}
+{"name": "set_000872", "sets": 26, "valid": true, "util": 0.8226, "sec": 78.9, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 12.84], ["sparrow", 26, 63.48]]}
+{"name": "set_000874", "sets": 26, "valid": true, "util": 0.8021, "sec": 27.8, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 12.32]]}
+{"name": "set_000875", "sets": 16, "valid": true, "util": 0.8193, "sec": 65.3, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 8.58], ["sparrow", 16, 49.8]]}
+{"name": "set_000876", "sets": 13, "valid": true, "util": 0.8176, "sec": 75.2, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 59.69]]}
+{"name": "set_000879", "sets": 18, "valid": true, "util": 0.7772, "sec": 82.9, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 9.45], ["sparrow", 18, 20.25]]}
+{"name": "set_000880", "sets": 26, "valid": true, "util": 0.8176, "sec": 35.4, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 8.61], ["sparrow", 25, 10.38], ["sparrow", 26, 19.6]]}
+{"name": "set_000881", "sets": 33, "valid": true, "util": 0.7883, "sec": 83.0, "source": "rust", "trace": [["phase12", 31, 8.21], ["sparrow", 32, 13.32], ["sparrow", 33, 36.07]]}
+{"name": "set_000882", "sets": 19, "valid": true, "util": 0.7912, "sec": 82.8, "source": "rust", "trace": [["phase12", 19, 8.2]]}
+{"name": "set_000884", "sets": 34, "valid": true, "util": 0.8101, "sec": 82.8, "source": "rust", "trace": [["phase12", 31, 8.2], ["sparrow", 32, 10.0], ["sparrow", 33, 10.86], ["sparrow", 34, 60.76]]}
+{"name": "set_000885", "sets": 18, "valid": true, "util": 0.7434, "sec": 82.8, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 9.97]]}
+{"name": "set_000886", "sets": 12, "valid": true, "util": 0.7718, "sec": 82.8, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 10.08]]}
+{"name": "set_000888", "sets": 12, "valid": true, "util": 0.7838, "sec": 31.9, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 16.08]]}
+{"name": "set_000889", "sets": 15, "valid": true, "util": 0.7724, "sec": 82.7, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 10.26]]}
+{"name": "set_000890", "sets": 19, "valid": true, "util": 0.757, "sec": 82.7, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 8.71], ["sparrow", 18, 10.9], ["sparrow", 19, 39.62]]}
+{"name": "set_000891", "sets": 14, "valid": true, "util": 0.7722, "sec": 82.5, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 8.7]]}
+{"name": "set_000892", "sets": 19, "valid": true, "util": 0.7928, "sec": 82.5, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 8.9], ["sparrow", 19, 15.65]]}
+{"name": "set_000893", "sets": 10, "valid": true, "util": 0.7579, "sec": 83.4, "source": "rust", "trace": [["phase12", 10, 8.2]]}
+{"name": "set_000894", "sets": 11, "valid": true, "util": 0.75, "sec": 82.4, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 8.44]]}
+{"name": "set_000895", "sets": 35, "valid": true, "util": 0.8186, "sec": 23.8, "source": "rust", "trace": [["phase12", 35, 8.2]]}
+{"name": "set_000896", "sets": 24, "valid": true, "util": 0.7812, "sec": 82.5, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 8.41], ["sparrow", 23, 9.36], ["sparrow", 24, 21.67]]}
+{"name": "set_000897", "sets": 25, "valid": true, "util": 0.7833, "sec": 82.4, "source": "rust", "trace": [["phase12", 23, 8.2], ["sparrow", 24, 8.73], ["sparrow", 25, 11.95]]}
+{"name": "set_000898", "sets": 11, "valid": true, "util": 0.7503, "sec": 82.5, "source": "rust", "trace": [["phase12", 11, 8.2]]}
+{"name": "set_000899", "sets": 14, "valid": true, "util": 0.7733, "sec": 82.4, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 12.77]]}
+{"name": "set_000900", "sets": 16, "valid": true, "util": 0.7816, "sec": 82.5, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 9.8]]}
+{"name": "set_000901", "sets": 11, "valid": true, "util": 0.7797, "sec": 24.1, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 8.63]]}
+{"name": "set_000902", "sets": 14, "valid": true, "util": 0.7353, "sec": 82.5, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 9.91]]}
+{"name": "set_000903", "sets": 11, "valid": true, "util": 0.7486, "sec": 82.4, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 8.84]]}
+{"name": "set_000904", "sets": 16, "valid": true, "util": 0.7814, "sec": 82.5, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 9.47]]}
+{"name": "set_000905", "sets": 14, "valid": true, "util": 0.7735, "sec": 82.5, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 8.5]]}
+{"name": "set_000906", "sets": 18, "valid": true, "util": 0.8075, "sec": 66.5, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 8.6], ["sparrow", 18, 51.07]]}
+{"name": "set_000908", "sets": 36, "valid": true, "util": 0.8306, "sec": 72.7, "source": "rust", "trace": [["phase12", 33, 8.2], ["sparrow", 34, 9.27], ["sparrow", 35, 14.17], ["sparrow", 36, 57.27]]}
+{"name": "set_000911", "sets": 24, "valid": true, "util": 0.7834, "sec": 82.4, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 8.31], ["sparrow", 23, 8.89], ["sparrow", 24, 15.12]]}
+{"name": "set_000912", "sets": 10, "valid": true, "util": 0.7437, "sec": 82.5, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 8.49]]}
+{"name": "set_000913", "sets": 34, "valid": true, "util": 0.8172, "sec": 41.4, "source": "rust", "trace": [["phase12", 31, 8.2], ["sparrow", 32, 8.92], ["sparrow", 33, 11.28], ["sparrow", 34, 25.89]]}
+{"name": "set_000914", "sets": 9, "valid": true, "util": 0.7682, "sec": 25.0, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 9.58]]}
+{"name": "set_000915", "sets": 9, "valid": true, "util": 0.8169, "sec": 27.2, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 11.73]]}
+{"name": "set_000916", "sets": 26, "valid": true, "util": 0.7913, "sec": 82.5, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 8.52], ["sparrow", 26, 10.79]]}
+{"name": "set_000917", "sets": 30, "valid": true, "util": 0.8069, "sec": 23.7, "source": "rust", "trace": [["phase12", 30, 8.2]]}
+{"name": "set_000918", "sets": 13, "valid": true, "util": 0.7942, "sec": 82.4, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 8.5], ["sparrow", 13, 79.25]]}
+{"name": "set_000919", "sets": 12, "valid": true, "util": 0.8112, "sec": 35.0, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 19.51]]}
+{"name": "set_000920", "sets": 14, "valid": true, "util": 0.7428, "sec": 82.4, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 8.97]]}
+{"name": "set_000921", "sets": 11, "valid": true, "util": 0.8223, "sec": 61.9, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 46.54]]}
+{"name": "set_000923", "sets": 32, "valid": true, "util": 0.8059, "sec": 47.9, "source": "rust", "trace": [["phase12", 30, 8.2], ["sparrow", 31, 10.42], ["sparrow", 32, 32.4]]}
+{"name": "set_000925", "sets": 16, "valid": true, "util": 0.7749, "sec": 82.4, "source": "rust", "trace": [["phase12", 16, 8.2]]}
+{"name": "set_000926", "sets": 31, "valid": true, "util": 0.7934, "sec": 82.6, "source": "rust", "trace": [["phase12", 29, 8.2], ["sparrow", 30, 10.41], ["sparrow", 31, 46.25]]}
+{"name": "set_000927", "sets": 13, "valid": true, "util": 0.7845, "sec": 25.8, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 10.35]]}
+{"name": "set_000928", "sets": 11, "valid": true, "util": 0.7499, "sec": 82.4, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 8.86]]}
+{"name": "set_000929", "sets": 8, "valid": true, "util": 0.7882, "sec": 24.5, "source": "rust", "trace": [["phase12", 7, 8.2], ["sparrow", 8, 9.06]]}
+{"name": "set_000930", "sets": 26, "valid": true, "util": 0.8011, "sec": 82.5, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 8.45], ["sparrow", 26, 14.07]]}
+{"name": "set_000931", "sets": 22, "valid": true, "util": 0.8034, "sec": 66.8, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 12.01], ["sparrow", 22, 51.25]]}
+{"name": "set_000932", "sets": 17, "valid": true, "util": 0.7786, "sec": 82.4, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 9.41]]}
+{"name": "set_000933", "sets": 10, "valid": true, "util": 0.8097, "sec": 34.8, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 19.36]]}
+{"name": "set_000934", "sets": 15, "valid": true, "util": 0.824, "sec": 51.3, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 8.41], ["sparrow", 15, 35.84]]}
+{"name": "set_000935", "sets": 11, "valid": true, "util": 0.7702, "sec": 23.6, "source": "rust", "trace": [["phase12", 11, 8.2]]}
+{"name": "set_000938", "sets": 12, "valid": true, "util": 0.8022, "sec": 38.7, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 23.24]]}
+{"name": "set_000939", "sets": 32, "valid": true, "util": 0.7868, "sec": 82.6, "source": "rust", "trace": [["phase12", 31, 8.2], ["sparrow", 32, 15.37]]}
+{"name": "set_000940", "sets": 21, "valid": true, "util": 0.7952, "sec": 82.5, "source": "rust", "trace": [["phase12", 20, 8.2], ["sparrow", 21, 9.17]]}
+{"name": "set_000941", "sets": 17, "valid": true, "util": 0.7777, "sec": 82.4, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 9.0]]}
+{"name": "set_000942", "sets": 19, "valid": true, "util": 0.7656, "sec": 82.5, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 9.2]]}
+{"name": "set_000945", "sets": 32, "valid": true, "util": 0.793, "sec": 82.5, "source": "rust", "trace": [["phase12", 29, 8.21], ["sparrow", 30, 9.32], ["sparrow", 31, 12.84], ["sparrow", 32, 28.49]]}
+{"name": "set_000946", "sets": 11, "valid": true, "util": 0.7975, "sec": 45.8, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 30.31]]}
+{"name": "set_000948", "sets": 6, "valid": true, "util": 0.7859, "sec": 38.9, "source": "rust", "trace": [["phase12", 5, 8.2], ["sparrow", 6, 23.52]]}
+{"name": "set_000950", "sets": 22, "valid": true, "util": 0.7649, "sec": 82.4, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 14.21]]}
+{"name": "set_000952", "sets": 16, "valid": true, "util": 0.8304, "sec": 59.2, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 43.8]]}
+{"name": "set_000954", "sets": 11, "valid": true, "util": 0.7255, "sec": 82.4, "source": "rust", "trace": [["phase12", 11, 8.2]]}
+{"name": "set_000958", "sets": 9, "valid": true, "util": 0.7277, "sec": 82.3, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 8.39]]}
+{"name": "set_000960", "sets": 11, "valid": true, "util": 0.7912, "sec": 27.9, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 12.41]]}
+{"name": "set_000961", "sets": 17, "valid": true, "util": 0.7899, "sec": 82.4, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 11.81]]}
+{"name": "set_000962", "sets": 15, "valid": true, "util": 0.7653, "sec": 82.4, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 11.53]]}
+{"name": "set_000963", "sets": 15, "valid": true, "util": 0.8109, "sec": 25.2, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 9.72]]}
+{"name": "set_000965", "sets": 17, "valid": true, "util": 0.7842, "sec": 82.4, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 9.79]]}
+{"name": "set_000966", "sets": 34, "valid": true, "util": 0.7673, "sec": 82.4, "source": "rust", "trace": [["phase12", 30, 8.2], ["sparrow", 31, 9.6], ["sparrow", 32, 13.63], ["sparrow", 33, 21.41], ["sparrow", 34, 45.15]]}
+{"name": "set_000967", "sets": 20, "valid": true, "util": 0.7872, "sec": 82.4, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 8.42], ["sparrow", 20, 10.96]]}
+{"name": "set_000968", "sets": 7, "valid": true, "util": 0.696, "sec": 82.3, "source": "rust", "trace": [["phase12", 7, 8.2]]}
+{"name": "set_000969", "sets": 13, "valid": true, "util": 0.7976, "sec": 26.9, "source": "rust", "trace": [["phase12", 12, 8.2], ["sparrow", 13, 11.45]]}
+{"name": "set_000971", "sets": 28, "valid": true, "util": 0.8267, "sec": 61.9, "source": "rust", "trace": [["phase12", 26, 8.2], ["sparrow", 27, 9.8], ["sparrow", 28, 46.49]]}
+{"name": "set_000972", "sets": 9, "valid": true, "util": 0.7711, "sec": 24.0, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 8.57]]}
+{"name": "set_000973", "sets": 26, "valid": true, "util": 0.7957, "sec": 82.5, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 8.99], ["sparrow", 26, 13.57]]}
+{"name": "set_000974", "sets": 10, "valid": true, "util": 0.7686, "sec": 24.9, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 9.44]]}
+{"name": "set_000975", "sets": 11, "valid": true, "util": 0.7439, "sec": 82.4, "source": "rust", "trace": [["phase12", 10, 8.2], ["sparrow", 11, 8.48]]}
+{"name": "set_000976", "sets": 21, "valid": true, "util": 0.8044, "sec": 42.3, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 12.33], ["sparrow", 21, 26.87]]}
+{"name": "set_000978", "sets": 7, "valid": true, "util": 0.701, "sec": 82.4, "source": "rust", "trace": [["phase12", 7, 8.2]]}
+{"name": "set_000979", "sets": 18, "valid": true, "util": 0.7427, "sec": 82.4, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 8.89]]}
+{"name": "set_000980", "sets": 22, "valid": true, "util": 0.7674, "sec": 82.5, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 10.02]]}
+{"name": "set_000983", "sets": 15, "valid": true, "util": 0.7986, "sec": 65.1, "source": "rust", "trace": [["phase12", 14, 8.2], ["sparrow", 15, 49.72]]}
+{"name": "set_000984", "sets": 29, "valid": true, "util": 0.8135, "sec": 32.9, "source": "rust", "trace": [["phase12", 27, 8.2], ["sparrow", 28, 9.95], ["sparrow", 29, 17.41]]}
+{"name": "set_000985", "sets": 28, "valid": true, "util": 0.8206, "sec": 80.5, "source": "rust", "trace": [["phase12", 25, 8.2], ["sparrow", 26, 8.62], ["sparrow", 27, 15.04], ["sparrow", 28, 64.97]]}
+{"name": "set_000986", "sets": 17, "valid": true, "util": 0.802, "sec": 28.0, "source": "rust", "trace": [["phase12", 15, 8.2], ["sparrow", 16, 8.46], ["sparrow", 17, 12.58]]}
+{"name": "set_000987", "sets": 9, "valid": true, "util": 0.75, "sec": 82.4, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 8.37]]}
+{"name": "set_000988", "sets": 17, "valid": true, "util": 0.7926, "sec": 23.7, "source": "rust", "trace": [["phase12", 17, 8.2]]}
+{"name": "set_000989", "sets": 17, "valid": true, "util": 0.7591, "sec": 82.5, "source": "rust", "trace": [["phase12", 16, 8.2], ["sparrow", 17, 9.11]]}
+{"name": "set_000990", "sets": 14, "valid": true, "util": 0.7287, "sec": 82.5, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 9.32]]}
+{"name": "set_000991", "sets": 20, "valid": true, "util": 0.8107, "sec": 32.0, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 8.8], ["sparrow", 20, 16.53]]}
+{"name": "set_000992", "sets": 14, "valid": true, "util": 0.7931, "sec": 44.2, "source": "rust", "trace": [["phase12", 13, 8.2], ["sparrow", 14, 28.77]]}
+{"name": "set_000993", "sets": 21, "valid": true, "util": 0.7834, "sec": 82.4, "source": "rust", "trace": [["phase12", 19, 8.2], ["sparrow", 20, 8.73], ["sparrow", 21, 11.23]]}
+{"name": "set_000994", "sets": 14, "valid": true, "util": 0.7734, "sec": 82.4, "source": "rust", "trace": [["phase12", 14, 8.2]]}
+{"name": "set_000995", "sets": 9, "valid": true, "util": 0.7726, "sec": 35.0, "source": "rust", "trace": [["phase12", 8, 8.2], ["sparrow", 9, 19.53]]}
+{"name": "set_000996", "sets": 23, "valid": true, "util": 0.7743, "sec": 82.5, "source": "rust", "trace": [["phase12", 21, 8.2], ["sparrow", 22, 8.7], ["sparrow", 23, 17.76]]}
+{"name": "set_000997", "sets": 10, "valid": true, "util": 0.7756, "sec": 25.3, "source": "rust", "trace": [["phase12", 9, 8.2], ["sparrow", 10, 9.86]]}
+{"name": "set_000998", "sets": 20, "valid": true, "util": 0.7927, "sec": 53.8, "source": "rust", "trace": [["phase12", 18, 8.21], ["sparrow", 19, 9.11], ["sparrow", 20, 38.28]]}
+{"name": "set_000999", "sets": 19, "valid": true, "util": 0.7703, "sec": 82.5, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 8.32], ["sparrow", 19, 9.79]]}

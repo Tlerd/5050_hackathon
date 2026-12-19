@@ -1,0 +1,13 @@
+files 800 mean sec 61.4 mean last-gain time 20.5
+flat Y 10 lost files, mean sec: (283, 23.5)
+flat Y 20 lost files, mean sec: (170, 33.0)
+flat Y 30 lost files, mean sec: (102, 40.6)
+flat Y 40 lost files, mean sec: (61, 47.2)
+flat Y 50 lost files, mean sec: (33, 52.9)
+flat Y 60 lost files, mean sec: (19, 57.7)
+flat Y 70 lost files, mean sec: (1, 61.2)
+Y = 10 + 100*10*max(0, density-0.70): (25, 58.2)
+Y = 10 + 200*10*max(0, density-0.70): (11, 60.4)
+Y = 5 + 250*10*max(0, density-0.70): (13, 60.4)
+Y = 20 + 100*10*max(0, density-0.70): (12, 59.7)
+oracle (Y = largest gap of that file, not knowable): 30.0
