@@ -41,3 +41,10 @@ Nếu gói không cho `maxDuration` đủ lớn, thay thế: (1) giới hạn th
 Python thường 20 bộ 8,3 s; Rust thường 20 bộ 0,13 s; TS thường 20 bộ 0,29 s; Rust deep 20 bộ; Rust deep+Sparrow 21 bộ; TS deep+Sparrow 21 bộ (30 s). Chạy đủ 82 giây: TS deep+Sparrow set_000749, 34 bộ 79,63%, hợp lệ. Postgres: `dataset_source` = `postgres`, 1000 file.
 
 Repo nối Vercel: Tlerd/5050_hackathon (fork của Rewolft/5050_hackathon). Nhánh web-demo tạo bản preview.
+
+## Chẩn đoán: vì sao web không online (2026-12-19, chỉ đọc, chưa đổi cài đặt)
+- Nhánh production của project `hackathon2026-web` là `main`. `main` chưa có `vercel.json`, `frontend/`, `api/`, nên push vào `main` không dựng ra web.
+- Bản production đang chạy (`hackathon2026-web.vercel.app`) là bản dựng từ `web-demo` ở commit `65cfbbf`. Bản này có lỗi định tuyến: `/` trả `{"error":"không có đường dẫn"}` (404). Commit `afed4dd` đã sửa, nhưng chưa được promote lên production.
+- Các bản preview của `web-demo-json` ở trạng thái Ready, nhưng Vercel Authentication (`ssoProtection: all_except_custom_domains`) chuyển mọi truy cập về trang đăng nhập (HTTP 302).
+- Các nhánh không có `vercel.json` (ví dụ `mix-styles`, `fast-search-sparrow`) báo Error "Resource provisioning failed", vì Vercel tự nhận là project Python.
+- Cách sửa (cần người dùng đồng ý): merge nhánh web vào `main` (hoặc đổi production branch), rồi tắt Vercel Authentication cho Production hoặc dùng tên miền riêng. Chế độ `v4` cần binary Rust Linux trong `backend/vendor/` và chưa nằm trong `demo.vercel.json`.

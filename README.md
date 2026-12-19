@@ -21,6 +21,29 @@ This project solves a 2D irregular fabric cutting problem. It packs full sets of
 
 `python backend/server/demo_server.py` then open http://127.0.0.1:8765/. Pick a language (Python, Rust, TypeScript), a mode (normal, deep, deep + Sparrow; only modes the language has), and a dataset file or an upload. The back-end runs the real CLI of the matching branch, validates with `python/kiem_tra.py`, and the page draws the layout at exact 4:1 scale and compares runs. Paths, commands and time limits live in `backend/config/demo.json`; the API is in `backend/API.md`. Layout: `frontend/` (UI), `backend/` (algorithms API), `database/` (Postgres schema + loader for the 1000 files). Vercel plan and limits: `backend/VERCEL.md`. The CLIs must be built in the sibling worktrees named in the config (`hackathon2026-rust`, `-hybrid`, `-ts`, `-ts-deep`).
 
+### Run the web demo locally
+
+Build the Rust solver first (set `CARGO_BUILD_JOBS=2` to limit CPU use):
+
+```powershell
+cd rust
+$env:CARGO_BUILD_JOBS = "2"
+cargo build --release
+cd ..
+```
+
+Start the server from the repository root:
+
+```powershell
+python backend/server/demo_server.py
+```
+
+Open http://127.0.0.1:8765/ in your browser.
+
+- **Mode `v4` (`v4 + tròn chính xác`)**: runs `tools/giai_v4.py` from this repository (`cwd: "@root"`). It passes `XEP_TIME_LIMIT`, `XEP_SAFETY`, and `XEP_SEP_THREADS=2` by default.
+- **`XEP_SEP_THREADS`**: controls how many threads the Rust `n+1` search uses. Any value already set in the environment overrides the default `2`.
+- **Mixed styles**: open the "Tải tệp lên" tab and expand "Trộn nhiều mã đề (2–5 bộ)". Enter 2 to 5 dataset IDs and optional integer ratios (default `1`), then load them as one merged problem (`A:<id>`, `B:<id>`, …; `L` and `W` from the first dataset).
+
 ## Web viewer and images
 
 - `frontend/index.html` draws a layout in SVG at one uniform scale (1 mm = 0.5 px by default). Run `python -m http.server 8000` at the repository root and open `/frontend/`.

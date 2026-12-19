@@ -100,6 +100,17 @@
             <span class="dz-main">Kéo tệp JSON vào đây, hoặc bấm để chọn</span>
             <span class="dz-sub" id="dz-limit"></span>
           </label>
+          <details class="mix-box" id="mix-box">
+            <summary>Trộn nhiều mã đề (2–5 bộ)</summary>
+            <div class="mix-body">
+              <p class="mix-note">Nhập 2 đến 5 mã đề có sẵn (ví dụ <code>set_000005</code>) và tỉ lệ số nguyên (mặc định 1). Mã mảnh sẽ đổi thành <code>A:&lt;id&gt;</code>, <code>B:&lt;id&gt;</code>, …, khổ vải lấy theo đề đầu tiên.</p>
+              <div class="mix-rows" id="mix-rows"></div>
+              <div class="mix-actions">
+                <button type="button" class="btn btn-quiet btn-sm" id="mix-add">Thêm dòng</button>
+                <button type="button" class="btn btn-sm" id="mix-load">Trộn và nạp đề</button>
+              </div>
+            </div>
+          </details>
           <div class="upload-msg" id="upload-msg" role="alert" hidden></div>
         </div>
       </section>

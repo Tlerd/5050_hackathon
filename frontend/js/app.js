@@ -372,6 +372,104 @@ dz.addEventListener("drop", (e) => {
   handleFile(e.dataTransfer.files[0]);
 });
 
+// ---------------------------------------------------------------- input: mixed styles
+
+const MIX_MIN = 2;
+const MIX_MAX = 5;
+
+function syncMixRows() {
+  const rows = [...$("mix-rows").querySelectorAll(".mix-row")];
+  rows.forEach((row, i) => {
+    const label = String.fromCharCode(65 + i);
+    row.querySelector(".mix-prefix").textContent = label;
+    row.querySelector(".mix-id").setAttribute("aria-label", `Mã đề ${label}`);
+    row.querySelector(".mix-ratio").setAttribute("aria-label", `Tỉ lệ ${label}`);
+    row.querySelector(".mix-rm").disabled = rows.length <= MIX_MIN;
+  });
+  $("mix-add").disabled = rows.length >= MIX_MAX;
+}
+
+function addMixRow() {
+  if ($("mix-rows").children.length >= MIX_MAX) return;
+  const row = document.createElement("div");
+  row.className = "mix-row";
+  row.innerHTML = `<span class="mix-prefix" aria-hidden="true"></span>
+    <input type="text" class="mix-id" placeholder="set_000005" autocomplete="off" spellcheck="false">
+    <input type="number" class="mix-ratio" min="1" step="1" inputmode="numeric" placeholder="1">
+    <button type="button" class="btn btn-quiet btn-sm mix-rm" title="Xóa dòng" aria-label="Xóa dòng">×</button>`;
+  row.querySelector(".mix-rm").addEventListener("click", () => {
+    if ($("mix-rows").children.length <= MIX_MIN) return;
+    row.remove();
+    syncMixRows();
+  });
+  $("mix-rows").appendChild(row);
+  syncMixRows();
+}
+
+async function handleMixLoad() {
+  const entries = [];
+  const errors = [];
+  [...$("mix-rows").querySelectorAll(".mix-row")].forEach((row, i) => {
+    const id = row.querySelector(".mix-id").value.trim();
+    const rawRatio = row.querySelector(".mix-ratio").value.trim();
+    if (!id) {
+      if (rawRatio) errors.push(`Dòng ${String.fromCharCode(65 + i)}: có nhập tỉ lệ nhưng thiếu mã đề.`);
+      return;
+    }
+    const ratio = rawRatio === "" ? 1 : Number(rawRatio);
+    if (!Number.isInteger(ratio) || ratio < 1) {
+      errors.push(`Dòng ${String.fromCharCode(65 + i)} (${id}): tỉ lệ phải là số nguyên dương.`);
+      return;
+    }
+    entries.push({ id, ratio });
+  });
+  if (errors.length) return showUploadMsg(errors);
+  if (entries.length < MIX_MIN || entries.length > MIX_MAX) {
+    return showUploadMsg([`Cần nhập từ ${MIX_MIN} đến ${MIX_MAX} mã đề.`]);
+  }
+  const btn = $("mix-load");
+  btn.disabled = true;
+  try {
+    const datasets = [];
+    for (const e of entries) {
+      try {
+        datasets.push(await api.dataset(e.id));
+      } catch (err) {
+        return showUploadMsg([`Không tải được đề ${e.id}: ${err.message}`]);
+      }
+    }
+    const first = datasets[0];
+    const pieces = [];
+    entries.forEach((e, i) => {
+      const prefix = String.fromCharCode(65 + i);
+      const src = datasets[i];
+      if (!Array.isArray(src?.pieces)) {
+        errors.push(`Đề ${e.id}: thiếu mảng "pieces".`);
+        return;
+      }
+      for (const p of src.pieces) {
+        pieces.push({ ...p, id: `${prefix}:${p.id}`, quantity: p.quantity * e.ratio });
+      }
+    });
+    if (errors.length) return showUploadMsg(errors);
+    const merged = { L: first.L, W: first.W, pieces };
+    const v = validateProblem(merged, S.config?.fabric);
+    if (!v.ok) return showUploadMsg(v.errors);
+    const name = `mix_${entries.map((e) => (e.ratio === 1 ? e.id : `${e.id}x${e.ratio}`)).join("+")}`;
+    const key = `up:${hashText(JSON.stringify(v.problem))}`;
+    showUploadMsg([`Đã trộn ${entries.length} đề (${name}): ${v.problem.pieces.length} loại mảnh.`], true);
+    $("ds-list").querySelectorAll("input:checked").forEach((i) => (i.checked = false));
+    setInput({ key, kind: "upload", name, problem: v.problem });
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+addMixRow();
+addMixRow();
+$("mix-add").addEventListener("click", addMixRow);
+$("mix-load").addEventListener("click", handleMixLoad);
+
 // tabs
 const tabs = [$("tab-ds"), $("tab-up")];
 function selectTab(tab) {

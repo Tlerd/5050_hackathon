@@ -116,6 +116,24 @@
             "--safety-margin",
             "{safety_margin}"
           ]
+        },
+        "v4": {
+          "label": "v4 + tròn chính xác",
+          "description": "Rust + Sparrow + lưới tuần hoàn + cận trên bồ câu, kiểm tra tròn chính xác ở pha 1/2.",
+          "cwd": "@root",
+          "command": [
+            "python",
+            "tools/giai_v4.py",
+            "{input}",
+            "{output}"
+          ],
+          "env": {
+            "XEP_TIME_LIMIT": "{time_limit}",
+            "XEP_SAFETY": "{safety_margin}",
+            "XEP_SEP_THREADS": "2"
+          },
+          "uses_time_limit": true,
+          "time_limit_args": []
         }
       }
     },

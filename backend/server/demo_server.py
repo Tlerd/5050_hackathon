@@ -50,8 +50,11 @@ class Demo:
         self.slots = threading.BoundedSemaphore(int(self.cfg["server"]["max_parallel_runs"]))
 
     # ---- configuration views ----
+    def _mode_cwd(self, mode: dict) -> Path:
+        return ROOT if mode["cwd"] == "@root" else self.workspace / mode["cwd"]
+
     def _mode_available(self, mode: dict) -> bool:
-        cwd = self.workspace / mode["cwd"]
+        cwd = self._mode_cwd(mode)
         if not cwd.is_dir():
             return False
         exe = mode["command"][0]
@@ -143,16 +146,26 @@ class Demo:
         for jid in [j for j, v in self.jobs.items() if v["status"] in ("done", "error", "cancelled") and now - v["_t0"] > ttl]:
             self.jobs.pop(jid, None)
 
+    def _subs(self, job: dict) -> dict[str, str]:
+        return {
+            "input": str(Path(job["_input"]).resolve()),
+            "output": str(Path(job["_output"]).resolve()),
+            "time_limit": f"{job['time_limit']:g}" if job["time_limit"] else "",
+            "safety_margin": f"{self.cfg['time_limits']['safety_margin_arg']:g}",
+        }
+
+    @staticmethod
+    def _apply_subs(value: str, subs: dict[str, str]) -> str:
+        return re.sub(r"\{(\w+)\}", lambda m: subs.get(m.group(1), m.group(0)), str(value))
+
     def _build_cmd(self, job: dict) -> list[str]:
         mode = job["_mode"]
-        subs = {"input": str(Path(job["_input"]).resolve()), "output": str(Path(job["_output"]).resolve()),
-                "time_limit": f"{job['time_limit']:g}" if job["time_limit"] else "",
-                "safety_margin": f"{self.cfg['time_limits']['safety_margin_arg']:g}"}
+        subs = self._subs(job)
         cmd = list(mode["command"])
         if mode.get("uses_time_limit"):
             cmd += mode.get("time_limit_args", [])
-        cmd = [re.sub(r"\{(\w+)\}", lambda m: subs.get(m.group(1), m.group(0)), a) for a in cmd]
-        exe = self.workspace / mode["cwd"] / cmd[0]
+        cmd = [self._apply_subs(a, subs) for a in cmd]
+        exe = self._mode_cwd(mode) / cmd[0]
         if cmd[0] == "python":
             cmd[0] = sys.executable  # serverless images may have no "python" on PATH
         elif cmd[0] == "node":
@@ -196,9 +209,13 @@ class Demo:
                 return
             job["status"] = "running"
             job["_t0"] = time.time()
-            cwd = self.workspace / job["_mode"]["cwd"]
+            cwd = self._mode_cwd(job["_mode"])
             try:
                 env = dict(os.environ)
+                subs = self._subs(job)
+                for k, v in (job["_mode"].get("env") or {}).items():
+                    if k not in os.environ:
+                        env[k] = self._apply_subs(v, subs)
                 # serverless runtimes add site-packages through sys.path: pass it on so Python CLIs can import numpy/shapely
                 env["PYTHONPATH"] = os.pathsep.join(p for p in sys.path if p)
                 proc = subprocess.Popen(self._build_cmd(job), cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)
