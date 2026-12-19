@@ -1,6 +1,8 @@
 # Bộ nhớ đệm Python
 __pycache__/
 *.pyc
+# Node / TypeScript
+node_modules/
 # File tạm và đầu ra thử
 *.tmp
 *.out
