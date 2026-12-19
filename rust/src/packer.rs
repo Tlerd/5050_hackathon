@@ -2438,6 +2438,7 @@ pub fn pack_data(data: &InputData, cfg: &SearchConfig, t_start: Instant) -> Pack
     }
 
     let mut final_best = best_mutex.into_inner().unwrap();
+    crate::sparrow_sep::trace_line(&format!("phase12 sets={} t={:.2}", final_best.sets, t_start.elapsed().as_secs_f64()));
 
     // Phase 3: Sparrow-style overlap-then-push-out separation for n+1 (and n+2 if time remains).
     if cfg.enable_sparrow_sep && t_start.elapsed().as_secs_f64() < han - 0.3 {

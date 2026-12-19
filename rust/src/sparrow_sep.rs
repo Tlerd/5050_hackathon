@@ -2102,6 +2102,16 @@ where
     (solved_snap, total_rounds)
 }
 
+/// Append one line to the file named by env `XEP_TRACE_FILE` (measurement only; off when unset).
+pub fn trace_line(msg: &str) {
+    if let Some(path) = std::env::var_os("XEP_TRACE_FILE") {
+        use std::io::Write;
+        if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(path) {
+            let _ = writeln!(f, "{msg}");
+        }
+    }
+}
+
 /// Try to squeeze `target_sets` (n+1, then n+2, ...) using Sparrow-style overlap-then-push-out
 /// separation until `deadline`. Returns `Some` if at least one extra complete set was packed
 /// with zero overlap and clearance >= `cfg.sep_gap`.
@@ -2201,6 +2211,7 @@ where
             let (output, used_len) = snap_to_output(protos, &win_snap, target_sets, l, w);
             cur_sets = target_sets;
             cur_snap = win_snap;
+            trace_line(&format!("sparrow sets={} t={:.2}", target_sets, t_start.elapsed().as_secs_f64()));
             best_outcome = Some(SepSqueezeOutcome {
                 sets: target_sets,
                 used_len,
