@@ -1,6 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "outputDirectory": "public",
   "rewrites": [
     {
       "source": "/api/:path*",
@@ -10,9 +9,9 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 120,
-      "includeFiles": "{backend/server/**,backend/config/**,backend/vendor/**,python/kiem_tra.py,python/xep_hinh.py,tools/giai_v4.py,tools/lattice_v2.py,tools/ghep_cap.py,results/v4_config.json,ITHackathon/train/**}"
+      "includeFiles": "{backend/server/**,backend/config/**,backend/vendor/**,python/kiem_tra.py,python/xep_hinh.py,tools/giai_v4.py,tools/lattice_v2.py,tools/ghep_cap.py,results/v4_config.json,ITHackathon/train/**}",
+      "excludeFiles": "{public/**,frontend/**,tests/**,docs/**,results/**,archive/**,rust/**,typescript/**}"
     }
   },
-  "buildCommand": "mkdir -p public && cp -r frontend/. public/",
-  "framework": null
+  "buildCommand": "mkdir -p public && cp -r frontend/. public/"
 }
