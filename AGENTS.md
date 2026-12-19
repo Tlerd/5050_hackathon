@@ -27,3 +27,9 @@ Read first: `MAP.md` (where things are, how to run them), then `PROGRESS.md` (wh
 - Rust tests: `cargo test --release --manifest-path rust/Cargo.toml`
 - One file end to end: `python tools/giai_v4.py ITHackathon/train/set_000005.json out.json`
   then `python python/kiem_tra.py ITHackathon/train/set_000005.json out.json`
+
+## Agy (Antigravity CLI)
+
+- `agy` is at `C:\Users\nguye\AppData\Local\agy\bin\agy`. Its default model is `gemini-helium-high` (Helium).
+- Neon is a model of agy too. The user names it for writing code. Claude Code only reviews the result and does not rewrite it.
+- Split of work for web UI changes: agy writes the code, Claude Code reads the diff, runs the page in Playwright, and reports problems.
