@@ -96,6 +96,27 @@
             "{safety_margin}"
           ]
         },
+        "deep_sparrow_fast": {
+          "label": "Deep + Sparrow nhanh",
+          "description": "Deep + Sparrow có luật dừng theo mật độ (max_density 0.8478): bỏ thử n+1 vô vọng, thường xong trong 20-40 s.",
+          "cwd": "@root",
+          "command": [
+            "backend/vendor/v4/xep_rust",
+            "{input}",
+            "{output}",
+            "--mode",
+            "deep",
+            "--config",
+            "results/fast_density_config.json"
+          ],
+          "uses_time_limit": true,
+          "time_limit_args": [
+            "--time-limit",
+            "{time_limit}",
+            "--safety-margin",
+            "{safety_margin}"
+          ]
+        },
         "v4": {
           "label": "v4 + tròn chính xác",
           "description": "Thuật toán hiện tại: Rust + Sparrow chạy song song với lưới, giữ bộ tốt hơn; file có hình tròn dùng tròn chính xác.",
