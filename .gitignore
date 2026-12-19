@@ -15,6 +15,10 @@ archive/kq_hop_bao/
 tests/test_tron/kq_*.json
 tests/test_tron/so_sanh_*.json
 results/do_gio_tmp/
+results/rust_1000_tmp/
+results/tmp_diag/
+results/chinh_rust_tmp/
+results/rust_sau_tmp/
 results/kq_*.json
 # Mọi file lớn hơn 50 MB nên thêm vào đây khi xuất hiện (hiện chưa có)
 

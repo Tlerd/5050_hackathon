@@ -1,0 +1,8 @@
+fast_v3_softcap.json set_000000 30 True 0.8364 41.1
+fast_v3_softcap.json set_000005 21 True 0.8006 24.4
+fast_v3_softcap.json tron_nhieu_co 25 True 0.8412 25.4
+fast_v3_softcap.json tron_tron_da_giac_1 44 True 0.8393 23.5
+fast_v3_softcap_thr7.json set_000000 30 True 0.8364 38.3
+fast_v3_softcap_thr7.json set_000005 21 True 0.8006 24.8
+fast_v3_softcap_thr7.json tron_nhieu_co 25 True 0.8412 25.2
+fast_v3_softcap_thr7.json tron_tron_da_giac_1 44 True 0.8393 23.6

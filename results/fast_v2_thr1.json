@@ -1,0 +1,23 @@
+{
+ "mode": "deep",
+ "seed": 42,
+ "time_limit": 85.0,
+ "safety_margin": 3.0,
+ "threads": 1,
+ "rust_phase_budget_ratio": 0.25,
+ "enable_sparrow_sep": true,
+ "sparrow_sep": {
+  "sep_gap": 1.003,
+  "iter_no_imprv_limit": 120,
+  "strike_limit": 3,
+  "n_container_samples": 50,
+  "n_focussed_samples": 25,
+  "n_coord_descents": 3,
+  "sampler_angles": 4,
+  "lbf_restart_every": 3,
+  "solution_pool_stddev": 0.25,
+  "large_item_ch_percentile": 0.75,
+  "max_density": 0.8478,
+  "sep_threads": 1
+ }
+}
