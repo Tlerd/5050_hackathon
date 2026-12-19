@@ -63,8 +63,10 @@ pub struct SparrowSepConfig {
     /// Give up on a target set count after this many seconds without solving it.
     /// 0 disables the early stop (old behaviour: search until the deadline).
     pub stall_seconds: f64,
-    /// Restart a separation round when its best loss has not improved by 2% for this many seconds (0 = never).
+    /// Restart a separation round when, over the last `round_stall_seconds`, its best loss fell by less than
+    /// `round_stall_gain` (a fraction, e.g. 0.25 = 25%). 0 seconds = never.
     pub round_stall_seconds: f64,
+    pub round_stall_gain: f64,
     /// Density stop rule: do not try a target whose inflated density (n*A'_set/(L*W)) exceeds this. 0 = off.
     pub max_density: f64,
     /// Parallel independent attempts per n+1 target (1 = old behaviour).
@@ -105,6 +107,7 @@ impl Default for SparrowSepConfig {
             large_item_ch_percentile: 0.75,
             stall_seconds: 0.0,
             round_stall_seconds: 0.0,
+            round_stall_gain: 0.25,
             max_density: 0.0,
             sep_threads: 1,
             jump_seconds: 0.0,
@@ -1767,14 +1770,27 @@ fn separate_until_feasible_or_stuck(
     let dbg = std::env::var_os("XEP_DEBUG_SEP").is_some();
     let swap_enabled = std::env::var("XEP_SWAP").map(|v| v == "1").unwrap_or(false);
     let mut n_iter_total = 0usize;
-    let mut t_last_imp = t_start.elapsed().as_secs_f64();
-    let stalled = |last: f64| cfg.round_stall_seconds > 0.0 && t_start.elapsed().as_secs_f64() - last >= cfg.round_stall_seconds;
+    let t_round = t_start.elapsed().as_secs_f64();
+    let mut loss_hist: Vec<(f64, f64)> = vec![(t_round, min_loss)];
+    let stalled = |hist: &Vec<(f64, f64)>, now_loss: f64| -> bool {
+        let win = cfg.round_stall_seconds;
+        if win <= 0.0 {
+            return false;
+        }
+        let now = t_start.elapsed().as_secs_f64();
+        if now - t_round < win {
+            return false;
+        }
+        // best loss as it stood `win` seconds ago
+        let then = hist.iter().rev().find(|(t, _)| *t <= now - win).map(|(_, l)| *l).unwrap_or(now_loss);
+        now_loss > then * (1.0 - cfg.round_stall_gain)
+    };
 
-    while n_strikes < cfg.strike_limit && !timed_out(t_start, deadline) && !stalled(t_last_imp) {
+    while n_strikes < cfg.strike_limit && !timed_out(t_start, deadline) && !stalled(&loss_hist, min_loss) {
         let mut n_no_imprv = 0usize;
         let initial_strike_loss = ct.total_loss();
 
-        while n_no_imprv < cfg.iter_no_imprv_limit && !timed_out(t_start, deadline) && !stalled(t_last_imp) {
+        while n_no_imprv < cfg.iter_no_imprv_limit && !timed_out(t_start, deadline) && !stalled(&loss_hist, min_loss) {
             n_iter_total += 1;
             rng.shuffle(&mut order);
             let mut moved_any = false;
@@ -1805,11 +1821,11 @@ fn separate_until_feasible_or_stuck(
             } else if loss < min_loss {
                 if loss < min_loss * 0.98 {
                     n_no_imprv = 0;
-                    t_last_imp = t_start.elapsed().as_secs_f64();
                 }
                 min_snap = layout.snapshot();
                 min_ct = ct.clone();
                 min_loss = loss;
+                loss_hist.push((t_start.elapsed().as_secs_f64(), min_loss));
             } else {
                 n_no_imprv += 1;
             }
@@ -1884,6 +1900,9 @@ fn separate_until_feasible_or_stuck(
         }
     }
 
+    if dbg && min_loss > 0.0 && !timed_out(t_start, deadline) && stalled(&loss_hist, min_loss) {
+        eprintln!("[STALL] round restart min_loss={min_loss:.2} t={:.2}s", t_start.elapsed().as_secs_f64());
+    }
     (min_snap, min_loss)
 }
 

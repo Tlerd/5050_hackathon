@@ -20,6 +20,7 @@
   "max_density": 0.8478,
   "sep_threads": 0,
   "over_cap_seconds": 15,
-  "round_stall_seconds": 25.0
+  "round_stall_seconds": 25.0,
+  "round_stall_gain": 0.25
  }
 }
