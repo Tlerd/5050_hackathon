@@ -1,0 +1,16 @@
+000243 30 valid True sets 7 util 0.6929 sec 27.2 ub 9
+000134 30 valid True sets 25 util 0.7555 sec 27.3 ub 32
+000243 85 valid True sets 7 util 0.6929 sec 82.1 ub 9
+000134 85 valid True sets 25 util 0.7555 sec 82.2 ub 32
+000429 30 valid True sets 25 util 0.7873 sec 27.2 ub 31
+000442 30 valid True sets 34 util 0.7804 sec 27.2 ub 42
+000429 85 valid True sets 25 util 0.7873 sec 82.2 ub 31
+000442 85 valid True sets 34 util 0.7804 sec 82.2 ub 42
+000560 30 valid True sets 10 util 0.7347 sec 27.1 ub 13
+000637 30 valid True sets 10 util 0.7407 sec 27.1 ub 13
+000560 85 valid True sets 10 util 0.7347 sec 82.1 ub 13
+000637 85 valid True sets 10 util 0.7407 sec 82.1 ub 13
+000055 30 valid True sets 14 util 0.7429 sec 27.1 ub 18
+000498 30 valid True sets 12 util 0.7249 sec 27.1 ub 16
+000055 85 valid True sets 14 util 0.7429 sec 82.1 ub 18
+000498 85 valid True sets 12 util 0.7249 sec 82.1 ub 16

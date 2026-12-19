@@ -1,0 +1,10 @@
+set_000005 valid True sets 21 util 0.8006 sec 22.0
+set_000015 valid True sets 10 util 0.7843 sec 21.3
+set_000040 valid True sets 7 util 0.7641 sec 19.4
+set_000047 valid True sets 9 util 0.757 sec 19.1
+set_000007 valid True sets 14 util 0.7615 sec 27.6
+set_000473 valid True sets 23 util 0.7939 sec 27.6
+set_000778 valid True sets 12 util 0.7392 sec 27.7
+set_000021 valid True sets 19 util 0.7696 sec 27.8
+set_000339 valid True sets 24 util 0.7322 sec 27.9
+set_000709 valid True sets 25 util 0.7568 sec 28.0
