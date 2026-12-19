@@ -158,6 +158,7 @@
             </div>
 
             <div class="tb-group" aria-label="Hiển thị">
+              <button type="button" class="btn btn-quiet btn-xs" id="replay-btn" disabled title="Phát lại từng bộ">Phát lại</button>
               <div class="seg" role="radiogroup" aria-label="Tô màu">
                 <label title="Tô màu theo loại mảnh"><input type="radio" name="colorby" value="type" checked><span>Loại</span></label>
                 <label title="Tô màu theo bộ"><input type="radio" name="colorby" value="set"><span>Bộ</span></label>
@@ -190,7 +191,17 @@
 
         <div class="mats" id="mats">
           <figure class="mat" id="mat-a" title="Kéo nền: di chuyển · Cuộn: phóng to · Nháy đúp nền: vừa khung · Kéo mảnh: dời">
-            <figcaption class="mat-cap" id="cap-a"></figcaption>
+            <figcaption class="mat-cap mat-cap-head">
+              <span class="mat-cap-label" id="cap-a"></span>
+              <span class="replay-bar" id="replay-bar" hidden role="status" aria-live="off">
+                <span class="replay-dot" aria-hidden="true"></span>
+                <span class="replay-sets" id="replay-sets"></span>
+                <span class="replay-sep" aria-hidden="true">·</span>
+                <span class="replay-util" id="replay-util"></span>
+                <span class="replay-track" aria-hidden="true"><span id="replay-prog"></span></span>
+                <button type="button" class="replay-skip" id="replay-skip">Bỏ qua</button>
+              </span>
+            </figcaption>
             <div class="ruler" data-ruler></div>
             <div class="canvas" data-canvas></div>
             <div class="scale" data-scale aria-live="off"></div>

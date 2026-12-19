@@ -543,10 +543,30 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .mat + .mat { border-top: 1px solid rgb(255 255 255 / 0.14); }
 .mat-cap { font-size: 11px; display: flex; align-items: center; gap: 6px; }
 .mat-cap:not(:empty) { margin-bottom: 4px; }
+.mat-cap-head { justify-content: space-between; flex-wrap: wrap; min-height: 22px; margin-bottom: 4px; }
+.mat-cap-head:has(.mat-cap-label:empty):has(.replay-bar[hidden]) { display: none; min-height: 0; margin-bottom: 0; }
+.mat-cap-label { display: inline-flex; align-items: center; gap: 6px; }
 .cap-key {
   display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 3px;
   background: var(--chalk); color: #111827; font: 700 10px/1 var(--f-mono);
 }
+.replay-bar {
+  display: inline-flex; align-items: center; gap: 6px; height: 22px;
+  padding: 0 3px 0 8px; border-radius: 999px;
+  background: rgb(0 0 0 / 0.28); border: 1px solid rgb(255 255 255 / 0.18);
+  color: #f8fafc; font: 600 11px/1 var(--f-mono); font-variant-numeric: tabular-nums;
+}
+.replay-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--chalk); animation: pulse 0.9s var(--ease) infinite; flex: none; }
+.replay-sets { color: var(--chalk); }
+.replay-sep { opacity: 0.5; }
+.replay-track { width: 44px; height: 3px; border-radius: 2px; background: rgb(255 255 255 / 0.22); overflow: hidden; flex: none; }
+.replay-track span { display: block; height: 100%; width: 0; background: var(--chalk); transition: width 120ms linear; }
+.replay-skip {
+  height: 16px; padding: 0 7px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgb(255 255 255 / 0.3); background: rgb(255 255 255 / 0.1);
+  color: #f8fafc; font: 600 10px/1 var(--f-sans);
+}
+.replay-skip:hover { background: rgb(255 255 255 / 0.22); border-color: rgb(255 255 255 / 0.55); }
 
 .ruler { height: 22px; overflow: hidden; }
 .ruler-svg { display: block; width: 100%; height: 22px; overflow: visible; }
@@ -586,6 +606,16 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .fabric-pieces > .is-invalid.is-selected {
   stroke: #fef08a;
   stroke-width: 2.8;
+}
+.fabric-pieces > .is-replay-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+}
+.fabric-pieces > .is-replay-enter {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: replay-in var(--replay-dur, 200ms) var(--ease) both;
 }
 .chalk-line { stroke: var(--chalk); stroke-width: 3; stroke-dasharray: 10 6; filter: drop-shadow(0 0 2px rgb(0 0 0 / 0.35)); }
 
@@ -732,6 +762,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 @keyframes slide { from { left: -30%; } to { left: 100%; } }
 @keyframes blink { 50% { opacity: 0.25; } }
 @keyframes rise { from { transform: translate(-50%, 6px); opacity: 0; } }
+@keyframes replay-in { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: scale(1); } }
 
 /* ------------------------------------------------------------ responsive */
 

@@ -18,7 +18,7 @@ export const MAX_ZOOM = 40;
 export class FabricView {
   /**
    * @param {HTMLElement} root  element with [data-ruler], [data-canvas], [data-scale] children
-   * @param {{tooltip: HTMLElement, editable?: boolean, onViewChange?: Function, onPieceSelect?: Function, onPieceDrag?: Function, onPieceCommit?: Function}} opts
+   * @param {{tooltip: HTMLElement, editable?: boolean, onViewChange?: Function, onPieceSelect?: Function, onPieceDrag?: Function, onPieceCommit?: Function, onInteract?: Function}} opts
    */
   constructor(root, opts) {
     this.root = root;
@@ -84,6 +84,8 @@ export class FabricView {
   /** @param {{problem, placements, colorBy: "type"|"set", label: string}|null} data */
   render(data) {
     this.data = data;
+    this.root.classList.remove("is-replaying");
+    this.piecesG.style.removeProperty("--replay-dur");
     this.piecesG.replaceChildren();
     this.pieceEls = [];
     this.selectedIdx = null;
@@ -153,6 +155,34 @@ export class FabricView {
     for (const el of this.pieceEls) {
       if (!el) continue;
       el.setAttribute("fill", colorBy === "set" ? setColor(+el.dataset.set) : typeColor(typeIdx.get(el.dataset.piece) ?? 0));
+    }
+  }
+
+  beginReplay(animMs = 200) {
+    this.piecesG.style.setProperty("--replay-dur", `${animMs}ms`);
+    this.root.classList.add("is-replaying");
+    for (const el of this.pieceEls) {
+      if (!el) continue;
+      el.classList.add("is-replay-hidden");
+      el.classList.remove("is-replay-enter");
+    }
+  }
+
+  revealReplayPieces(indices) {
+    for (const idx of indices) {
+      const el = this.pieceEls[idx];
+      if (!el) continue;
+      el.classList.remove("is-replay-hidden");
+      el.classList.add("is-replay-enter");
+    }
+  }
+
+  endReplay() {
+    this.root.classList.remove("is-replaying");
+    this.piecesG.style.removeProperty("--replay-dur");
+    for (const el of this.pieceEls) {
+      if (!el) continue;
+      el.classList.remove("is-replay-hidden", "is-replay-enter");
     }
   }
 
@@ -270,6 +300,7 @@ export class FabricView {
 
     this.svg.addEventListener("pointerdown", (e) => {
       if (e.button !== 0) return;
+      this.opts.onInteract?.(this);
       const idxAttr = e.target.dataset?.idx;
       if (this.editable && idxAttr != null && this.data?.placements?.[Number(idxAttr)]) {
         const idx = Number(idxAttr);
@@ -366,6 +397,7 @@ export class FabricView {
       "wheel",
       (e) => {
         e.preventDefault();
+        this.opts.onInteract?.(this);
         const rect = this.svg.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
         const dy = Math.max(-240, Math.min(240, e.deltaY));

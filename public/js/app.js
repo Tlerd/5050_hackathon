@@ -13,6 +13,7 @@ import {
 } from "./geometry.js";
 import { HistoryStack } from "./history.js";
 import { FabricView, MAX_ZOOM, escapeHtml, svgToPng } from "./fabric.js";
+import { ReplayController } from "./replay.js";
 
 const $ = (id) => document.getElementById(id);
 const nf = new Intl.NumberFormat("vi-VN");
@@ -120,6 +121,7 @@ function syncZoomUI(view, L) {
 }
 
 function onViewChange(view, src) {
+  if (replay.isPlaying) replay.skip();
   if (src.opts.editable) syncZoomUI(view, src.L);
   if (syncing || !S.split) return;
   syncing = true;
@@ -128,11 +130,13 @@ function onViewChange(view, src) {
 }
 
 function onPieceSelect(idx) {
+  if (replay.isPlaying) replay.skip();
   S.selectedIdx = idx;
   refreshEditControls();
 }
 
 function onPieceDrag(idx, updated) {
+  if (replay.isPlaying) replay.skip();
   S.workingPlacements[idx] = updated;
   if (dragRaf) return;
   dragRaf = requestAnimationFrame(() => {
@@ -142,6 +146,7 @@ function onPieceDrag(idx, updated) {
 }
 
 function onPieceCommit(idx, orig, final) {
+  if (replay.isPlaying) replay.skip();
   if (dragRaf) {
     cancelAnimationFrame(dragRaf);
     dragRaf = 0;
@@ -153,6 +158,33 @@ function onPieceCommit(idx, orig, final) {
   renderIO();
 }
 
+const replay = new ReplayController({
+  onStart({ totalSets, animMs }) {
+    viewA.beginReplay(animMs);
+    $("replay-sets").textContent = `Bộ 0/${nf.format(totalSets)}`;
+    $("replay-util").textContent = `${nf2.format(0)}%`;
+    $("replay-prog").style.width = "0%";
+    $("replay-bar").hidden = false;
+  },
+  onStep({ step, totalSets, util, newIndices }) {
+    viewA.revealReplayPieces(newIndices);
+    $("replay-sets").textContent = `Bộ ${nf.format(step)}/${nf.format(totalSets)}`;
+    $("replay-util").textContent = `${nf2.format(util * 100)}%`;
+    $("replay-prog").style.width = `${((step / totalSets) * 100).toFixed(1)}%`;
+  },
+  onFinish() {
+    viewA.endReplay();
+    $("replay-bar").hidden = true;
+  },
+});
+
+function startReplay() {
+  const job = S.jobs.get(S.workingJobId);
+  const input = job ? S.inputs.get(job.inputKey) : null;
+  if (!job || !input || !S.workingPlacements.length) return;
+  replay.play(S.workingPlacements, input.problem);
+}
+
 const viewA = new FabricView($("mat-a"), {
   tooltip,
   editable: true,
@@ -160,6 +192,7 @@ const viewA = new FabricView($("mat-a"), {
   onPieceSelect,
   onPieceDrag,
   onPieceCommit,
+  onInteract: () => replay.skip(),
 });
 const viewB = new FabricView($("mat-b"), {
   tooltip,
@@ -645,6 +678,7 @@ async function startRun(langId, modeId, { focus = true } = {}) {
       renderStage();
       renderCompare();
       onJobFinished(rec);
+      if (rec.status === "done" && rec.id === S.focusA) startReplay();
       return rec;
     }
     const { job_id } = await api.startRun(payload);
@@ -729,6 +763,7 @@ async function pollOnce() {
         if (!ACTIVE.has(job.status)) onJobFinished(job);
         renderStage();
         renderCompare();
+        if (job.status === "done" && job.id === S.focusA) startReplay();
       }
       if (!S.online) regained();
     } catch (err) {
@@ -808,6 +843,7 @@ function renderLive(job) {
 // ---------------------------------------------------------------- working layout & client-side edits
 
 function clearWorkingLayout() {
+  replay.stop(true);
   S.workingJobId = null;
   S.workingPlacements = [];
   S.selectedIdx = null;
@@ -820,6 +856,7 @@ function clearWorkingLayout() {
 }
 
 function loadWorkingLayout(job) {
+  replay.stop(true);
   const input = S.inputs.get(job.inputKey);
   S.workingJobId = job.id;
   S.workingPlacements = clonePlacements(job.result.layout?.placements ?? []);
@@ -880,10 +917,12 @@ function refreshEditControls() {
   $("undo-btn").disabled = !S.history.canUndo;
   $("redo-btn").disabled = !S.history.canRedo;
   $("reset-btn").disabled = !S.history.isDirty;
+  $("replay-btn").disabled = !hasJob;
   $("edited-tag").hidden = !S.history.isDirty;
 }
 
 function rotateSelected(deg) {
+  if (replay.isPlaying) replay.skip();
   if (S.selectedIdx == null) return;
   const before = S.workingPlacements[S.selectedIdx];
   if (!before || !Array.isArray(before.vertices)) return;
@@ -909,14 +948,17 @@ function applyHistoryEntry(entry, field) {
 }
 
 function doUndo() {
+  if (replay.isPlaying) replay.skip();
   applyHistoryEntry(S.history.undo(), "before");
 }
 
 function doRedo() {
+  if (replay.isPlaying) replay.skip();
   applyHistoryEntry(S.history.redo(), "after");
 }
 
 function doReset() {
+  if (replay.isPlaying) replay.skip();
   const job = S.jobs.get(S.workingJobId);
   if (!job?.result?.layout) return;
   loadWorkingLayout(job);
@@ -930,6 +972,8 @@ $("rot-90").addEventListener("click", () => rotateSelected(90));
 $("undo-btn").addEventListener("click", doUndo);
 $("redo-btn").addEventListener("click", doRedo);
 $("reset-btn").addEventListener("click", doReset);
+$("replay-btn").addEventListener("click", startReplay);
+$("replay-skip").addEventListener("click", () => replay.skip());
 
 document.addEventListener("keydown", (e) => {
   const tag = e.target?.tagName;
@@ -948,10 +992,16 @@ document.addEventListener("keydown", (e) => {
     if (S.selectedIdx != null) { e.preventDefault(); rotateSelected(e.shiftKey ? -15 : 15); }
     return;
   }
-  if (e.key === "Escape" && S.selectedIdx != null) {
-    S.selectedIdx = null;
-    viewA.setSelected(null);
-    refreshEditControls();
+  if (e.key === "Escape") {
+    if (replay.isPlaying) {
+      replay.skip();
+      return;
+    }
+    if (S.selectedIdx != null) {
+      S.selectedIdx = null;
+      viewA.setSelected(null);
+      refreshEditControls();
+    }
   }
 });
 
@@ -1081,6 +1131,7 @@ $("dl-json").addEventListener("click", () => {
 });
 
 $("dl-png").addEventListener("click", async () => {
+  if (replay.isPlaying) replay.skip();
   const job = S.jobs.get(S.focusA);
   if (!job?.result) return;
   const btn = $("dl-png");
