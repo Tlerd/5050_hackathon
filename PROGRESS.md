@@ -28,6 +28,7 @@ Utilisation = piece area of the packed sets / sheet area. "200 held-out" = files
 | Pair clustering, 180-degree self pairs (Elkeran 2013), `XEP_PAIR=1` | `tools/ghep_cap.py` | stopped after 58 files: 58/58 valid, 77.78% vs 78.49%, 0 better / 48 same / 10 worse (`results/y1_pair_holdout200.txt`). A rigid pair takes away freedom from Sparrow | off |
 | Exact circles in phase 1/2, `XEP_EXACT_CIRCLE=1` | `packer.rs` | 21 circle files, 1 seed: 21/21 valid, 3 better / 18 same / 0 worse, sets 5492 vs 5467 (`results/y3_circle_*.txt`). Held-out has no circles: no change there | on for circle files |
 | Jump to density-predicted n, 10 s (fast-search-v2 step) then Sparrow squeeze, `jump_seconds=10` in `results/v4_jump_config.json` | `sparrow_sep.rs` | 200/200 valid, 78.25% vs 78.27%, 3 better / 193 same / 4 worse, sets 3561 vs 3562, mean 60.4 s, max 82.9 s (`results/z1_jump_holdout200.txt`) | off (noise level) |
+| Mixed styles on one sheet, `tools/tron_kieu.py` (demo, not for the contest) | `docs/tron_kieu.md` | 4 mixes of train files 0/1/2, 1 seed, 40 s: all valid; util mixed vs separate 76.08/79.31, 82.65/80.94, 80.01/79.45, 75.64/79.86 | demo only, solver unchanged |
 
 ## Open ideas
 
