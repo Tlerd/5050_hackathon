@@ -97,6 +97,78 @@ def pigeonhole_ub(problem, g=1.0):
     return best
 
 
+def area_ub(problem, g=1.0):
+    """Proven upper bound on the set count from areas.
+
+    Offset every piece by g/2. Two pieces are >= g apart, so the offset pieces do not overlap. They lie in the sheet
+    offset by g/2, area (L+g)(W+g). One set needs sum_i q_i * area(piece_i offset by g/2). Shapely draws the arc as an
+    inscribed polygon, so its offset area is a little too small, and the bound stays valid (it can only grow).
+    """
+    from shapely.geometry import Polygon
+    L, W = problem.get("L", 6000), problem.get("W", 1500)
+    r = g / 2.0
+    tot = 0.0
+    for pc in problem["pieces"]:
+        if pc.get("radius"):
+            a = math.pi * (float(pc["radius"]) + r) ** 2
+        else:
+            a = Polygon(pc["vertices"]).buffer(r, quad_segs=16).area
+        tot += pc["quantity"] * a
+    return int(math.floor((L + g) * (W + g) / tot + 1e-9))
+
+
+def portfolio_size():
+    """Number of Rust searches that run at the same time (XEP_PORTFOLIO: unset or 1 = one search, as before; 0 = by cores)."""
+    v = os.environ.get("XEP_PORTFOLIO", "1")
+    k = int(v) if v.isdigit() else 1
+    if k == 0:
+        k = max(1, min(4, (os.cpu_count() or 1) // 4))
+    return max(1, k)
+
+
+def run_portfolio(binp, rinp, td, cfg, k, tl, safety, ub, check):
+    """Run k Rust searches with different seeds at once. Stop all when one reaches the proven bound `ub`.
+
+    Each search gets (sep threads) = cores // k, or XEP_SEP_THREADS when set. Returns the best valid layout (dict) or None.
+    With k = 1 this is the plain single run.
+    """
+    base = json.loads(Path(cfg).read_text(encoding="utf-8"))
+    cores = os.cpu_count() or 1
+    env_t = int(os.environ.get("XEP_SEP_THREADS", "0") or 0)
+    procs = []
+    for i in range(k):
+        c = json.loads(json.dumps(base))
+        seed = int(c.get("seed", 42)) + 1000 * i
+        if k > 1:
+            c.setdefault("sparrow_sep", {})["sep_threads"] = env_t or max(1, cores // k)
+        cpath = Path(td) / f"cfg_p{i}.json"
+        cpath.write_text(json.dumps(c), encoding="utf-8")
+        rpath = Path(td) / f"rust_p{i}.json"
+        cmd = [binp, rinp, str(rpath), "--mode", "deep", "--config", str(cpath), "--seed", str(seed),
+               "--time-limit", str(tl), "--safety-margin", str(safety)]
+        procs.append((subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL), rpath))
+    best, done = None, set()
+    try:
+        while len(done) < len(procs):
+            time.sleep(0.2)
+            for i, (p, rpath) in enumerate(procs):
+                if i in done or p.poll() is None:
+                    continue
+                done.add(i)
+                if rpath.exists():
+                    out = json.loads(rpath.read_text(encoding="utf-8"))
+                    res = check(out)
+                    if res["valid"] and (best is None or res["sets"] > best[0]):
+                        best = (res["sets"], out)
+            if best is not None and ub and best[0] >= ub:
+                break  # the bound is reached: nothing better exists
+    finally:
+        for p, _ in procs:
+            if p.poll() is None:
+                p.kill()
+    return best[1] if best else None
+
+
 def main():
     inp, outp = sys.argv[1], sys.argv[2]
     t0 = time.time()
@@ -131,7 +203,10 @@ def main():
         # Two-tier starts (separate large items first) helped only on files with circles (+2 sets on 3/3 seeds
         # for mixed circles, noise elsewhere), so they are switched on only there. XEP_TWO_TIER=0/1 overrides.
         c = json.loads(Path(cfg).read_text(encoding="utf-8"))
-        ub = pigeonhole_ub(problem) if os.environ.get("XEP_UPPER_BOUND") != "0" else None
+        ub = None
+        if os.environ.get("XEP_UPPER_BOUND") != "0":
+            cands = [b for b in (pigeonhole_ub(problem), area_ub(problem)) if b]
+            ub = min(cands) if cands else None  # both bounds are proven, so the smaller one is too
         if ub:
             c.setdefault("sparrow_sep", {})["max_sets"] = int(ub)
         tt_flag = os.environ.get("XEP_TWO_TIER")
@@ -147,11 +222,10 @@ def main():
             if pair_info:
                 rinp = str(Path(td) / "paired.json")
                 Path(rinp).write_text(json.dumps(paired), encoding="utf-8")
-        subprocess.run([binp, rinp, str(rout), "--mode", "deep", "--config", cfg,
-                        "--time-limit", str(tl - (time.time() - t0)), "--safety-margin", str(safety)],
-                       capture_output=True, text=True)
-        if rout.exists():
-            out = json.loads(rout.read_text(encoding="utf-8"))
+        k = portfolio_size()
+        rout = run_portfolio(binp, rinp, td, cfg, k, tl - (time.time() - t0), safety, ub, lambda o: validate_layout(problem, o))
+        if rout is not None:
+            out = rout
             if pair_info:
                 out = ghep_cap.expand(out, pair_info)
             res = validate_layout(problem, out)
