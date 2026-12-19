@@ -63,6 +63,8 @@ pub struct SparrowSepConfig {
     /// Give up on a target set count after this many seconds without solving it.
     /// 0 disables the early stop (old behaviour: search until the deadline).
     pub stall_seconds: f64,
+    /// Restart a separation round when its best loss has not improved by 2% for this many seconds (0 = never).
+    pub round_stall_seconds: f64,
     /// Density stop rule: do not try a target whose inflated density (n*A'_set/(L*W)) exceeds this. 0 = off.
     pub max_density: f64,
     /// Parallel independent attempts per n+1 target (1 = old behaviour).
@@ -102,6 +104,7 @@ impl Default for SparrowSepConfig {
             solution_pool_stddev: 0.25,
             large_item_ch_percentile: 0.75,
             stall_seconds: 0.0,
+            round_stall_seconds: 0.0,
             max_density: 0.0,
             sep_threads: 1,
             jump_seconds: 0.0,
@@ -1764,12 +1767,14 @@ fn separate_until_feasible_or_stuck(
     let dbg = std::env::var_os("XEP_DEBUG_SEP").is_some();
     let swap_enabled = std::env::var("XEP_SWAP").map(|v| v == "1").unwrap_or(false);
     let mut n_iter_total = 0usize;
+    let mut t_last_imp = t_start.elapsed().as_secs_f64();
+    let stalled = |last: f64| cfg.round_stall_seconds > 0.0 && t_start.elapsed().as_secs_f64() - last >= cfg.round_stall_seconds;
 
-    while n_strikes < cfg.strike_limit && !timed_out(t_start, deadline) {
+    while n_strikes < cfg.strike_limit && !timed_out(t_start, deadline) && !stalled(t_last_imp) {
         let mut n_no_imprv = 0usize;
         let initial_strike_loss = ct.total_loss();
 
-        while n_no_imprv < cfg.iter_no_imprv_limit && !timed_out(t_start, deadline) {
+        while n_no_imprv < cfg.iter_no_imprv_limit && !timed_out(t_start, deadline) && !stalled(t_last_imp) {
             n_iter_total += 1;
             rng.shuffle(&mut order);
             let mut moved_any = false;
@@ -1800,6 +1805,7 @@ fn separate_until_feasible_or_stuck(
             } else if loss < min_loss {
                 if loss < min_loss * 0.98 {
                     n_no_imprv = 0;
+                    t_last_imp = t_start.elapsed().as_secs_f64();
                 }
                 min_snap = layout.snapshot();
                 min_ct = ct.clone();
