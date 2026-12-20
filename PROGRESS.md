@@ -29,6 +29,7 @@ Utilisation = piece area of the packed sets / sheet area. "200 held-out" = files
 | Exact circles in phase 1/2, `XEP_EXACT_CIRCLE=1` | `packer.rs` | 21 circle files, 1 seed: 21/21 valid, 3 better / 18 same / 0 worse, sets 5492 vs 5467 (`results/y3_circle_*.txt`). Held-out has no circles: no change there | on for circle files |
 | Jump to density-predicted n, 10 s (fast-search-v2 step) then Sparrow squeeze, `jump_seconds=10` in `results/v4_jump_config.json` | `sparrow_sep.rs` | 200/200 valid, 78.25% vs 78.27%, 3 better / 193 same / 4 worse, sets 3561 vs 3562, mean 60.4 s, max 82.9 s (`results/z1_jump_holdout200.txt`) | off (noise level) |
 | Stop rule from traces (stall Y s after last gain, density-dependent Y), 800 train files | `docs/luat_dung.md`, `tools/phan_tich_dung.py` | gains arrive late with a long tail: Y=30 s loses 102/800 files (40.6 s), Y=60 s loses 19 (57.7 s), best density rule 11 lost for 60.4 s vs 61.4 s; oracle 30 s not knowable | off, v4 unchanged |
+| Slow-file analysis: what files reach the last set after 45 s (83/800), seeds 7/99 on 6 of them | `docs/file_cham.md`, `tools/phan_tich_cham.py` | 4 of 6 really slow, 2 luck; slow = more sets (23 vs 15), small set (3.6% vs 5.3% of sheet), one big piece, density > 0.80; shape (convexity, aspect) does not separate | analysis only |
 
 ## Open ideas
 

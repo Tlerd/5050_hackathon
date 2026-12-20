@@ -1,0 +1,6 @@
+{"name": "set_000442", "sets": 35, "valid": true, "util": 0.8034, "sec": 82.4, "source": "rust", "trace": [["phase12", 33, 8.2], ["sparrow", 34, 14.8], ["sparrow", 35, 28.36]]}
+{"name": "set_000815", "sets": 20, "valid": true, "util": 0.7791, "sec": 82.4, "source": "rust", "trace": [["phase12", 18, 8.2], ["sparrow", 19, 8.49], ["sparrow", 20, 9.98]]}
+{"name": "set_000918", "sets": 13, "valid": true, "util": 0.7942, "sec": 62.2, "source": "rust", "trace": [["phase12", 11, 8.2], ["sparrow", 12, 8.38], ["sparrow", 13, 46.84]]}
+{"name": "set_000429", "sets": 26, "valid": true, "util": 0.8188, "sec": 81.1, "source": "rust", "trace": [["phase12", 24, 8.2], ["sparrow", 25, 10.5], ["sparrow", 26, 65.62]]}
+{"name": "set_000663", "sets": 19, "valid": true, "util": 0.8126, "sec": 56.6, "source": "rust", "trace": [["phase12", 17, 8.2], ["sparrow", 18, 8.83], ["sparrow", 19, 41.22]]}
+{"name": "set_000791", "sets": 6, "valid": true, "util": 0.6917, "sec": 82.3, "source": "rust", "trace": [["phase12", 6, 8.2]]}

@@ -1,0 +1,16 @@
+files 800 slow(>45s) 83 fast(<=15s) 451
+feature         slow med  fast med   all med  slow/fast
+sets              23.000    15.000    17.000  1.53
+pieces_per_set    22.000    26.000    25.000  0.85
+types             11.000    12.000    12.000  0.92
+set_area_share     0.036     0.053     0.047  0.68
+dens               0.810     0.774     0.788  1.05
+free_in_sets       5.116     4.265     4.555  1.20
+aspect_w           2.994     2.750     2.790  1.09
+thin_w             0.437     0.417     0.422  1.05
+convex_w           0.890     0.893     0.893  1.00
+min_convex         0.832     0.834     0.834  1.00
+big_share          0.154     0.115     0.129  1.33
+small_frac         0.441     0.414     0.423  1.07
+area_cv            1.089     1.059     1.086  1.03
+n_gains            2.000     1.000     1.000  2.00
