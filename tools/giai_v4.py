@@ -103,6 +103,7 @@ def main():
     problem = json.loads(Path(inp).read_text(encoding="utf-8"))
     exe = "xep_rust.exe" if os.name == "nt" else "xep_rust"
     binp = os.environ.get("XEP_BIN") or first_existing(HERE / exe, ROOT / "rust" / "target" / "release" / exe)
+    binp = os.path.abspath(binp)  # a relative XEP_BIN broke the child processes
     cfg = os.environ.get("XEP_CONFIG") or first_existing(HERE / "config.json", ROOT / "results" / "v4_config.json")
     tl = float(os.environ.get("XEP_TIME_LIMIT", "85"))
     safety = float(os.environ.get("XEP_SAFETY", "3"))
