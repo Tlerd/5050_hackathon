@@ -4,7 +4,7 @@
 import { placementDistance, segmentToSegmentDistSq } from "./geometry.js";
 
 function round6(v) {
-  const r = Math.round(v * 1e6) / 1e6;
+  const r = Math.round(v * 1e10) / 1e10; // 6 decimals put edge pieces ~1e-6 outside the page frame
   return r === 0 ? 0 : r;
 }
 
@@ -125,6 +125,8 @@ export function toBtcLayout(problem, placements) {
  * Rotate each polygon by stepDeg * (1 + k % 6) degrees about its centroid and
  * shift back inside [0, L] x [0, W]. Circles are skipped.
  */
+const EDGE_MARGIN = 1e-4;
+
 export function jitterPlacements(problem, placements, stepDeg = 1e-5) {
   const L = problem?.L ?? 6000;
   const W = problem?.W ?? 1500;
@@ -142,7 +144,9 @@ export function jitterPlacements(problem, placements, stepDeg = 1e-5) {
     delete q.x;
     delete q.y;
 
-    const d = ((stepDeg * (1 + (k % 6))) * Math.PI) / 180;
+    // Distinct tilt per piece (golden-ratio spread): two same-type pieces with the same
+    // tilt keep parallel edges, and the BTC page flags those as touching.
+    const d = ((stepDeg * (1 + ((k * 0.6180339887498949) % 1))) * Math.PI) / 180;
     const c = Math.cos(d);
     const s = Math.sin(d);
     const [cx, cy] = centroid(m.vertices);
@@ -164,8 +168,10 @@ export function jitterPlacements(problem, placements, stepDeg = 1e-5) {
       if (ny > y1) y1 = ny;
     }
 
-    const dx = Math.max(0, -x0) - Math.max(0, x1 - L);
-    const dy = Math.max(0, -y0) - Math.max(0, y1 - W);
+    // Keep a small margin: the page rebuilds each polygon from rotation/x/y and its own
+    // rounding can push a piece sitting exactly on the border outside the frame.
+    const dx = Math.max(0, EDGE_MARGIN - x0) - Math.max(0, x1 - (L - EDGE_MARGIN));
+    const dy = Math.max(0, EDGE_MARGIN - y0) - Math.max(0, y1 - (W - EDGE_MARGIN));
     if (dx !== 0 || dy !== 0) {
       for (let i = 0; i < v.length; i++) {
         v[i][0] += dx;
