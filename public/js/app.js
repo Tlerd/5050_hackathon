@@ -110,7 +110,7 @@ function setupTabs(tabIds) {
   return { tabs, activate };
 }
 
-const inputTabs = setupTabs(["tab-single", "tab-pair"]);
+const inputTabs = setupTabs(["tab-single", "tab-pair", "tab-btc"]);
 setupTabs(["tab-cmp", "tab-io"]);
 
 // ---------------------------------------------------------------- fabric views
@@ -569,6 +569,41 @@ async function handlePairLoad() {
 }
 
 $("pair-load").addEventListener("click", handlePairLoad);
+
+// ---------------------------------------------------------------- BTC tab: run, jitter, BTC-style check
+$("btc-run").addEventListener("click", async () => {
+  const id = $("btc-ds-id").value.trim();
+  if (!id) return showMsg("btc-result", ["Thiếu mã set."]);
+  const btn = $("btc-run");
+  btn.disabled = true;
+  try {
+    let problem;
+    try {
+      problem = await getDatasetProblem(id);
+    } catch (err) {
+      return showMsg("btc-result", [`Không tải được dữ liệu: ${err.message}`]);
+    }
+    $("ds-list").querySelectorAll("input:checked").forEach((i) => (i.checked = false));
+    setInput({ key: `ds:${id}`, kind: "dataset", id, name: id, problem });
+    showMsg("btc-result", ["Đang chạy…"], true);
+    const rec = await startRun(S.lang, S.mode);
+    if (!rec) return showMsg("btc-result", ["Không chạy được."]);
+    while (ACTIVE.has(rec.status)) await new Promise((r) => setTimeout(r, 300));
+    if (rec.status !== "done") return showMsg("btc-result", [rec.error || "Lần chạy lỗi."]);
+    const placements = rec.result.layout?.placements ?? [];
+    const jittered = jitterPlacements(problem, placements);
+    const raw = btcCheck(problem, toBtcLayout(problem, placements).placements).length;
+    const bad = btcCheck(problem, toBtcLayout(problem, jittered).placements).length;
+    const sets = rec.result.sets;
+    showMsg(
+      "btc-result",
+      [`${nf.format(sets)} bộ · BTC: ${bad === 0 ? "hợp lệ" : `${nf.format(bad)} vi phạm`} (trước khi xoay nhẹ: ${nf.format(raw)}). Xuất bằng "JSON BTC".`],
+      bad === 0,
+    );
+  } finally {
+    btn.disabled = false;
+  }
+});
 
 // ---------------------------------------------------------------- input selection + preview
 

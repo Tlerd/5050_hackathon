@@ -68,6 +68,7 @@
         <div class="tabs" role="tablist" aria-label="Chế độ đầu vào">
           <button role="tab" id="tab-single" aria-controls="panel-single" aria-selected="true" type="button">Một file</button>
           <button role="tab" id="tab-pair" aria-controls="panel-pair" aria-selected="false" tabindex="-1" type="button">Hai set</button>
+          <button role="tab" id="tab-btc" aria-controls="panel-btc" aria-selected="false" tabindex="-1" type="button">BTC</button>
         </div>
 
         <div role="tabpanel" id="panel-single" aria-labelledby="tab-single" class="tab-panel">
@@ -114,6 +115,17 @@
             <button type="button" class="btn btn-sm" id="pair-load" title="Gộp 2 set với tiền tố A: và B:">Trộn &amp; nạp</button>
           </div>
           <div class="input-msg" id="pair-msg" role="alert" hidden></div>
+        </div>
+
+        <div role="tabpanel" id="panel-btc" aria-labelledby="tab-btc" class="tab-panel" hidden>
+          <div class="pair-row">
+            <span class="pair-tag" aria-hidden="true">#</span>
+            <input type="text" id="btc-ds-id" list="ds-options" placeholder="set_000005" aria-label="Mã set" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="pair-actions">
+            <button type="button" class="btn btn-sm" id="btc-run" title="Chạy thuật toán, xoay nhẹ, kiểm theo cách trang BTC">Chạy &amp; kiểm BTC</button>
+          </div>
+          <div class="input-msg" id="btc-result" role="status" hidden></div>
         </div>
 
         <details class="preview-details" id="preview" hidden>
