@@ -36,3 +36,7 @@ results/demo_runs/
 .env*
 # Mã nguồn bên thứ ba (tải riêng, không commit vào repo)
 third_party/
+
+# exe build output (not committed)
+dist/
+build_exe/

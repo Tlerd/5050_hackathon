@@ -76,7 +76,7 @@ Lỗi nằm trong hàm giao đoạn thẳng `un` của trang (đa giác không n
 Bằng chứng: `tools/btc_clone.py` chép lại hàm của trang bằng Python. Nó cho đúng số cặp lỗi của trang ở 4 trong 5 đề (set_0001: 3, set_0003: 1, set_0000 và set_0004: 0). Ở set_0002 trang báo 1, bản chép báo 0. Cặp đó có tích có hướng 7e-12, sát ngưỡng 1e-12, nên khác biệt làm tròn giữa Python và JavaScript đủ để đổi kết quả.
 Cặp bị báo là cặp cùng loại: R–G (gần), O–O (1,0059 mm), B–B (1,0355 mm), I–I (1,0408 mm).
 
-Cách tránh: `tools/rung_nhe.py de.json kq.json kq_rung.json` xoay mỗi mảnh một góc rất nhỏ khác nhau (1e-5 đến 6e-5 độ) quanh trọng tâm. Công cụ cũng đẩy mảnh sát mép về trong tấm vải. Sau bước này cả set_0001, set_0002, set_0003 có 0 vi phạm trên trang, và `kiem_tra.py` vẫn báo hợp lệ (2, 14, 4 bộ).
+Cách tránh: `tools/rung_nhe.py de.json kq.json kq_rung.json` xoay mỗi mảnh một góc rất nhỏ, riêng cho từng mảnh (1e-5 đến 2e-5 độ, rải theo tỉ lệ vàng) quanh trọng tâm. Hai mảnh cùng loại không bao giờ có cùng góc, nên cạnh không còn song song. Công cụ cũng đẩy mảnh sát mép vào trong 1e-4 mm, vì trang dựng lại mảnh từ `rotation`, `x`, `y` và có thể đẩy mảnh nằm đúng mép ra ngoài khung. (Bản cũ dùng góc theo `k % 6`: hai mảnh cùng loại cách nhau 12 hoặc 24 vị trí vẫn cùng góc, và còn báo nhầm.) Sau bước này cả set_0001, set_0002, set_0003 có 0 vi phạm trên trang, và `kiem_tra.py` vẫn báo hợp lệ (2, 14, 4 bộ).
 Chưa biết bộ chấm thật có lỗi này không. Nếu chấm bằng đúng mã của trang, nên chạy `rung_nhe.py` trước khi nộp. Bước này không làm hỏng bộ chấm chính xác.
 Việc còn lại: hỏi BTC bộ chấm thật dùng mã nào. Gap 1,5 mm không đủ để tránh lỗi (set_0001 vẫn 1 vi phạm).
 
