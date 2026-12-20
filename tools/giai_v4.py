@@ -184,7 +184,17 @@ def main():
     if os.environ.get("XEP_EXACT_CIRCLE") is None and any(pc.get("radius") for pc in problem["pieces"]):
         os.environ["XEP_EXACT_CIRCLE"] = "1"
 
+    # Rules (optional input fields): gap in mm and allowed rotation angles. Rust reads them from the input JSON.
+    # XEP_GAP / XEP_ANGLES override the input. The lattice solver knows only the v4 rules, so it is skipped otherwise.
+    if os.environ.get("XEP_GAP"):
+        problem["gap"] = float(os.environ["XEP_GAP"])
+    if os.environ.get("XEP_ANGLES"):
+        problem["allowed_angles"] = [float(x) for x in os.environ["XEP_ANGLES"].split(",")]
+    rule_gap = float(problem.get("gap", 1.0))
+    custom_rules = rule_gap != 1.0 or bool(problem.get("allowed_angles"))
     flag = os.environ.get("XEP_LATTICE")
+    if custom_rules:
+        flag = "0"
     use_lattice = flag == "1" or (flag is None and est_sets(problem) >= LATTICE_MIN_SETS)
 
     results = {}
@@ -205,7 +215,7 @@ def main():
         c = json.loads(Path(cfg).read_text(encoding="utf-8"))
         ub = None
         if os.environ.get("XEP_UPPER_BOUND") != "0":
-            cands = [b for b in (pigeonhole_ub(problem), area_ub(problem)) if b]
+            cands = [b for b in (pigeonhole_ub(problem, rule_gap), area_ub(problem, rule_gap)) if b]
             ub = min(cands) if cands else None  # both bounds are proven, so the smaller one is too
         if ub:
             c.setdefault("sparrow_sep", {})["max_sets"] = int(ub)
@@ -216,7 +226,10 @@ def main():
         cfg = str(Path(td) / "cfg_run.json")
         Path(cfg).write_text(json.dumps(c), encoding="utf-8")
         rinp, pair_info = inp, None
-        if os.environ.get("XEP_PAIR") == "1":
+        if os.environ.get("XEP_GAP") or os.environ.get("XEP_ANGLES"):
+            rinp = str(Path(td) / "rules.json")
+            Path(rinp).write_text(json.dumps(problem), encoding="utf-8")
+        if os.environ.get("XEP_PAIR") == "1" and not custom_rules:
             import ghep_cap
             paired, pair_info = ghep_cap.make_pairs(problem)
             if pair_info:

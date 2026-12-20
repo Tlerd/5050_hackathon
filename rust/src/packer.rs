@@ -57,7 +57,32 @@ pub struct InputData {
     pub l: f64,
     #[serde(rename = "W", default = "default_w")]
     pub w: f64,
+    /// Optional rule: minimum gap between pieces in mm (default 1.0 = contest rule v4).
+    #[serde(default)]
+    pub gap: Option<f64>,
+    /// Optional rule: allowed rotation angles in degrees (default: free rotation).
+    #[serde(default)]
+    pub allowed_angles: Option<Vec<f64>>,
     pub pieces: Vec<PieceInput>,
+}
+
+/// Global rule: allowed rotation angles in degrees. Unset = free rotation (v4 default).
+pub static ALLOWED_ANGLES: std::sync::OnceLock<Vec<f64>> = std::sync::OnceLock::new();
+
+static GAP_DELTA_BITS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+/// Rule gap minus 1.0 (mm). 0 = default v4 rule.
+pub fn gap_delta() -> f64 {
+    f64::from_bits(GAP_DELTA_BITS.load(std::sync::atomic::Ordering::Relaxed))
+}
+
+pub fn set_allowed_angles(a: &[f64]) {
+    let v: Vec<f64> = a.iter().map(|&d| norm_deg(d)).collect();
+    let _ = ALLOWED_ANGLES.set(v);
+}
+
+pub fn allowed_angles() -> Option<&'static [f64]> {
+    ALLOWED_ANGLES.get().map(|v| v.as_slice())
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -260,6 +285,28 @@ impl Default for SearchConfig {
             rust_phase_budget_ratio: 0.25,
             sparrow_sep: SparrowSepConfig::default(),
             portfolio: default_portfolio(),
+        }
+    }
+}
+
+impl SearchConfig {
+    /// Shift every internal gap so that the base rule gap becomes `g` mm.
+    /// Internal values are 1.0 + margin; the margin is kept, only the base moves.
+    /// g = 1.0 leaves the config unchanged.
+    pub fn apply_gap(&mut self, g: f64) {
+        let d = g - 1.0;
+        GAP_DELTA_BITS.store(d.to_bits(), std::sync::atomic::Ordering::Relaxed);
+        if d == 0.0 {
+            return;
+        }
+        self.tail_gap += d;
+        self.tail_check_gap += d;
+        self.random_restart_gap += d;
+        self.random_restart_check_gap += d;
+        self.sparrow_sep.sep_gap += d;
+        for a in self.portfolio.iter_mut() {
+            a.gap += d;
+            a.check_gap += d;
         }
     }
 }
@@ -626,7 +673,7 @@ struct SpatialChecker {
 
 impl SpatialChecker {
     fn new(l: f64, w: f64, check_gap: f64) -> Self {
-        let clamped_gap = check_gap.max(1.0001);
+        let clamped_gap = check_gap.max(1e-4);
         Self {
             l,
             w,
@@ -798,7 +845,7 @@ struct JaguaPackChecker {
 
 impl JaguaPackChecker {
     fn new(l: f64, w: f64, check_gap: f64, use_poles: bool) -> Self {
-        let clamped_gap = check_gap.max(1.0001);
+        let clamped_gap = check_gap.max(1e-4);
         Self {
             l,
             w,
@@ -814,7 +861,7 @@ impl JaguaPackChecker {
 
     fn with_new_gap(&self, check_gap: f64) -> Self {
         let mut cloned = self.clone();
-        let clamped_gap = check_gap.max(1.0001);
+        let clamped_gap = check_gap.max(1e-4);
         cloned.check_gap = clamped_gap;
         cloned.check_gap_sq = clamped_gap * clamped_gap;
         cloned
@@ -1148,6 +1195,9 @@ fn build_variants_for_meta(
         for q in 0..4 {
             angles.push(norm_deg(meta.le_deg + 90.0 * (q as f64)));
         }
+    }
+    if let Some(al) = allowed_angles() {
+        angles = al.to_vec();
     }
 
     let mut ra: Vec<Variant> = Vec::with_capacity(angles.len());
@@ -1529,7 +1579,7 @@ fn try_pack_batch(
     let mut tam_tr = Vec::with_capacity(order.len());
     let l = state.checker.l;
     let w_fabric = state.checker.w;
-    let gap = cfg.gap.max(cfg.check_gap).max(1.0002);
+    let gap = cfg.gap.max(cfg.check_gap).max(2e-4);
     let k_cand = cfg.k_cand.max(1);
     let min_step = cfg.slide_min_step.max(0.005);
 
@@ -2204,10 +2254,12 @@ pub fn pack_data(data: &InputData, cfg: &SearchConfig, t_start: Instant) -> Pack
             .enumerate()
             .all(|(i, _)| hop_bao_nho(&default_types[i].variants).is_some())
     {
-        return xep_luoi(&metas, &default_types, l, w_fabric, DEFAULT_GAP, han, t_start);
+        return xep_luoi(&metas, &default_types, l, w_fabric, DEFAULT_GAP + gap_delta(), han, t_start);
     }
 
-    let default_cfg = AttemptConfig::default();
+    let mut default_cfg = AttemptConfig::default();
+    default_cfg.gap += gap_delta();
+    default_cfg.check_gap += gap_delta();
     let moc_giam_default = Some(han * (1.0 - DEFAULT_LATE_REDUCE_RATIO));
     let (base_sol, base_timed_out) = run_full_attempt(
         &metas,
@@ -2573,7 +2625,7 @@ struct JaguaChecker {
 
 impl JaguaChecker {
     fn new(l: f64, w: f64, check_gap: f64, use_poles: bool) -> Self {
-        let clamped_gap = check_gap.max(1.0001);
+        let clamped_gap = check_gap.max(1e-4);
         Self {
             l,
             w,
@@ -2793,7 +2845,7 @@ fn run_jagua_bench(
     let mut sets = 0usize;
     let mut rng = Rng64::new(42 ^ cfg.seed_offset);
     let order = build_order(metas, cfg.batch_sets.max(1), cfg.ordering, 0.0, &mut rng);
-    let gap = cfg.gap.max(cfg.check_gap).max(1.0002);
+    let gap = cfg.gap.max(cfg.check_gap).max(2e-4);
     let k_cand = cfg.k_cand.max(1);
     let min_step = cfg.slide_min_step.max(0.005);
 
@@ -2904,7 +2956,7 @@ fn run_rstar_bench(
     let mut sets = 0usize;
     let mut rng = Rng64::new(42 ^ cfg.seed_offset);
     let order = build_order(metas, cfg.batch_sets.max(1), cfg.ordering, 0.0, &mut rng);
-    let gap = cfg.gap.max(cfg.check_gap).max(1.0002);
+    let gap = cfg.gap.max(cfg.check_gap).max(2e-4);
     let k_cand = cfg.k_cand.max(1);
     let min_step = cfg.slide_min_step.max(0.005);
 
@@ -3005,6 +3057,8 @@ pub fn bench_cd_comparison(data: &InputData) -> CdBenchStats {
     let w_fabric = data.w;
     let metas = precompute_metas(data, false);
     let mut cfg = AttemptConfig::default();
+    cfg.gap += gap_delta();
+    cfg.check_gap += gap_delta();
     cfg.late_reduce = false;
     cfg.dedup_variants = true;
     cfg.use_mbr = true;

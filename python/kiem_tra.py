@@ -1,5 +1,5 @@
 # json để đọc đề và kết quả, sys để nhận tham số dòng lệnh
-import json, sys
+import json, math, sys
 # Counter dùng để kiểm đếm số lượng từng loại mảnh trong mỗi bộ
 from collections import Counter
 # Path giúp tìm file đề hoặc file kết quả linh hoạt trong thư mục hiện tại và tests
@@ -36,9 +36,13 @@ def _khoang_cach(a, b):
     return ga.distance(gb)
 
 
-def validate_layout(data, result):
+def validate_layout(data, result, gap=None, allowed_angles=None):
     # Lấy kích thước tấm vải và bảng tra cứu loại mảnh theo id
     L, W = data.get("L", 6000), data.get("W", 1500)
+    # Rules (optional): gap in mm and allowed rotation angles in degrees.
+    # Priority: argument > input JSON field > default (1 mm, free rotation).
+    GAP_R = gap if gap is not None else data.get("gap", GAP)
+    angles = allowed_angles if allowed_angles is not None else data.get("allowed_angles")
     loai = {p["id"]: p for p in data["pieces"]}
 
     # Lưu danh sách lỗi và hình học từng mảnh đã đặt để kiểm tra va chạm
@@ -65,6 +69,13 @@ def validate_layout(data, result):
                 loi.append(f"Manh {i}: sai so dinh")
             if abs(g.area - Polygon(p["vertices"]).area) > 1e-3 or not g.is_valid or not g.exterior.is_ccw:
                 loi.append(f"Manh {i}: Bi bien dang hoac bi lat")
+            if angles:
+                a0, a1 = p["vertices"][0], p["vertices"][1]
+                b0, b1 = m["vertices"][0], m["vertices"][1]
+                rot = (math.degrees(math.atan2(b1[1] - b0[1], b1[0] - b0[0]))
+                       - math.degrees(math.atan2(a1[1] - a0[1], a1[0] - a0[0]))) % 360.0
+                if not any(min(abs(rot - a % 360.0), 360.0 - abs(rot - a % 360.0)) < 0.01 for a in angles):
+                    loi.append(f"Manh {i}: goc xoay {rot:.3f} khong duoc phep")
             x0, y0, x1, y1 = g.bounds
             if x0 < -EPS or y0 < -EPS or x1 > L + EPS or y1 > W + EPS:
                 loi.append(f"Manh {i}: nam ngoai vai")
@@ -74,13 +85,13 @@ def validate_layout(data, result):
     phu = [g.buffer(r) if r else g for _, _, g, r in manh]
     tree = STRtree(phu)
     for i, g in enumerate(phu):
-        for j in tree.query(g.buffer(GAP)):
+        for j in tree.query(g.buffer(GAP_R)):
             # Chỉ xét cặp j > i để tránh kiểm tra trùng hai lần
             if j <= i:
                 continue
             d = _khoang_cach(manh[i], manh[j])
-            if d < GAP - EPS:
-                loi.append(f"Manh {i} va {j}: cach {d:.6f} mm, can >= 1mm")
+            if d < GAP_R - EPS:
+                loi.append(f"Manh {i} va {j}: cach {d:.6f} mm, can >= {GAP_R}mm")
 
     # Kiểm tra mỗi bộ được xếp có đủ số lượng từng loại mảnh theo đúng đề bài không
     can = Counter({p["id"]: p["quantity"] for p in data["pieces"]})
@@ -117,7 +128,10 @@ if __name__ == "__main__":
     with open(tim_file(sys.argv[2]), encoding="utf-8") as f:
         kq = json.load(f)
     # Chạy hàm kiểm tra dùng chung để đảm bảo CLI và module đồng nhất tuyệt đối
-    res = validate_layout(de, kq)
+    # Optional: python kiem_tra.py de.json kq.json [gap_mm] [angle1,angle2,...]
+    g_arg = float(sys.argv[3]) if len(sys.argv) > 3 else None
+    a_arg = [float(x) for x in sys.argv[4].split(",")] if len(sys.argv) > 4 else None
+    res = validate_layout(de, kq, g_arg, a_arg)
     # In đúng định dạng một dòng như phiên bản ban đầu
     print(
         "Hop le:", res["valid"],

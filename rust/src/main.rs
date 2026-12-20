@@ -42,10 +42,12 @@ struct CliOpts {
     threads: Option<usize>,
     seed: Option<u64>,
     stats: bool,
+    gap: Option<f64>,
+    angles: Option<Vec<f64>>,
 }
 
 fn usage() -> &'static str {
-    "Usage: xep_rust <in.json> <out.json> [--mode default|deep] [--time-limit SEC] [--safety-margin SEC] [--threads N] [--seed N] [--config PATH] [--stats]"
+    "Usage: xep_rust <in.json> <out.json> [--mode default|deep] [--time-limit SEC] [--safety-margin SEC] [--threads N] [--seed N] [--config PATH] [--gap MM] [--angles D1,D2,..] [--stats]"
 }
 
 fn next_val(args: &[String], i: &mut usize, flag: &str) -> Result<String, String> {
@@ -77,6 +79,8 @@ fn parse_args() -> Result<CliOpts, String> {
         threads: None,
         seed: None,
         stats: false,
+        gap: None,
+        angles: None,
     };
 
     let mut i = 0usize;
@@ -113,6 +117,13 @@ fn parse_args() -> Result<CliOpts, String> {
             opts.config_path = Some(next_val(&args, &mut i, arg)?);
         } else if let Some(v) = arg.strip_prefix("--config=") {
             opts.config_path = Some(v.to_string());
+        } else if arg == "--gap" {
+            let v = next_val(&args, &mut i, arg)?;
+            opts.gap = Some(v.parse().map_err(|_| format!("Invalid --gap: {v}"))?);
+        } else if arg == "--angles" {
+            let v = next_val(&args, &mut i, arg)?;
+            let a: Result<Vec<f64>, _> = v.split(',').map(|x| x.trim().parse::<f64>()).collect();
+            opts.angles = Some(a.map_err(|_| format!("Invalid --angles: {v}"))?);
         } else if arg == "--stats" {
             opts.stats = true;
         } else if arg == "-h" || arg == "--help" {
@@ -211,6 +222,15 @@ fn main() {
             process::exit(1);
         }
     };
+
+    // Rules: CLI flag > input JSON field > default (gap 1.0, free rotation).
+    let gap = opts.gap.or(data.gap).unwrap_or(1.0);
+    cfg.apply_gap(gap);
+    if let Some(a) = opts.angles.as_ref().or(data.allowed_angles.as_ref()) {
+        if !a.is_empty() {
+            xep_rust::packer::set_allowed_angles(a);
+        }
+    }
 
     let res = pack_data(&data, &cfg, t_proc);
 

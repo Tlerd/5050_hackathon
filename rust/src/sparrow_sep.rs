@@ -257,6 +257,9 @@ impl SepItemProto {
             degs.push(norm_deg(mbr_deg + 90.0 * (q as f64)));
             degs.push(norm_deg(le_deg + 90.0 * (q as f64)));
         }
+        if let Some(al) = crate::packer::allowed_angles() {
+            degs = al.to_vec();
+        }
         let mut seen: Vec<f64> = Vec::with_capacity(degs.len());
         let mut templates = Vec::with_capacity(degs.len());
         let mut min_dim = f64::INFINITY;
@@ -1353,7 +1356,7 @@ fn search_placement(
         }
     }
 
-    let wiggle = proto.radius.is_none();
+    let wiggle = proto.radius.is_none() && crate::packer::allowed_angles().is_none();
     let pre_cfg = CDConfig {
         t_step_init: proto.min_dim * PRE_REFINE_CD_TL_RATIOS.0,
         t_step_limit: proto.min_dim * PRE_REFINE_CD_TL_RATIOS.1,
