@@ -851,6 +851,8 @@ async function pollOnce() {
         if (d.work?.output?.placements) {
           job.work = d.work;
           job.workSeq = d.work.seq;
+          (job.lossHist ||= []).push(d.work.loss);
+          if (job.lossHist.length > 120) job.lossHist.shift();
           job.showWork = true;
         }
         if (d.log?.length) {
@@ -945,15 +947,55 @@ function renderStreamStage(job) {
   const { input } = streamSets(job);
   const placements = job.showWork && job.work ? job.work.output.placements : job.progressPlacements;
   if (!input || !placements) return;
-  viewA.render({
-    problem: input.problem,
-    placements,
-    colorBy: S.colorBy,
-    label: `${job.langLabel} · ${job.modeLabel} (${job.showWork ? "đang đẩy mảnh ra" : "tốt nhất hiện có"})`,
-  });
+  const key = job.showWork ? `w${job.id}` : `b${job.id}`;
+  const prev = job.lastFrame;
+  const same = prev && prev.key === key && prev.list.length === placements.length && viewA.pieceEls.length === placements.length;
+  if (same && prev.list === placements) return; // nothing new
+  if (same) {
+    // Like the search animation in a path-finding demo: only the pieces that moved are redrawn and flash.
+    placements.forEach((m, i) => {
+      const o = prev.list[i];
+      const moved = m.vertices ? m.vertices[0][0] !== o.vertices?.[0]?.[0] || m.vertices[0][1] !== o.vertices?.[0]?.[1]
+        : m.center && (m.center[0] !== o.center?.[0] || m.center[1] !== o.center?.[1]);
+      if (!moved) return;
+      viewA.updatePiece(i, m);
+      const el = viewA.pieceEls[i];
+      if (el) {
+        el.classList.remove("is-moving");
+        void el.getBoundingClientRect();
+        el.classList.add("is-moving");
+      }
+    });
+  } else {
+    viewA.render({
+      problem: input.problem,
+      placements,
+      colorBy: S.colorBy,
+      label: `${job.langLabel} · ${job.modeLabel} (${job.showWork ? "đang đẩy mảnh ra" : "tốt nhất hiện có"})`,
+    });
+  }
+  job.lastFrame = { key, list: placements };
+  if (job.showWork) {
+    // pieces that still overlap or cross the fabric edge are shown in red; they turn normal as Sparrow separates them
+    viewA.setInvalidIndices(checkLayoutViolations(placements, input.problem).invalidIndices);
+  } else {
+    viewA.setInvalidIndices(null);
+  }
   $("stage-sub").textContent = job.showWork
     ? `Bố cục đang làm việc (mảnh có thể còn chồng nhau): ${job.work.label}, mức chồng lấn ${nf1.format(job.work.loss)}`
     : "Bố cục tốt nhất hiện có";
+}
+
+function renderSpark(job) {
+  const svg = $("live-spark");
+  const h = job.lossHist;
+  svg.hidden = !job.streaming || !h || h.length < 2;
+  if (svg.hidden) return;
+  const lg = h.map((x) => Math.log10(Math.max(x, 1)));
+  const lo = Math.min(...lg), hi = Math.max(...lg, lo + 0.1);
+  const pts = lg.map((v, i) => `${((i / (lg.length - 1)) * 200).toFixed(1)},${(28 - ((v - lo) / (hi - lo)) * 26).toFixed(1)}`).join(" ");
+  svg.innerHTML = `<polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.5"/>` +
+    `<text x="2" y="9" font-size="8" fill="currentColor">mức chồng lấn (giảm = tốt)</text>`;
 }
 
 function renderLogConsole(job) {
@@ -969,6 +1011,7 @@ function renderLiveStream(job) {
   const phase = $("live-phase");
   const info = $("live-info");
   renderLogConsole(job);
+  renderSpark(job);
   if (!job.streaming || !job.progress) {
     phase.hidden = true;
     info.hidden = true;

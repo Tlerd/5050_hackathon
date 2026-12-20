@@ -1771,7 +1771,7 @@ fn separate_until_feasible_or_stuck(
 
         while n_no_imprv < cfg.iter_no_imprv_limit && !timed_out(t_start, deadline) {
             n_iter_total += 1;
-            if crate::progress::work_due(300) {
+            if crate::progress::work_due(150) {
                 let per_set: usize = protos.iter().map(|p| p.quantity).sum();
                 if per_set > 0 && layout.items.len() % per_set == 0 {
                     let n_sets = layout.items.len() / per_set;
