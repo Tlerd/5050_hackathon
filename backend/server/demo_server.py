@@ -121,7 +121,7 @@ class Demo:
             modes = [
                 {"id": mid, "label": m["label"], "description": m.get("description", ""),
                  "uses_time_limit": bool(m.get("uses_time_limit")) and not m.get("fixed_time_limit"),
-                 "stream": self.run_mode != "sync"}
+                 "stream": self.run_mode != "sync" or bool(m.get("ndjson"))}
                 for mid, m in lang["modes"].items() if self._mode_available(m)
             ]
             if modes:
@@ -138,7 +138,7 @@ class Demo:
         }
 
     # ---- jobs ----
-    def create_job(self, body: dict) -> str:
+    def create_job(self, body: dict, defer: bool = False) -> str:
         lang_id, mode_id = body.get("lang"), body.get("mode")
         lang = self.cfg["languages"].get(lang_id)
         mode = lang["modes"].get(mode_id) if lang else None
@@ -176,7 +176,7 @@ class Demo:
             "elapsed": 0.0, "result": None, "error": None, "_t0": time.time(), "_problem": problem,
             "_input": str(problem_path), "_output": str(run_dir / "output.json"), "_mode": mode,
         }
-        if self.run_mode != "sync":  # optional live view: Rust writes its best layout to a progress file; other modes get a plain log
+        if self.run_mode != "sync" or (defer and body.get("stream")):  # optional live view: Rust writes its best layout to a progress file; other modes get a plain log
             job["stream"] = bool(body.get("stream"))
             job["v4_stop"] = body.get("v4_stop", True) is not False
             job["auto_stop"] = bool(body.get("stream")) and bool(body.get("auto_stop"))
@@ -184,11 +184,53 @@ class Demo:
         with self.lock:
             self._gc()
             self.jobs[job_id] = job
+        if defer:
+            return job_id  # the caller runs the job while it streams the progress (stream_frames)
         if self.run_mode == "sync":
             self._run(job_id)  # serverless: no background thread survives the response
         else:
             threading.Thread(target=self._run, args=(job_id,), daemon=True).start()
         return job_id
+
+    def stream_frames(self, body: dict, every: float = 0.5):
+        """Serverless live view: run the job in this request and yield one JSON dict per poll (NDJSON on the wire).
+        A frame has the shape of GET /api/runs/{id}: the client applies it like a poll answer."""
+        body = dict(body, stream=True)
+        jid = self.create_job(body, defer=True)
+        job = self.jobs[jid]
+        th = threading.Thread(target=self._run, args=(jid,), daemon=True)
+        th.start()
+        rev = log_seq = work_seq = None
+        gen = 0
+        log_seq = 0
+        try:
+            while True:
+                done = job["status"] in ("done", "error", "cancelled")
+                g = 1 if job.get("_progress_seen") else 0
+                if g != gen:
+                    gen, log_seq = g, 0  # the log source changed: send the whole solver log
+                v = self.view(job, with_layout=False, rev=rev, log_seq=log_seq, work_seq=work_seq)
+                pr = job.get("progress")
+                if pr and job.get("_progress_layout") and rev != pr["rev"]:
+                    v["progress_layout"] = job["_progress_layout"]
+                    rev = pr["rev"]
+                if v.get("log"):
+                    log_seq = v["log"][-1][0]
+                if v.get("work"):
+                    work_seq = v["work"]["seq"]
+                if done:
+                    v["result"] = self.view(job)["result"]  # the finished layout is sent once, at the end
+                v["job_id"] = jid
+                yield v
+                if done:
+                    return
+                time.sleep(every)
+        finally:  # the client left: stop the solver
+            if job["status"] in ("queued", "running"):
+                job["status"] = "cancelled"
+                proc = self.procs.get(jid)
+                if proc:
+                    kill_tree(proc)
 
     @staticmethod
     def _check_problem(p) -> None:

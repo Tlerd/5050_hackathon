@@ -37,7 +37,10 @@ Utilisation = piece area of the packed sets / sheet area. "200 held-out" = files
 
 ## Còn làm
 
-- **Vercel chưa có màn hình xem tính toán trực tiếp (stream).** Trên Vercel mỗi lần chạy là một lời gọi POST đồng bộ duy nhất (`api/index.py`, WSGI, tối đa 120 s), trả kết quả khi xong. Tấm vải trống cho đến lúc đó. Bản local đã có stream (nhánh `stream-mode`, đã gộp vào `main`). Hai hướng:
-  - (a) Stream thật: dựng bản Linux của `xep_rust` có hook tiến độ (`XEP_PROGRESS`) và đổi hàm sang ASGI trả NDJSON từng đoạn. Khoảng nửa ngày. Không dựng được bản Linux trên máy Windows này (cần máy Linux, WSL hoặc CI).
-  - (b) Tạm thời: hiện bố cục của chế độ nhanh trước, ghi "bố cục tạm, đang tính tiếp…", rồi thay bằng kết quả cuối. Khoảng 30 phút.
-  - Chưa làm. Việc của ngày mai.
+- **Vercel stream thật (nhánh `vercel-real-stream`, chưa gộp vào `main`).** Đã làm bằng Docker:
+  - `backend/vendor/v4/xep_rust` dựng lại trong container `rust:1-slim`, đích `x86_64-unknown-linux-musl` (file tĩnh, không phụ thuộc glibc), có hook `XEP_PROGRESS`.
+  - `api/index.py`: `POST /api/runs` với `{"stream":true,"ndjson":true}` trả NDJSON, mỗi dòng một khung giống `GET /api/runs/{id}`. Cuộc chạy diễn ra trong chính lời gọi đó (`Demo.stream_frames`). Đóng kết nối thì dừng solver.
+  - `demo.vercel.json`: cờ `ndjson` cho chế độ Python và Rust, luật dừng v4 (`upper_bound`, `sparrow_override`), khối `stream`.
+  - Client: `api.streamRun`, `applyUpdate` dùng chung với bản local. Nút Hủy đóng luồng.
+  - Đã thử qua WSGI cục bộ: 54 khung, kết quả hợp lệ. Còn phải thử trên bản xem trước Vercel (có chạy từng đoạn hay bị gộp lại không).
+  - Giới hạn hàm: `maxDuration` 120 s. v4 chạy tối đa 85 s, đủ chỗ.
