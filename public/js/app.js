@@ -550,6 +550,9 @@ async function handlePairLoad() {
 
   const btn = $("pair-load");
   btn.disabled = true;
+  selectSeq++;
+  selectPending = true; // Run stays off until the mixed set is the current input
+  refreshRunButton();
   try {
     let probA, probB;
     try {
@@ -575,6 +578,8 @@ async function handlePairLoad() {
     setInput({ key: `up:${hashText(JSON.stringify(v.problem))}`, kind: "upload", name, problem: v.problem });
   } finally {
     btn.disabled = false;
+    selectPending = false;
+    refreshRunButton();
   }
 }
 
