@@ -709,6 +709,11 @@ async function startRun(langId, modeId, { focus = true } = {}) {
     usesTL: Boolean(mode.uses_time_limit),
     timeLimit: mode.uses_time_limit ? S.timeLimit : null,
     streaming: streamOn,
+    logLines: [],
+    logSeq: 0,
+    work: null,
+    workSeq: null,
+    showWork: false,
     progress: null,
     progressRev: null,
     progressPlacements: null,
@@ -824,13 +829,28 @@ async function pollOnce() {
     if (inFlight.has(job.id)) return;
     inFlight.add(job.id);
     try {
-      const d = await api.run(job.id, job.streaming ? job.progressRev : null);
+      const d = await api.run(job.id, job.streaming
+        ? { rev: job.progressRev ?? "", log: job.logSeq, work: job.workSeq ?? "" }
+        : null);
       const was = job.status;
       if (job.streaming && d.progress) {
         job.progress = d.progress;
         job.progressRev = d.progress.rev;
-        if (d.progress_layout?.placements) job.progressPlacements = d.progress_layout.placements;
-        if (job.id === S.focusA && ACTIVE.has(d.status)) renderStreamStage(job);
+        if (d.progress_layout?.placements) {
+          job.progressPlacements = d.progress_layout.placements;
+          job.showWork = false;
+        }
+        if (d.work?.output?.placements) {
+          job.work = d.work;
+          job.workSeq = d.work.seq;
+          job.showWork = true;
+        }
+        if (d.log?.length) {
+          job.logLines.push(...d.log);
+          job.logSeq = d.log[d.log.length - 1][0];
+          if (job.logLines.length > 400) job.logLines.splice(0, job.logLines.length - 400);
+        }
+        if (job.id === S.focusA && ACTIVE.has(d.status)) { renderStreamStage(job); renderLiveStream(job); }
       }
       if (d.stopped_early) job.stoppedEarly = d.stopped_early;
       job.status = d.status;
@@ -915,18 +935,32 @@ function streamSets(job) {
 
 function renderStreamStage(job) {
   const { input } = streamSets(job);
-  if (!input || !job.progressPlacements) return;
+  const placements = job.showWork && job.work ? job.work.output.placements : job.progressPlacements;
+  if (!input || !placements) return;
   viewA.render({
     problem: input.problem,
-    placements: job.progressPlacements,
+    placements,
     colorBy: S.colorBy,
-    label: `${job.langLabel} · ${job.modeLabel} (đang chạy)`,
+    label: `${job.langLabel} · ${job.modeLabel} (${job.showWork ? "đang đẩy mảnh ra" : "tốt nhất hiện có"})`,
   });
+  $("stage-sub").textContent = job.showWork
+    ? `Bố cục đang làm việc (mảnh có thể còn chồng nhau): ${job.work.label}, mức chồng lấn ${nf1.format(job.work.loss)}`
+    : "Bố cục tốt nhất hiện có";
+}
+
+function renderLogConsole(job) {
+  const box = $("live-log");
+  box.hidden = !job.streaming;
+  if (!job.streaming) return;
+  const stick = box.scrollTop + box.clientHeight >= box.scrollHeight - 8;
+  box.textContent = job.logLines.map(([, t, tx]) => `[${nf1.format(t)}s] ${tx}`).join("\n");
+  if (stick) box.scrollTop = box.scrollHeight;
 }
 
 function renderLiveStream(job) {
   const phase = $("live-phase");
   const info = $("live-info");
+  renderLogConsole(job);
   if (!job.streaming || !job.progress) {
     phase.hidden = true;
     info.hidden = true;

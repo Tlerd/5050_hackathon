@@ -1771,6 +1771,19 @@ fn separate_until_feasible_or_stuck(
 
         while n_no_imprv < cfg.iter_no_imprv_limit && !timed_out(t_start, deadline) {
             n_iter_total += 1;
+            if crate::progress::work_due(300) {
+                let per_set: usize = protos.iter().map(|p| p.quantity).sum();
+                if per_set > 0 && layout.items.len() % per_set == 0 {
+                    let n_sets = layout.items.len() / per_set;
+                    let loss = ct.total_loss();
+                    let (o, _) = snap_to_output(protos, &layout.snapshot(), n_sets, layout.l, layout.w);
+                    crate::progress::log_throttled(
+                        1500,
+                        &format!("Sparrow đẩy mảnh ra: {n_sets} bộ, vòng {n_iter_total}, mức chồng lấn {loss:.1} (thấp nhất {min_loss:.1})"),
+                    );
+                    crate::progress::report_work(&format!("target {n_sets}"), loss, &o);
+                }
+            }
             rng.shuffle(&mut order);
             let mut moved_any = false;
 
@@ -2189,6 +2202,7 @@ where
                 hs.into_iter().map(|h| h.join().unwrap()).collect()
             })
         };
+        crate::progress::release_owner();
         let mut solved_snap: Option<Vec<(usize, Transform2D)>> = None;
         for (snap, rounds) in results {
             total_rounds += rounds;

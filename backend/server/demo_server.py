@@ -299,6 +299,10 @@ class Demo:
             d = json.loads(Path(job["_progress"]).read_text(encoding="utf-8"))
         except (OSError, ValueError):
             return False
+        job["_log"] = d.get("log") or job.get("_log") or []
+        w = d.get("work")
+        if w:
+            job["_work"] = w
         prev = job.get("progress") or {}
         new_layout = d["sets"] != prev.get("sets") or abs(d["used_len"] - prev.get("used_len", -1)) > 1e-6
         if new_layout:
@@ -371,8 +375,14 @@ class Demo:
                 proc.kill()
         return True
 
-    def view(self, job: dict, with_layout: bool = True, rev: int | None = None) -> dict:
+    def view(self, job: dict, with_layout: bool = True, rev: int | None = None,
+             log_seq: int = 0, work_seq: int | None = None) -> dict:
         v = {k: val for k, val in job.items() if not k.startswith("_")}
+        if job.get("_log"):
+            v["log"] = [e for e in job["_log"] if e[0] > log_seq][-200:]  # only lines the client has not seen
+        w = job.get("_work")
+        if w and w["seq"] != work_seq:
+            v["work"] = w  # the layout the separator is working on (pieces may overlap)
         pr = job.get("progress")
         if pr and with_layout and job.get("_progress_layout") and rev != pr["rev"]:
             v["progress_layout"] = job["_progress_layout"]  # sent only when the client has not seen this revision
@@ -427,7 +437,10 @@ class Handler(SimpleHTTPRequestHandler):
             job = DEMO.jobs.get(parts[1])
             q = parse_qs(urlparse(self.path).query)
             rev = int(q["rev"][0]) if q.get("rev", [""])[0].lstrip("-").isdigit() else None
-            return self._json(DEMO.view(job, True, rev)) if job else self._err("không có lượt chạy", 404)
+            def num(k):
+                x = q.get(k, [""])[0]
+                return int(x) if x.lstrip("-").isdigit() else None
+            return self._json(DEMO.view(job, True, rev, num("log") or 0, num("work"))) if job else self._err("không có lượt chạy", 404)
         self._err("không có đường dẫn", 404)
 
     def do_POST(self):
