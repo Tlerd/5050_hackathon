@@ -34,3 +34,10 @@ Utilisation = piece area of the packed sets / sheet area. "200 held-out" = files
 
 - Pair a piece with a different piece type (only self pairs are tried).
 - Hidden test files may differ from train: keep `tests/cuc_doan/` extreme cases in every check.
+
+## Còn làm
+
+- **Vercel chưa có màn hình xem tính toán trực tiếp (stream).** Trên Vercel mỗi lần chạy là một lời gọi POST đồng bộ duy nhất (`api/index.py`, WSGI, tối đa 120 s), trả kết quả khi xong. Tấm vải trống cho đến lúc đó. Bản local đã có stream (nhánh `stream-mode`, đã gộp vào `main`). Hai hướng:
+  - (a) Stream thật: dựng bản Linux của `xep_rust` có hook tiến độ (`XEP_PROGRESS`) và đổi hàm sang ASGI trả NDJSON từng đoạn. Khoảng nửa ngày. Không dựng được bản Linux trên máy Windows này (cần máy Linux, WSL hoặc CI).
+  - (b) Tạm thời: hiện bố cục của chế độ nhanh trước, ghi "bố cục tạm, đang tính tiếp…", rồi thay bằng kết quả cuối. Khoảng 30 phút.
+  - Chưa làm. Việc của ngày mai.
