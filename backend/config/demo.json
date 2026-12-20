@@ -79,7 +79,8 @@
             "{safety_margin}"
           ],
           "fixed_time_limit": 85,
-          "stream": true
+          "stream": true,
+          "upper_bound": true
         },
         "deep_sparrow": {
           "label": "Deep + Sparrow",
@@ -102,7 +103,12 @@
             "{safety_margin}"
           ],
           "fixed_time_limit": 85,
-          "stream": true
+          "stream": true,
+          "upper_bound": true,
+          "sparrow_override": {
+            "max_density": 0.8478,
+            "over_cap_seconds": 15
+          }
         },
         "deep_sparrow_fast": {
           "label": "Deep + Sparrow nhanh",
@@ -125,7 +131,8 @@
             "{safety_margin}"
           ],
           "fixed_time_limit": 85,
-          "stream": true
+          "stream": true,
+          "upper_bound": true
         },
         "v4": {
           "label": "v4 + tròn chính xác",

@@ -26,6 +26,36 @@ from datastore import ID_RE, database_url, make_store  # noqa: E402
 ROOT = Path(os.environ.get("DEMO_REPO_ROOT") or Path(__file__).resolve().parents[2]).resolve()
 
 
+def pigeonhole_bound(problem: dict) -> int | None:
+    """Proven upper bound on the set count (tools/giai_v4.py). None when shapely or the tool is missing."""
+    try:
+        sys.path.insert(0, str(ROOT / "tools"))
+        import giai_v4  # noqa: PLC0415
+
+        ub = giai_v4.pigeonhole_ub(problem)
+        return int(ub) if ub else None
+    except Exception:  # noqa: BLE001 - the bound is an optional speed-up
+        return None
+    finally:
+        if sys.path and sys.path[0] == str(ROOT / "tools"):
+            sys.path.pop(0)
+
+
+def kill_tree(proc) -> None:
+    """Kill a CLI and the processes it started (the v4 wrapper starts the Rust solver)."""
+    try:
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
+        else:
+            proc.kill()
+    except OSError:
+        pass
+    try:
+        proc.kill()
+    except OSError:
+        pass
+
+
 def piece_area(p: dict) -> float:
     if "radius" in p:
         return 3.141592653589793 * float(p["radius"]) ** 2
@@ -91,7 +121,7 @@ class Demo:
             modes = [
                 {"id": mid, "label": m["label"], "description": m.get("description", ""),
                  "uses_time_limit": bool(m.get("uses_time_limit")) and not m.get("fixed_time_limit"),
-                 "stream": bool(m.get("stream")) and self.run_mode != "sync"}
+                 "stream": self.run_mode != "sync"}
                 for mid, m in lang["modes"].items() if self._mode_available(m)
             ]
             if modes:
@@ -146,8 +176,9 @@ class Demo:
             "elapsed": 0.0, "result": None, "error": None, "_t0": time.time(), "_problem": problem,
             "_input": str(problem_path), "_output": str(run_dir / "output.json"), "_mode": mode,
         }
-        if mode.get("stream"):  # optional live view: the solver writes its best layout to a progress file
+        if self.run_mode != "sync":  # optional live view: Rust writes its best layout to a progress file; other modes get a plain log
             job["stream"] = bool(body.get("stream"))
+            job["v4_stop"] = body.get("v4_stop", True) is not False
             job["auto_stop"] = bool(body.get("stream")) and bool(body.get("auto_stop"))
             job["_progress"] = str(run_dir / "progress.json")
         with self.lock:
@@ -194,6 +225,24 @@ class Demo:
         if mode.get("uses_time_limit"):
             cmd += mode.get("time_limit_args", [])
         cmd = [self._apply_subs(a, subs) for a in cmd]
+        over = dict(mode.get("sparrow_override") or {}) if job.get("v4_stop", True) else {}
+        ub = pigeonhole_bound(job["_problem"]) if mode.get("upper_bound") and job.get("v4_stop", True) else None
+        if (over or ub) and "--config" in cmd:
+            # The stop rules of v4: the pigeonhole upper bound (max_sets), a density cap and a short budget for targets above it.
+            i = cmd.index("--config") + 1
+            cfg_path = Path(cmd[i]) if Path(cmd[i]).is_absolute() else self._mode_cwd(mode) / cmd[i]
+            try:
+                c = json.loads(cfg_path.read_text(encoding="utf-8"))
+                sp = c.setdefault("sparrow_sep", {})
+                sp.update(over)
+                if ub:
+                    sp["max_sets"] = int(ub)
+                    job["upper_bound_sets"] = int(ub)
+                out = Path(job["_output"]).with_name("config_run.json")
+                out.write_text(json.dumps(c), encoding="utf-8")
+                cmd[i] = str(out)
+            except (OSError, ValueError):
+                pass
         cmd[0] = self._native(cmd[0])
         exe = self._mode_cwd(mode) / cmd[0]
         if cmd[0] == "python":
@@ -286,6 +335,9 @@ class Demo:
                     "waste_mm2": res["waste_mm2"], "seconds": round(seconds, 3), "errors": list(res["errors"][:20]),
                     "stdout_tail": out.strip()[-300:], "layout": layout,
                 }
+                if job.get("stream") and not job.get("_progress_seen"):
+                    log = job.setdefault("_log", [])
+                    log.append([(log[-1][0] + 1) if log else 1, round(seconds, 1), f"Xong: {job['result']['sets']} bộ, {job['result']['util'] * 100:.2f}% vải"])
                 job["status"] = "done"
             except Exception as e:  # report any failure to the client instead of crashing the thread
                 job.update(status="error", error=f"{type(e).__name__}: {e}")
@@ -299,6 +351,9 @@ class Demo:
             d = json.loads(Path(job["_progress"]).read_text(encoding="utf-8"))
         except (OSError, ValueError):
             return False
+        if not job.get("_progress_seen"):
+            job["_log"] = []
+        job["_progress_seen"] = True
         job["_log"] = d.get("log") or job.get("_log") or []
         w = d.get("work")
         if w:
@@ -313,6 +368,17 @@ class Demo:
                            "pieces": len(d["output"].get("placements", [])),
                            "improved_at": d["t"] if grew else prev.get("improved_at", d["t"])}
         return new_layout
+
+    def _synth_log(self, job: dict) -> None:
+        """Modes without a progress file (Python, TypeScript, plain Rust) still get a short log: start and a tick every 5 s."""
+        if job.get("_progress_seen"):
+            return
+        t = time.time() - job["_t0"]
+        log = job.setdefault("_log", [])
+        if not log:
+            log.append([1, 0.0, f"Bắt đầu: {job['label']} (chế độ này không báo bước trung gian)"])
+        if t - log[-1][1] >= 5:
+            log.append([log[-1][0] + 1, round(t, 1), f"Đang chạy… {t:.0f} giây"])
 
     def _stop_reason(self, job: dict) -> str | None:
         """Simple rule: stop when the number of sets has not grown for `stall_seconds`, or the area bound is reached."""
@@ -337,17 +403,18 @@ class Demo:
             except subprocess.TimeoutExpired:
                 pass
             self._read_progress(job)
+            self._synth_log(job)
             if job["status"] == "cancelled":
-                proc.kill()
+                kill_tree(proc)
                 return proc.communicate()
             if job.get("auto_stop") and not job.get("stopped_early"):
                 why = self._stop_reason(job)
                 if why and job.get("_progress_layout"):
                     job["stopped_early"] = why
-                    proc.kill()
+                    kill_tree(proc)
                     return proc.communicate()
             if time.time() > t_end:
-                proc.kill()
+                kill_tree(proc)
                 proc.communicate()
                 return None, None
 
@@ -372,12 +439,13 @@ class Demo:
             job["status"] = "cancelled"
             proc = self.procs.get(job_id)
             if proc:
-                proc.kill()
+                kill_tree(proc)
         return True
 
     def view(self, job: dict, with_layout: bool = True, rev: int | None = None,
              log_seq: int = 0, work_seq: int | None = None) -> dict:
         v = {k: val for k, val in job.items() if not k.startswith("_")}
+        v["log_gen"] = 1 if job.get("_progress_seen") else 0
         if job.get("_log"):
             v["log"] = [e for e in job["_log"] if e[0] > log_seq][-200:]  # only lines the client has not seen
         w = job.get("_work")

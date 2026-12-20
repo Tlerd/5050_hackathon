@@ -841,6 +841,20 @@ async function pollOnce() {
         ? { rev: job.progressRev ?? "", log: job.logSeq, work: job.workSeq ?? "" }
         : null);
       const was = job.status;
+      if (job.streaming && d.log_gen !== undefined && d.log_gen !== job.logGen) {
+        job.logGen = d.log_gen; // the log source changed (plain log -> solver log): start again
+        if (job.logGen === 1 && job.logLines.length) {
+          job.logLines = [];
+          job.logSeq = 0;
+          return; // next poll returns the whole solver log
+        }
+      }
+      if (job.streaming && d.log?.length) {
+        job.logLines.push(...d.log);
+        job.logSeq = d.log[d.log.length - 1][0];
+        if (job.logLines.length > 400) job.logLines.splice(0, job.logLines.length - 400);
+        if (job.id === S.focusA && ACTIVE.has(d.status)) renderLiveStream(job);
+      }
       if (job.streaming && d.progress) {
         job.progress = d.progress;
         job.progressRev = d.progress.rev;
@@ -854,11 +868,6 @@ async function pollOnce() {
           (job.lossHist ||= []).push(d.work.loss);
           if (job.lossHist.length > 120) job.lossHist.shift();
           job.showWork = true;
-        }
-        if (d.log?.length) {
-          job.logLines.push(...d.log);
-          job.logSeq = d.log[d.log.length - 1][0];
-          if (job.logLines.length > 400) job.logLines.splice(0, job.logLines.length - 400);
         }
         if (job.id === S.focusA && ACTIVE.has(d.status)) { renderStreamStage(job); renderLiveStream(job); }
       }
@@ -998,10 +1007,22 @@ function renderSpark(job) {
     `<text x="2" y="9" font-size="8" fill="currentColor">mức chồng lấn (giảm = tốt)</text>`;
 }
 
+let showLog = false; // the log is hidden until the user opens it with the "Nhật ký" button
+
+$("log-toggle").addEventListener("click", () => {
+  showLog = !showLog;
+  const job = S.jobs.get(S.focusA);
+  if (job) renderLogConsole(job);
+});
+
 function renderLogConsole(job) {
   const box = $("live-log");
-  box.hidden = !job.streaming;
-  if (!job.streaming) return;
+  const btn = $("log-toggle");
+  btn.hidden = !job.streaming;
+  btn.setAttribute("aria-pressed", String(showLog));
+  btn.classList.toggle("is-on", showLog);
+  box.hidden = !job.streaming || !showLog;
+  if (box.hidden) return;
   const stick = box.scrollTop + box.clientHeight >= box.scrollHeight - 8;
   box.textContent = job.logLines.map(([, t, tx]) => `[${nf1.format(t)}s] ${tx}`).join("\n");
   if (stick) box.scrollTop = box.scrollHeight;

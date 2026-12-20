@@ -514,6 +514,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .live-spark { display: block; width: 100%; height: 30px; margin-top: 6px; color: var(--chalk, #d4a017); background: rgba(0,0,0,.04); border-radius: 3px; }
 .fabric-pieces > .is-moving { stroke: #ffd24a; stroke-width: 3px; animation: moving-flash 700ms ease-out; }
 @keyframes moving-flash { from { stroke: #fff; stroke-width: 5px; } to { stroke: #ffd24a00; stroke-width: 1px; } }
+#log-toggle.is-on { background: var(--ink, #1d2a33); color: #fff; }
 .stopped-note { margin: 4px 0 0; font-size: 12px; color: var(--ink-3); }
 .live-time { font: 600 12px/1 var(--f-mono); font-variant-numeric: tabular-nums; }
 .live-track { height: 3px; margin-top: 6px; background: var(--border); border-radius: 2px; overflow: hidden; position: relative; }
