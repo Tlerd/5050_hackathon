@@ -29,7 +29,7 @@ def convert(inp, kq):
             R = max(math.hypot(x - g[0], y - g[1]) for x, y in P)
             ang = lambda A: math.degrees(math.atan2(A[1][1] - A[0][1], A[1][0] - A[0][0]))
             c = centroid(V)
-            q.update(rotation=round((ang(V) - ang(P)) % 360.0, 6), x=round(c[0] - R, 6), y=round(c[1] - R, 6))
+            q.update(rotation=round((ang(V) - ang(P)) % 360.0, 10), x=round(c[0] - R, 10), y=round(c[1] - R, 10))
         out.append(q)
     return {"placements": out}
 
