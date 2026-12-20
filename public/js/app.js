@@ -347,8 +347,21 @@ function syncTime() {
 }
 
 function updateTimeVisibility() {
-  $("time-bar").hidden = !modeOf(S.lang, S.mode)?.uses_time_limit;
+  const mode = modeOf(S.lang, S.mode);
+  $("time-bar").hidden = !mode?.uses_time_limit;
+  $("stream-bar").hidden = !mode?.stream;
+  $("auto-stop-opt").hidden = !$("stream-on").checked;
 }
+
+// Stream is on by default; the choice is remembered.
+$("stream-on").checked = store.get("bancat-stream") !== "0";
+$("auto-stop").checked = store.get("bancat-autostop") === "1";
+updateTimeVisibility();
+$("stream-on").addEventListener("change", () => {
+  store.set("bancat-stream", $("stream-on").checked ? "1" : "0");
+  updateTimeVisibility();
+});
+$("auto-stop").addEventListener("change", () => store.set("bancat-autostop", $("auto-stop").checked ? "1" : "0"));
 
 $("time-range").addEventListener("input", (e) => {
   S.timeLimit = clampTime(Number(e.target.value));
@@ -684,6 +697,11 @@ async function startRun(langId, modeId, { focus = true } = {}) {
   if (input.kind === "dataset") payload.dataset_id = input.id;
   else Object.assign(payload, { problem: input.problem, name: input.name });
   if (mode.uses_time_limit) payload.time_limit = S.timeLimit;
+  const streamOn = Boolean(mode.stream) && $("stream-on").checked;
+  if (streamOn) {
+    payload.stream = true;
+    payload.auto_stop = $("auto-stop").checked;
+  }
   const sync = S.config.run_mode === "sync";
   const makeRec = (id) => ({
     id,
@@ -698,6 +716,16 @@ async function startRun(langId, modeId, { focus = true } = {}) {
     seenAt: performance.now(),
     usesTL: Boolean(mode.uses_time_limit),
     timeLimit: mode.uses_time_limit ? S.timeLimit : null,
+    streaming: streamOn,
+    logLines: [],
+    logSeq: 0,
+    work: null,
+    workSeq: null,
+    showWork: false,
+    progress: null,
+    progressRev: null,
+    progressPlacements: null,
+    stoppedEarly: null,
     result: null,
     error: null,
   });
@@ -809,8 +837,41 @@ async function pollOnce() {
     if (inFlight.has(job.id)) return;
     inFlight.add(job.id);
     try {
-      const d = await api.run(job.id);
+      const d = await api.run(job.id, job.streaming
+        ? { rev: job.progressRev ?? "", log: job.logSeq, work: job.workSeq ?? "" }
+        : null);
       const was = job.status;
+      if (job.streaming && d.log_gen !== undefined && d.log_gen !== job.logGen) {
+        job.logGen = d.log_gen; // the log source changed (plain log -> solver log): start again
+        if (job.logGen === 1 && job.logLines.length) {
+          job.logLines = [];
+          job.logSeq = 0;
+          return; // next poll returns the whole solver log
+        }
+      }
+      if (job.streaming && d.log?.length) {
+        job.logLines.push(...d.log);
+        job.logSeq = d.log[d.log.length - 1][0];
+        if (job.logLines.length > 400) job.logLines.splice(0, job.logLines.length - 400);
+        if (job.id === S.focusA && ACTIVE.has(d.status)) renderLiveStream(job);
+      }
+      if (job.streaming && d.progress) {
+        job.progress = d.progress;
+        job.progressRev = d.progress.rev;
+        if (d.progress_layout?.placements) {
+          job.progressPlacements = d.progress_layout.placements;
+          job.showWork = false;
+        }
+        if (d.work?.output?.placements) {
+          job.work = d.work;
+          job.workSeq = d.work.seq;
+          (job.lossHist ||= []).push(d.work.loss);
+          if (job.lossHist.length > 120) job.lossHist.shift();
+          job.showWork = true;
+        }
+        if (job.id === S.focusA && ACTIVE.has(d.status)) { renderStreamStage(job); renderLiveStream(job); }
+      }
+      if (d.stopped_early) job.stoppedEarly = d.stopped_early;
       job.status = d.status;
       job.elapsed = d.elapsed ?? job.elapsed;
       job.seenAt = performance.now();
@@ -865,6 +926,128 @@ function liveElapsed(job) {
   return job.status === "running" ? job.elapsed + (performance.now() - job.seenAt) / 1000 : job.elapsed;
 }
 
+const PHASE_LABEL = {
+  base: "Xếp nền",
+  search: "Tìm cách xếp",
+  portfolio: "Thử nhiều cách xếp",
+  tail: "Dồn phần đuôi",
+  sparrow: "Ép thêm bộ (Sparrow)",
+};
+
+function fabricInfoHtml(problem, pieceCount, sets) {
+  const setArea = problem.pieces.reduce((s, p) => s + pieceArea(p) * p.quantity, 0);
+  const total = problem.L * problem.W;
+  const waste = Math.max(0, total - sets * setArea);
+  const row = (dt, dd) => `<div class="kpi"><dt>${dt}</dt><dd>${dd}</dd></div>`;
+  return [
+    row("Diện tích vải", `${nf.format(Math.round(total))} mm²`),
+    row("Vải thừa", `${nf.format(Math.round(waste))} mm²`),
+    row("Tỷ lệ thừa", `${nf2.format(total > 0 ? (waste / total) * 100 : 0)}%`),
+    row("Số mảnh", nf.format(pieceCount)),
+  ].join("");
+}
+
+function streamSets(job) {
+  const input = S.inputs.get(job.inputKey);
+  return { input, sets: job.progress?.sets ?? 0, pieces: job.progressPlacements?.length ?? 0 };
+}
+
+function renderStreamStage(job) {
+  const { input } = streamSets(job);
+  const placements = job.showWork && job.work ? job.work.output.placements : job.progressPlacements;
+  if (!input || !placements) return;
+  const key = job.showWork ? `w${job.id}` : `b${job.id}`;
+  const prev = job.lastFrame;
+  const same = prev && prev.key === key && prev.list.length === placements.length && viewA.pieceEls.length === placements.length;
+  if (same && prev.list === placements) return; // nothing new
+  if (same) {
+    // Like the search animation in a path-finding demo: only the pieces that moved are redrawn and flash.
+    placements.forEach((m, i) => {
+      const o = prev.list[i];
+      const moved = m.vertices ? m.vertices[0][0] !== o.vertices?.[0]?.[0] || m.vertices[0][1] !== o.vertices?.[0]?.[1]
+        : m.center && (m.center[0] !== o.center?.[0] || m.center[1] !== o.center?.[1]);
+      if (!moved) return;
+      viewA.updatePiece(i, m);
+      const el = viewA.pieceEls[i];
+      if (el) {
+        el.classList.remove("is-moving");
+        void el.getBoundingClientRect();
+        el.classList.add("is-moving");
+      }
+    });
+  } else {
+    viewA.render({
+      problem: input.problem,
+      placements,
+      colorBy: S.colorBy,
+      label: `${job.langLabel} · ${job.modeLabel} (${job.showWork ? "đang đẩy mảnh ra" : "tốt nhất hiện có"})`,
+    });
+  }
+  job.lastFrame = { key, list: placements };
+  if (job.showWork) {
+    // pieces that still overlap or cross the fabric edge are shown in red; they turn normal as Sparrow separates them
+    viewA.setInvalidIndices(checkLayoutViolations(placements, input.problem).invalidIndices);
+  } else {
+    viewA.setInvalidIndices(null);
+  }
+  $("stage-sub").textContent = job.showWork
+    ? `Bố cục đang làm việc (mảnh có thể còn chồng nhau): ${job.work.label}, mức chồng lấn ${nf1.format(job.work.loss)}`
+    : "Bố cục tốt nhất hiện có";
+}
+
+function renderSpark(job) {
+  const svg = $("live-spark");
+  const h = job.lossHist;
+  svg.hidden = !job.streaming || !h || h.length < 2;
+  if (svg.hidden) return;
+  const lg = h.map((x) => Math.log10(Math.max(x, 1)));
+  const lo = Math.min(...lg), hi = Math.max(...lg, lo + 0.1);
+  const pts = lg.map((v, i) => `${((i / (lg.length - 1)) * 200).toFixed(1)},${(28 - ((v - lo) / (hi - lo)) * 26).toFixed(1)}`).join(" ");
+  svg.innerHTML = `<polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.5"/>` +
+    `<text x="2" y="9" font-size="8" fill="currentColor">mức chồng lấn (giảm = tốt)</text>`;
+}
+
+let showLog = false; // the log is hidden until the user opens it with the "Nhật ký" button
+
+$("log-toggle").addEventListener("click", () => {
+  showLog = !showLog;
+  const job = S.jobs.get(S.focusA);
+  if (job) renderLogConsole(job);
+});
+
+function renderLogConsole(job) {
+  const box = $("live-log");
+  const btn = $("log-toggle");
+  btn.hidden = !job.streaming;
+  btn.setAttribute("aria-pressed", String(showLog));
+  btn.classList.toggle("is-on", showLog);
+  box.hidden = !job.streaming || !showLog;
+  if (box.hidden) return;
+  const stick = box.scrollTop + box.clientHeight >= box.scrollHeight - 8;
+  box.textContent = job.logLines.map(([, t, tx]) => `[${nf1.format(t)}s] ${tx}`).join("\n");
+  if (stick) box.scrollTop = box.scrollHeight;
+}
+
+function renderLiveStream(job) {
+  const phase = $("live-phase");
+  const info = $("live-info");
+  renderLogConsole(job);
+  renderSpark(job);
+  if (!job.streaming || !job.progress) {
+    phase.hidden = true;
+    info.hidden = true;
+    return;
+  }
+  const p = job.progress;
+  const { input } = streamSets(job);
+  const label = PHASE_LABEL[p.phase] ?? p.phase;
+  const util = input ? (p.sets * input.problem.pieces.reduce((s, x) => s + pieceArea(x) * x.quantity, 0)) / (input.problem.L * input.problem.W) : 0;
+  phase.hidden = false;
+  phase.textContent = `${label}${p.detail ? ` · ${p.detail}` : ""} — ${p.sets} bộ · ${nf2.format(util * 100)}% vải`;
+  info.hidden = !input;
+  if (input) info.innerHTML = fabricInfoHtml(input.problem, p.pieces ?? 0, p.sets);
+}
+
 function renderLive(job) {
   const live = $("live");
   if (!job || !ACTIVE.has(job.status)) {
@@ -876,6 +1059,7 @@ function renderLive(job) {
   const t = liveElapsed(job);
   const queued = job.status === "queued";
   live.dataset.state = job.status;
+  renderLiveStream(job);
   $("live-text").innerHTML = queued
     ? `<b>${escapeHtml(job.langLabel)} · ${escapeHtml(job.modeLabel)}</b> đang chờ lượt`
     : `<b>${escapeHtml(job.langLabel)} · ${escapeHtml(job.modeLabel)}</b> đang chạy`;
@@ -1158,9 +1342,10 @@ function renderStage() {
     $("cap-a").innerHTML = `<span class="cap-key">A</span>${escapeHtml(jobA.langLabel)} · ${escapeHtml(jobA.modeLabel)}`;
   } else {
     clearWorkingLayout();
-    viewA.render(null);
     $("result").hidden = true;
     $("cap-a").textContent = "";
+    if (jobA.streaming && jobA.progressPlacements) renderStreamStage(jobA);
+    else viewA.render(null);
     if (ACTIVE.has(jobA.status)) sub.textContent = "Đang xử lý…";
     else if (jobA.status === "cancelled") sub.textContent = "Đã hủy";
     else {
@@ -1209,6 +1394,11 @@ function renderResult(job) {
     kpi("Thừa", `${nf2.format(r.waste_mm2 / 1e6)} m²`),
     kpi("Giây", nf1.format(r.seconds)),
   ].join("");
+  const input = S.inputs.get(job.inputKey);
+  $("result-info").innerHTML = input ? fabricInfoHtml(input.problem, r.layout?.placements?.length ?? 0, r.sets) : "";
+  const note = $("stopped-note");
+  note.hidden = !job.stoppedEarly;
+  note.textContent = job.stoppedEarly ? `Dừng sớm: ${job.stoppedEarly}` : "";
   const errs = $("errors");
   if (!r.valid && r.errors?.length) {
     errs.hidden = false;

@@ -1771,6 +1771,19 @@ fn separate_until_feasible_or_stuck(
 
         while n_no_imprv < cfg.iter_no_imprv_limit && !timed_out(t_start, deadline) {
             n_iter_total += 1;
+            if crate::progress::work_due(150) {
+                let per_set: usize = protos.iter().map(|p| p.quantity).sum();
+                if per_set > 0 && layout.items.len() % per_set == 0 {
+                    let n_sets = layout.items.len() / per_set;
+                    let loss = ct.total_loss();
+                    let (o, _) = snap_to_output(protos, &layout.snapshot(), n_sets, layout.l, layout.w);
+                    crate::progress::log_throttled(
+                        1500,
+                        &format!("Sparrow đẩy mảnh ra: {n_sets} bộ, vòng {n_iter_total}, mức chồng lấn {loss:.1} (thấp nhất {min_loss:.1})"),
+                    );
+                    crate::progress::report_work(&format!("target {n_sets}"), loss, &o);
+                }
+            }
             rng.shuffle(&mut order);
             let mut moved_any = false;
 
@@ -2167,6 +2180,7 @@ where
             deadline
         };
 
+        crate::progress::report_phase("sparrow", &format!("target {target_sets}"));
         SEP_CANCEL.store(false, AtOrd::Relaxed);
         let n_thr = cfg.sep_threads.max(1);
         let mut seeds: Vec<u64> = Vec::new();
@@ -2188,6 +2202,7 @@ where
                 hs.into_iter().map(|h| h.join().unwrap()).collect()
             })
         };
+        crate::progress::release_owner();
         let mut solved_snap: Option<Vec<(usize, Transform2D)>> = None;
         for (snap, rounds) in results {
             total_rounds += rounds;
@@ -2199,6 +2214,7 @@ where
 
         if let Some(win_snap) = solved_snap {
             let (output, used_len) = snap_to_output(protos, &win_snap, target_sets, l, w);
+            crate::progress::report_layout("sparrow", &format!("solved {target_sets}"), target_sets, used_len, &output);
             cur_sets = target_sets;
             cur_snap = win_snap;
             best_outcome = Some(SepSqueezeOutcome {

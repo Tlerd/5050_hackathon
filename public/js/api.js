@@ -42,6 +42,6 @@ export const api = {
   dataset: (id) => request(`/datasets/${encodeURIComponent(id)}`),
   startRun: (payload) => request("/runs", { method: "POST", body: payload }),
   validate: (payload) => request("/validate", { method: "POST", body: payload }),
-  run: (jobId) => request(`/runs/${encodeURIComponent(jobId)}`),
+  run: (jobId, q) => request(`/runs/${encodeURIComponent(jobId)}${q ? `?${new URLSearchParams(q)}` : ""}`),
   cancel: (jobId) => request(`/runs/${encodeURIComponent(jobId)}/cancel`, { method: "POST", body: {} }),
 };
