@@ -1,0 +1,19 @@
+# Dense files (top util in z1_jump_holdout200), 85 s, 2 sep threads, 3 runs parallel
+ang set_000311 52.2 s | Hop le: True | So bo: 25 | Vai thua: 1553894 mm2 | Ti le dung vai: 82.7%
+g1 set_000311 65.6 s | Hop le: True | So bo: 25 | Vai thua: 1553894 mm2 | Ti le dung vai: 82.7%
+g2 set_000311 82.6 s | Hop le: True | So bo: 24 | Vai thua: 1851739 mm2 | Ti le dung vai: 79.4%
+ang set_000433 82.7 s | Hop le: True | So bo: 12 | Vai thua: 2136649 mm2 | Ti le dung vai: 76.3%
+g1 set_000433 82.7 s | Hop le: True | So bo: 12 | Vai thua: 2136649 mm2 | Ti le dung vai: 76.3%
+g2 set_000433 82.7 s | Hop le: True | So bo: 12 | Vai thua: 2136649 mm2 | Ti le dung vai: 76.3%
+ang set_000473 38.4 s | Hop le: True | So bo: 24 | Vai thua: 1544695 mm2 | Ti le dung vai: 82.8%
+g1 set_000473 81.9 s | Hop le: True | So bo: 24 | Vai thua: 1544695 mm2 | Ti le dung vai: 82.8%
+g2 set_000473 82.6 s | Hop le: True | So bo: 23 | Vai thua: 1855332 mm2 | Ti le dung vai: 79.4%
+ang set_000714 57.0 s | Hop le: True | So bo: 21 | Vai thua: 1551968 mm2 | Ti le dung vai: 82.8%
+g1 set_000714 82.6 s | Hop le: True | So bo: 21 | Vai thua: 1551968 mm2 | Ti le dung vai: 82.8%
+g2 set_000714 82.6 s | Hop le: True | So bo: 20 | Vai thua: 1906637 mm2 | Ti le dung vai: 78.8%
+ang set_000805 51.6 s | Hop le: True | So bo: 26 | Vai thua: 1568197 mm2 | Ti le dung vai: 82.6%
+g1 set_000805 62.7 s | Hop le: True | So bo: 26 | Vai thua: 1568197 mm2 | Ti le dung vai: 82.6%
+g2 set_000805 82.7 s | Hop le: True | So bo: 25 | Vai thua: 1854036 mm2 | Ti le dung vai: 79.4%
+g1 set_000693 62.9 s | Hop le: True | So bo: 32 | Vai thua: 1599272 mm2 | Ti le dung vai: 82.2%
+ang set_000693 64.6 s | Hop le: True | So bo: 32 | Vai thua: 1599272 mm2 | Ti le dung vai: 82.2%
+g2 set_000693 82.8 s | Hop le: True | So bo: 31 | Vai thua: 1830545 mm2 | Ti le dung vai: 79.7%
