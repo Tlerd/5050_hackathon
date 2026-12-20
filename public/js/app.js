@@ -4,6 +4,7 @@ import { api, ApiError } from "./api.js";
 import {
   validateProblem,
   problemStats,
+  pieceArea,
   pieceThumbnail,
   typeColor,
   hashText,
@@ -11,6 +12,7 @@ import {
   rotatePlacement,
   checkLayoutViolations,
 } from "./geometry.js";
+import { toBtcLayout, jitterPlacements, btcCheck } from "./btc.js";
 import { HistoryStack } from "./history.js";
 import { FabricView, MAX_ZOOM, escapeHtml, svgToPng } from "./fabric.js";
 import { ReplayController } from "./replay.js";
@@ -19,6 +21,7 @@ const $ = (id) => document.getElementById(id);
 const nf = new Intl.NumberFormat("vi-VN");
 const nf1 = new Intl.NumberFormat("vi-VN", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const nf2 = new Intl.NumberFormat("vi-VN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const nf3 = new Intl.NumberFormat("vi-VN", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 const POLL_MS = 500;
 const RETRY_MS = 3000;
 const MAX_LIST = 2000;
@@ -47,6 +50,8 @@ const S = {
   workingPlacements: [],
   selectedIdx: null,
   violations: null,
+  btcJitter: true,
+  btcViolations: [],
   history: new HistoryStack(200),
 };
 
@@ -609,6 +614,7 @@ function refreshRunButton() {
   const ready = S.online && lang && mode && S.input;
   $("run-btn").disabled = !ready;
   $("run-all-btn").disabled = !(S.online && S.input);
+  $("load-layout-btn").disabled = !S.input;
   if (!S.online) $("run-label").textContent = "Chờ máy chủ…";
   else if (!S.input) $("run-label").textContent = "Chọn đề";
   else {
@@ -848,10 +854,15 @@ function clearWorkingLayout() {
   S.workingPlacements = [];
   S.selectedIdx = null;
   S.violations = null;
+  S.btcViolations = [];
   S.history.clear();
   $("violation-badge").hidden = true;
   $("violation-badge").setAttribute("aria-expanded", "false");
   $("violation-list").hidden = true;
+  $("btc-check").hidden = true;
+  $("btc-list").hidden = true;
+  $("btc-hint").hidden = true;
+  $("btc-summary").setAttribute("aria-expanded", "false");
   refreshEditControls();
 }
 
@@ -862,6 +873,8 @@ function loadWorkingLayout(job) {
   S.workingPlacements = clonePlacements(job.result.layout?.placements ?? []);
   S.selectedIdx = null;
   S.history.clear();
+  $("btc-list").hidden = true;
+  $("btc-summary").setAttribute("aria-expanded", "false");
   viewA.render({
     problem: input.problem,
     placements: S.workingPlacements,
@@ -872,6 +885,48 @@ function loadWorkingLayout(job) {
   refreshEditControls();
 }
 
+function buildBtcExport(problem, placements) {
+  const src = S.btcJitter ? jitterPlacements(problem, placements) : placements;
+  return toBtcLayout(problem, src);
+}
+
+function renderBtcCheck(problem, exactCount) {
+  const box = $("btc-check");
+  const summaryBtn = $("btc-summary");
+  const summaryText = $("btc-summary-text");
+  const hint = $("btc-hint");
+  const listEl = $("btc-list");
+
+  const btcLayout = buildBtcExport(problem, S.workingPlacements);
+  const pairs = btcCheck(problem, btcLayout.placements);
+  S.btcViolations = pairs;
+
+  const n = pairs.length;
+  const m = exactCount;
+  const cls = n === 0 ? "btc-count-ok" : m === 0 ? "btc-count-warn" : "btc-count-bad";
+  box.hidden = false;
+  summaryText.innerHTML =
+    `Kiểu BTC: <strong class="${cls}">${nf.format(n)} vi phạm</strong> (chính xác: ${nf.format(m)})`;
+  hint.hidden = !(n > 0 && m === 0);
+  summaryBtn.classList.toggle("is-expandable", n > 0);
+
+  if (n === 0) {
+    listEl.hidden = true;
+    summaryBtn.setAttribute("aria-expanded", "false");
+    listEl.replaceChildren();
+  } else {
+    const shown = pairs.slice(0, 80);
+    listEl.innerHTML =
+      shown.map((p) => {
+        const distTxt = Number.isFinite(p.exactDistance)
+          ? nf3.format(Math.max(0, p.exactDistance))
+          : "∞";
+        return `<li>${escapeHtml(p.aId)} (bộ ${escapeHtml(p.aSet ?? 0)}) – ${escapeHtml(p.bId)} (bộ ${escapeHtml(p.bSet ?? 0)}): cách ${distTxt} mm (thật)</li>`;
+      }).join("") +
+      (pairs.length > shown.length ? `<li>… +${nf.format(pairs.length - shown.length)} cặp</li>` : "");
+  }
+}
+
 function evaluateViolations() {
   const job = S.jobs.get(S.workingJobId);
   const input = job ? S.inputs.get(job.inputKey) : null;
@@ -880,6 +935,7 @@ function evaluateViolations() {
   if (!job || !input) {
     badge.hidden = true;
     listEl.hidden = true;
+    $("btc-check").hidden = true;
     return;
   }
   const v = checkLayoutViolations(S.workingPlacements, input.problem);
@@ -898,6 +954,7 @@ function evaluateViolations() {
     listEl.innerHTML = shown.map((m) => `<li>${escapeHtml(m)}</li>`).join("") +
       (v.messages.length > shown.length ? `<li>… +${v.messages.length - shown.length} lỗi</li>` : "");
   }
+  renderBtcCheck(input.problem, v.count);
 }
 
 $("violation-badge").addEventListener("click", () => {
@@ -907,7 +964,20 @@ $("violation-badge").addEventListener("click", () => {
   $("violation-badge").setAttribute("aria-expanded", String(open));
 });
 
+$("btc-summary").addEventListener("click", () => {
+  if (!S.btcViolations.length) return;
+  const open = $("btc-list").hidden;
+  $("btc-list").hidden = !open;
+  $("btc-summary").setAttribute("aria-expanded", String(open));
+});
+
+$("btc-jitter").addEventListener("change", (e) => {
+  S.btcJitter = e.target.checked;
+  evaluateViolations();
+});
+
 function refreshEditControls() {
+  const job = S.jobs.get(S.workingJobId);
   const hasJob = Boolean(S.workingJobId && S.workingPlacements.length);
   const sel = S.selectedIdx != null ? S.workingPlacements[S.selectedIdx] : null;
   const canRotate = Boolean(hasJob && sel && Array.isArray(sel.vertices));
@@ -918,7 +988,7 @@ function refreshEditControls() {
   $("redo-btn").disabled = !S.history.canRedo;
   $("reset-btn").disabled = !S.history.isDirty;
   $("replay-btn").disabled = !hasJob;
-  $("edited-tag").hidden = !S.history.isDirty;
+  $("edited-tag").hidden = !(S.history.isDirty || Boolean(job?.isImport));
 }
 
 function rotateSelected(deg) {
@@ -1122,12 +1192,27 @@ function currentOutputLayout() {
   return job.result.layout;
 }
 
+function exportBaseName(job) {
+  const base = job.inputName.replace(/\.json$/i, "");
+  return job.isImport ? `${base}_import` : `${base}_${job.lang}_${job.mode}`;
+}
+
 $("dl-json").addEventListener("click", () => {
   const job = S.jobs.get(S.focusA);
   const layout = currentOutputLayout();
   if (!job || !layout) return;
   const blob = new Blob([JSON.stringify(layout, null, 2)], { type: "application/json" });
-  download(blob, `${job.inputName.replace(/\.json$/i, "")}_${job.lang}_${job.mode}.json`);
+  download(blob, `${exportBaseName(job)}.json`);
+});
+
+$("dl-btc-json").addEventListener("click", () => {
+  const job = S.jobs.get(S.focusA);
+  const input = job ? S.inputs.get(job.inputKey) : null;
+  const layout = currentOutputLayout();
+  if (!job || !input || !layout) return;
+  const btcLayout = buildBtcExport(input.problem, layout.placements ?? []);
+  const blob = new Blob([JSON.stringify(btcLayout, null, 2)], { type: "application/json" });
+  download(blob, `${exportBaseName(job)}_btc.json`);
 });
 
 $("dl-png").addEventListener("click", async () => {
@@ -1138,11 +1223,139 @@ $("dl-png").addEventListener("click", async () => {
   btn.disabled = true;
   try {
     const blob = await svgToPng(viewA.exportSvgString(), viewA.L, viewA.W);
-    download(blob, `${job.inputName.replace(/\.json$/i, "")}_${job.lang}_${job.mode}.png`);
+    download(blob, `${exportBaseName(job)}.png`);
   } catch (err) {
     toast(err.message);
   }
   btn.disabled = false;
+});
+
+// ---------------------------------------------------------------- load layout file ("Nạp bố trí")
+
+let importSeq = 0;
+
+function isFiniteNum(v) {
+  return typeof v === "number" && Number.isFinite(v);
+}
+
+async function handleLoadLayoutFile(file) {
+  if (!file || !S.input?.problem) return;
+  const problem = S.input.problem;
+  let obj;
+  try {
+    obj = JSON.parse(await file.text());
+  } catch {
+    return toast("JSON bố trí không hợp lệ.");
+  }
+  if (!Array.isArray(obj?.placements)) {
+    return toast("Tệp bố trí thiếu mảng placements.");
+  }
+
+  const pieceMap = new Map(problem.pieces.map((p) => [p.id, p]));
+  const cleaned = [];
+  for (let i = 0; i < obj.placements.length; i++) {
+    const m = obj.placements[i];
+    const pid = m?.piece_id;
+    const spec = pieceMap.get(pid);
+    if (!spec) {
+      return toast(`Mảnh không có trong đề: ${pid ?? "?"}`);
+    }
+    const setId = m.set_id ?? 0;
+    if (spec.radius !== undefined) {
+      if (!Array.isArray(m.center) || m.center.length !== 2 || !isFiniteNum(m.center[0]) || !isFiniteNum(m.center[1])) {
+        return toast(`Mảnh #${i + 1} (${pid}): thiếu center hợp lệ.`);
+      }
+      const entry = { piece_id: pid, set_id: setId, center: [m.center[0], m.center[1]] };
+      if (isFiniteNum(m.radius)) entry.radius = m.radius;
+      cleaned.push(entry);
+    } else {
+      const okVerts =
+        Array.isArray(m.vertices) &&
+        m.vertices.length >= 3 &&
+        m.vertices.every((v) => Array.isArray(v) && v.length === 2 && isFiniteNum(v[0]) && isFiniteNum(v[1]));
+      if (!okVerts) {
+        return toast(`Mảnh #${i + 1} (${pid}): thiếu vertices hợp lệ.`);
+      }
+      cleaned.push({
+        piece_id: pid,
+        set_id: setId,
+        vertices: m.vertices.map(([x, y]) => [x, y]),
+      });
+    }
+  }
+
+  const check = checkLayoutViolations(cleaned, problem);
+  const errors = [...check.messages];
+  const need = new Map(problem.pieces.map((p) => [p.id, p.quantity]));
+  const bySet = new Map();
+  for (const m of cleaned) {
+    let counts = bySet.get(m.set_id);
+    if (!counts) {
+      counts = new Map();
+      bySet.set(m.set_id, counts);
+    }
+    counts.set(m.piece_id, (counts.get(m.piece_id) ?? 0) + 1);
+  }
+  for (const [setId, counts] of bySet) {
+    let ok = counts.size === need.size;
+    if (ok) {
+      for (const [pid, qty] of need) {
+        if (counts.get(pid) !== qty) {
+          ok = false;
+          break;
+        }
+      }
+    }
+    if (!ok) errors.push(`Bộ ${setId}: thiếu hoặc thừa mảnh`);
+  }
+
+  const valid = errors.length === 0;
+  const sets = valid ? bySet.size : 0;
+  const setArea = problem.pieces.reduce((s, p) => s + pieceArea(p) * p.quantity, 0);
+  const fabricArea = problem.L * problem.W;
+  const waste_mm2 = Math.round(fabricArea - sets * setArea);
+  const util = fabricArea > 0 ? (sets * setArea) / fabricArea : 0;
+
+  const rec = {
+    id: `import-${++importSeq}`,
+    isImport: true,
+    lang: "import",
+    mode: "import",
+    langLabel: "Nạp tệp",
+    modeLabel: file.name,
+    inputKey: S.input.key,
+    inputName: S.input.name,
+    status: "done",
+    elapsed: 0,
+    seenAt: performance.now(),
+    usesTL: false,
+    timeLimit: null,
+    result: {
+      valid,
+      sets,
+      waste_mm2,
+      util,
+      seconds: 0,
+      errors,
+      layout: { placements: cleaned },
+    },
+    error: null,
+  };
+
+  S.jobs.set(rec.id, rec);
+  S.focusA = rec.id;
+  renderStage();
+  renderCompare();
+  toast(`Đã nạp ${file.name} (${cleaned.length} mảnh).`);
+}
+
+$("load-layout-btn").addEventListener("click", () => {
+  if (!S.input) return;
+  $("load-layout-input").click();
+});
+$("load-layout-input").addEventListener("change", (e) => {
+  handleLoadLayoutFile(e.target.files[0]);
+  e.target.value = "";
 });
 
 // ---------------------------------------------------------------- JSON viewer
@@ -1187,7 +1400,7 @@ function renderIO() {
   const job = S.jobs.get(S.focusA);
   const layout = currentOutputLayout();
   if (layout) {
-    const edited = S.workingJobId === job.id && S.history.isDirty ? " · đã sửa" : "";
+    const edited = S.workingJobId === job.id && (S.history.isDirty || Boolean(job.isImport)) ? " · đã sửa" : "";
     showJson("out", layout, `${layout.placements?.length ?? 0}M · ${job.result.sets} bộ${edited}`);
   } else {
     showJson("out", null, "");
@@ -1247,7 +1460,7 @@ function renderCompare() {
     const statusTxt = { queued: "Chờ", running: "Chạy", cancelled: "Hủy", error: "Lỗi" }[j.status];
     tr.innerHTML =
       `<th scope="row"><button type="button" class="row-btn" data-focus="${escapeHtml(j.id)}">` +
-      `<span class="rung-mini">${rungNo(j.mode)}</span><b>${escapeHtml(j.langLabel)}</b> ${escapeHtml(j.modeLabel)}` +
+      `<span class="rung-mini">${j.isImport ? "↓" : rungNo(j.mode)}</span><b>${escapeHtml(j.langLabel)}</b> ${escapeHtml(j.modeLabel)}` +
       `${j.usesTL && j.timeLimit ? `<span class="tl">${j.timeLimit}s</span>` : ""}${isBest ? '<span class="best">Nhất</span>' : ""}</button></th>` +
       `<td class="num">${done ? `<span class="big">${nf.format(r.sets)}</span>${delta(dSets)}` : "—"}</td>` +
       `<td class="bar-col">${done

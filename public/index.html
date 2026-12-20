@@ -155,6 +155,9 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5M20 9H9a5 5 0 0 0 0 10h3"/></svg>
               </button>
               <button type="button" class="btn btn-quiet btn-xs" id="reset-btn" disabled title="Khôi phục bố cục gốc">Đặt lại</button>
+              <span class="tb-sep" aria-hidden="true"></span>
+              <button type="button" class="btn btn-quiet btn-xs" id="load-layout-btn" disabled title="Nạp tệp bố trí JSON (vertices/center) cho đề đang chọn">Nạp bố trí</button>
+              <input type="file" id="load-layout-input" accept=".json,application/json" class="sr-only">
             </div>
 
             <div class="tb-group" aria-label="Hiển thị">
@@ -224,7 +227,18 @@
             <div class="exports">
               <button type="button" class="btn btn-quiet btn-xs" id="dl-json" title="Tải bố cục JSON">JSON</button>
               <button type="button" class="btn btn-quiet btn-xs" id="dl-png" title="Tải ảnh PNG tỉ lệ 1:1">PNG</button>
+              <span class="tb-sep" aria-hidden="true"></span>
+              <label class="btc-jitter-ctl" title="Thêm rotation, x, y để trang BTC nạp được; rung nhẹ tránh lỗi báo sai"><input type="checkbox" id="btc-jitter" checked><span>Rung nhẹ</span></label>
+              <button type="button" class="btn btn-quiet btn-xs" id="dl-btc-json" title="Thêm rotation, x, y để trang BTC nạp được; rung nhẹ tránh lỗi báo sai">JSON BTC</button>
             </div>
+          </div>
+          <div class="btc-check" id="btc-check" hidden>
+            <button type="button" class="btc-summary" id="btc-summary" aria-expanded="false" aria-controls="btc-list">
+              <span class="btc-caret" aria-hidden="true">▸</span>
+              <span id="btc-summary-text"></span>
+              <span class="btc-hint" id="btc-hint" hidden>Trang BTC báo sai: bật Rung nhẹ</span>
+            </button>
+            <ul class="btc-list" id="btc-list" hidden aria-label="Danh sách cặp vi phạm kiểu BTC"></ul>
           </div>
           <div class="errors" id="errors" hidden></div>
         </div>
