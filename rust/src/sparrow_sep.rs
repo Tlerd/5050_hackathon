@@ -2167,6 +2167,7 @@ where
             deadline
         };
 
+        crate::progress::report_phase("sparrow", &format!("target {target_sets}"));
         SEP_CANCEL.store(false, AtOrd::Relaxed);
         let n_thr = cfg.sep_threads.max(1);
         let mut seeds: Vec<u64> = Vec::new();
@@ -2199,6 +2200,7 @@ where
 
         if let Some(win_snap) = solved_snap {
             let (output, used_len) = snap_to_output(protos, &win_snap, target_sets, l, w);
+            crate::progress::report_layout("sparrow", &format!("solved {target_sets}"), target_sets, used_len, &output);
             cur_sets = target_sets;
             cur_snap = win_snap;
             best_outcome = Some(SepSqueezeOutcome {

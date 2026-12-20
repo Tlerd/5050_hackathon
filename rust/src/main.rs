@@ -212,6 +212,7 @@ fn main() {
         }
     };
 
+    xep_rust::progress::init(t_proc);
     let res = pack_data(&data, &cfg, t_proc);
 
     let out_path = Path::new(&opts.out_arg);

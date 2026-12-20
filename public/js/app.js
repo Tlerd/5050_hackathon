@@ -347,8 +347,13 @@ function syncTime() {
 }
 
 function updateTimeVisibility() {
-  $("time-bar").hidden = !modeOf(S.lang, S.mode)?.uses_time_limit;
+  const mode = modeOf(S.lang, S.mode);
+  $("time-bar").hidden = !mode?.uses_time_limit;
+  $("stream-bar").hidden = !mode?.stream;
+  $("auto-stop-opt").hidden = !$("stream-on").checked;
 }
+
+$("stream-on").addEventListener("change", updateTimeVisibility);
 
 $("time-range").addEventListener("input", (e) => {
   S.timeLimit = clampTime(Number(e.target.value));
@@ -684,6 +689,11 @@ async function startRun(langId, modeId, { focus = true } = {}) {
   if (input.kind === "dataset") payload.dataset_id = input.id;
   else Object.assign(payload, { problem: input.problem, name: input.name });
   if (mode.uses_time_limit) payload.time_limit = S.timeLimit;
+  const streamOn = Boolean(mode.stream) && $("stream-on").checked;
+  if (streamOn) {
+    payload.stream = true;
+    payload.auto_stop = $("auto-stop").checked;
+  }
   const sync = S.config.run_mode === "sync";
   const makeRec = (id) => ({
     id,
@@ -698,6 +708,11 @@ async function startRun(langId, modeId, { focus = true } = {}) {
     seenAt: performance.now(),
     usesTL: Boolean(mode.uses_time_limit),
     timeLimit: mode.uses_time_limit ? S.timeLimit : null,
+    streaming: streamOn,
+    progress: null,
+    progressRev: null,
+    progressPlacements: null,
+    stoppedEarly: null,
     result: null,
     error: null,
   });
@@ -809,8 +824,15 @@ async function pollOnce() {
     if (inFlight.has(job.id)) return;
     inFlight.add(job.id);
     try {
-      const d = await api.run(job.id);
+      const d = await api.run(job.id, job.streaming ? job.progressRev : null);
       const was = job.status;
+      if (job.streaming && d.progress) {
+        job.progress = d.progress;
+        job.progressRev = d.progress.rev;
+        if (d.progress_layout?.placements) job.progressPlacements = d.progress_layout.placements;
+        if (job.id === S.focusA && ACTIVE.has(d.status)) renderStreamStage(job);
+      }
+      if (d.stopped_early) job.stoppedEarly = d.stopped_early;
       job.status = d.status;
       job.elapsed = d.elapsed ?? job.elapsed;
       job.seenAt = performance.now();
@@ -865,6 +887,61 @@ function liveElapsed(job) {
   return job.status === "running" ? job.elapsed + (performance.now() - job.seenAt) / 1000 : job.elapsed;
 }
 
+const PHASE_LABEL = {
+  base: "Xếp nền",
+  search: "Tìm cách xếp",
+  portfolio: "Thử nhiều cách xếp",
+  tail: "Dồn phần đuôi",
+  sparrow: "Ép thêm bộ (Sparrow)",
+};
+
+function fabricInfoHtml(problem, pieceCount, sets) {
+  const setArea = problem.pieces.reduce((s, p) => s + pieceArea(p) * p.quantity, 0);
+  const total = problem.L * problem.W;
+  const waste = Math.max(0, total - sets * setArea);
+  const row = (dt, dd) => `<div class="kpi"><dt>${dt}</dt><dd>${dd}</dd></div>`;
+  return [
+    row("Diện tích vải", `${nf.format(Math.round(total))} mm²`),
+    row("Vải thừa", `${nf.format(Math.round(waste))} mm²`),
+    row("Tỷ lệ thừa", `${nf2.format(total > 0 ? (waste / total) * 100 : 0)}%`),
+    row("Số mảnh", nf.format(pieceCount)),
+  ].join("");
+}
+
+function streamSets(job) {
+  const input = S.inputs.get(job.inputKey);
+  return { input, sets: job.progress?.sets ?? 0, pieces: job.progressPlacements?.length ?? 0 };
+}
+
+function renderStreamStage(job) {
+  const { input } = streamSets(job);
+  if (!input || !job.progressPlacements) return;
+  viewA.render({
+    problem: input.problem,
+    placements: job.progressPlacements,
+    colorBy: S.colorBy,
+    label: `${job.langLabel} · ${job.modeLabel} (đang chạy)`,
+  });
+}
+
+function renderLiveStream(job) {
+  const phase = $("live-phase");
+  const info = $("live-info");
+  if (!job.streaming || !job.progress) {
+    phase.hidden = true;
+    info.hidden = true;
+    return;
+  }
+  const p = job.progress;
+  const { input } = streamSets(job);
+  const label = PHASE_LABEL[p.phase] ?? p.phase;
+  const util = input ? (p.sets * input.problem.pieces.reduce((s, x) => s + pieceArea(x) * x.quantity, 0)) / (input.problem.L * input.problem.W) : 0;
+  phase.hidden = false;
+  phase.textContent = `${label}${p.detail ? ` · ${p.detail}` : ""} — ${p.sets} bộ · ${nf2.format(util * 100)}% vải`;
+  info.hidden = !input;
+  if (input) info.innerHTML = fabricInfoHtml(input.problem, p.pieces ?? 0, p.sets);
+}
+
 function renderLive(job) {
   const live = $("live");
   if (!job || !ACTIVE.has(job.status)) {
@@ -876,6 +953,7 @@ function renderLive(job) {
   const t = liveElapsed(job);
   const queued = job.status === "queued";
   live.dataset.state = job.status;
+  renderLiveStream(job);
   $("live-text").innerHTML = queued
     ? `<b>${escapeHtml(job.langLabel)} · ${escapeHtml(job.modeLabel)}</b> đang chờ lượt`
     : `<b>${escapeHtml(job.langLabel)} · ${escapeHtml(job.modeLabel)}</b> đang chạy`;
@@ -1158,9 +1236,10 @@ function renderStage() {
     $("cap-a").innerHTML = `<span class="cap-key">A</span>${escapeHtml(jobA.langLabel)} · ${escapeHtml(jobA.modeLabel)}`;
   } else {
     clearWorkingLayout();
-    viewA.render(null);
     $("result").hidden = true;
     $("cap-a").textContent = "";
+    if (jobA.streaming && jobA.progressPlacements) renderStreamStage(jobA);
+    else viewA.render(null);
     if (ACTIVE.has(jobA.status)) sub.textContent = "Đang xử lý…";
     else if (jobA.status === "cancelled") sub.textContent = "Đã hủy";
     else {
@@ -1209,6 +1288,11 @@ function renderResult(job) {
     kpi("Thừa", `${nf2.format(r.waste_mm2 / 1e6)} m²`),
     kpi("Giây", nf1.format(r.seconds)),
   ].join("");
+  const input = S.inputs.get(job.inputKey);
+  $("result-info").innerHTML = input ? fabricInfoHtml(input.problem, r.layout?.placements?.length ?? 0, r.sets) : "";
+  const note = $("stopped-note");
+  note.hidden = !job.stoppedEarly;
+  note.textContent = job.stoppedEarly ? `Dừng sớm: ${job.stoppedEarly}` : "";
   const errs = $("errors");
   if (!r.valid && r.errors?.length) {
     errs.hidden = false;

@@ -18,12 +18,26 @@ import uuid
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from datastore import ID_RE, database_url, make_store  # noqa: E402
 
 ROOT = Path(os.environ.get("DEMO_REPO_ROOT") or Path(__file__).resolve().parents[2]).resolve()
+
+
+def piece_area(p: dict) -> float:
+    if "radius" in p:
+        return 3.141592653589793 * float(p["radius"]) ** 2
+    v = p["vertices"]
+    return abs(sum(v[i][0] * v[(i + 1) % len(v)][1] - v[(i + 1) % len(v)][0] * v[i][1] for i in range(len(v)))) / 2
+
+
+def area_upper_bound(problem: dict) -> int:
+    """Most sets the sheet could hold if the pieces packed with no waste at all."""
+    set_area = sum(piece_area(p) * int(p.get("quantity", 1)) for p in problem["pieces"])
+    sheet = float(problem.get("L", 6000)) * float(problem.get("W", 1500))
+    return int(sheet / set_area + 1e-9) if set_area > 0 else 0
 
 
 class Demo:
@@ -76,7 +90,8 @@ class Demo:
         for lid, lang in self.cfg["languages"].items():
             modes = [
                 {"id": mid, "label": m["label"], "description": m.get("description", ""),
-                 "uses_time_limit": bool(m.get("uses_time_limit")) and not m.get("fixed_time_limit")}
+                 "uses_time_limit": bool(m.get("uses_time_limit")) and not m.get("fixed_time_limit"),
+                 "stream": bool(m.get("stream")) and self.run_mode != "sync"}
                 for mid, m in lang["modes"].items() if self._mode_available(m)
             ]
             if modes:
@@ -131,6 +146,10 @@ class Demo:
             "elapsed": 0.0, "result": None, "error": None, "_t0": time.time(), "_problem": problem,
             "_input": str(problem_path), "_output": str(run_dir / "output.json"), "_mode": mode,
         }
+        if mode.get("stream"):  # optional live view: the solver writes its best layout to a progress file
+            job["stream"] = bool(body.get("stream"))
+            job["auto_stop"] = bool(body.get("stream")) and bool(body.get("auto_stop"))
+            job["_progress"] = str(run_dir / "progress.json")
         with self.lock:
             self._gc()
             self.jobs[job_id] = job
@@ -232,20 +251,32 @@ class Demo:
                         env[k] = str(self._executable(ROOT / self._native(rel)))
                 # serverless runtimes add site-packages through sys.path: pass it on so Python CLIs can import numpy/shapely
                 env["PYTHONPATH"] = os.pathsep.join(p for p in sys.path if p)
+                if job.get("stream"):
+                    env["XEP_PROGRESS"] = job["_progress"]
                 proc = subprocess.Popen(self._build_cmd(job), cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)
                 self.procs[job_id] = proc
                 limit = (job["time_limit"] or 0) + 60 if job["time_limit"] else 300
-                try:
-                    out, err = proc.communicate(timeout=limit)
-                except subprocess.TimeoutExpired:
-                    proc.kill()
-                    proc.communicate()
-                    job.update(status="error", error="quá thời gian chờ của máy chủ")
-                    return
+                if job.get("stream"):
+                    out, err = self._wait_streaming(job, proc, limit)
+                    if out is None:
+                        job.update(status="error", error="quá thời gian chờ của máy chủ")
+                        return
+                else:
+                    try:
+                        out, err = proc.communicate(timeout=limit)
+                    except subprocess.TimeoutExpired:
+                        proc.kill()
+                        proc.communicate()
+                        job.update(status="error", error="quá thời gian chờ của máy chủ")
+                        return
                 seconds = time.time() - job["_t0"]
                 if job["status"] == "cancelled":
                     return
-                if proc.returncode != 0 or not Path(job["_output"]).is_file():
+                if job.get("stopped_early") and job.get("_progress_layout"):
+                    Path(job["_output"]).write_text(json.dumps(job["_progress_layout"]), encoding="utf-8")
+                elif job.get("stream"):
+                    self._read_progress(job)  # the solver may have finished between two polls
+                if (proc.returncode != 0 and not job.get("stopped_early")) or not Path(job["_output"]).is_file():
                     job.update(status="error", error=f"CLI lỗi (mã {proc.returncode}): {(err or out).strip()[-300:]}")
                     return
                 layout = json.loads(Path(job["_output"]).read_text(encoding="utf-8"))
@@ -260,6 +291,61 @@ class Demo:
                 job.update(status="error", error=f"{type(e).__name__}: {e}")
             finally:
                 self.procs.pop(job_id, None)
+
+    # ---- stream mode: live progress and an optional simple stop rule ----
+    def _read_progress(self, job: dict) -> bool:
+        """Load the solver's progress file into the job. True when a newer best layout was read."""
+        try:
+            d = json.loads(Path(job["_progress"]).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return False
+        prev = job.get("progress") or {}
+        new_layout = d["sets"] != prev.get("sets") or abs(d["used_len"] - prev.get("used_len", -1)) > 1e-6
+        if new_layout:
+            job["_progress_layout"] = d["output"]
+        grew = d["sets"] > prev.get("sets", -1)
+        job["progress"] = {"rev": prev.get("rev", 0) + (1 if new_layout else 0), "t": d["t"], "phase": d["phase"],
+                           "detail": d["detail"], "sets": d["sets"], "used_len": d["used_len"],
+                           "pieces": len(d["output"].get("placements", [])),
+                           "improved_at": d["t"] if grew else prev.get("improved_at", d["t"])}
+        return new_layout
+
+    def _stop_reason(self, job: dict) -> str | None:
+        """Simple rule: stop when the number of sets has not grown for `stall_seconds`, or the area bound is reached."""
+        pr = job.get("progress")
+        if not pr or pr["sets"] == 0:
+            return None
+        cfg = self.cfg.get("stream", {})
+        ub = area_upper_bound(job["_problem"])
+        if ub and pr["sets"] >= ub:
+            return f"đạt cận trên diện tích ({ub} bộ)"
+        stall = float(cfg.get("stall_seconds", 10))
+        if pr["t"] >= float(cfg.get("min_seconds", 5)) and (time.time() - job["_t0"]) - pr["improved_at"] >= stall:
+            return f"{stall:g} giây không thêm bộ"
+        return None
+
+    def _wait_streaming(self, job: dict, proc, limit: float):
+        """Poll the progress file while the CLI runs; kill it when the stop rule fires. Returns (stdout, stderr) or (None, None)."""
+        t_end = time.time() + limit
+        while True:
+            try:
+                return proc.communicate(timeout=0.4)
+            except subprocess.TimeoutExpired:
+                pass
+            self._read_progress(job)
+            if job["status"] == "cancelled":
+                proc.kill()
+                return proc.communicate()
+            if job.get("auto_stop") and not job.get("stopped_early"):
+                why = self._stop_reason(job)
+                if why and job.get("_progress_layout"):
+                    job["stopped_early"] = why
+                    proc.kill()
+                    return proc.communicate()
+            if time.time() > t_end:
+                proc.kill()
+                proc.communicate()
+                return None, None
 
     def validate_only(self, body: dict) -> dict:
         """Judge a layout produced elsewhere (the Node function for TypeScript). Returns a finished job view."""
@@ -285,8 +371,11 @@ class Demo:
                 proc.kill()
         return True
 
-    def view(self, job: dict, with_layout: bool = True) -> dict:
+    def view(self, job: dict, with_layout: bool = True, rev: int | None = None) -> dict:
         v = {k: val for k, val in job.items() if not k.startswith("_")}
+        pr = job.get("progress")
+        if pr and with_layout and job.get("_progress_layout") and rev != pr["rev"]:
+            v["progress_layout"] = job["_progress_layout"]  # sent only when the client has not seen this revision
         if job["status"] == "running":
             v["elapsed"] = round(time.time() - job["_t0"], 2)
         elif job["result"]:
@@ -336,7 +425,9 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json({"runs": [DEMO.view(j, False) for j in jobs]})
         if len(parts) == 2 and parts[0] == "runs":
             job = DEMO.jobs.get(parts[1])
-            return self._json(DEMO.view(job)) if job else self._err("không có lượt chạy", 404)
+            q = parse_qs(urlparse(self.path).query)
+            rev = int(q["rev"][0]) if q.get("rev", [""])[0].lstrip("-").isdigit() else None
+            return self._json(DEMO.view(job, True, rev)) if job else self._err("không có lượt chạy", 404)
         self._err("không có đường dẫn", 404)
 
     def do_POST(self):

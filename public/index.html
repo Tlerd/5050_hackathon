@@ -64,6 +64,11 @@
         </div>
       </div>
 
+      <div class="stream-bar" id="stream-bar" hidden>
+        <label class="stream-opt" title="Hiện bố cục tốt nhất hiện có và công đoạn đang chạy ngay trên tấm vải"><input type="checkbox" id="stream-on"><span>Stream (xem đang tính gì)</span></label>
+        <label class="stream-opt" id="auto-stop-opt" title="Dừng khi đủ số bộ tối đa theo diện tích, hoặc 30 giây không thêm bộ mới"><input type="checkbox" id="auto-stop"><span>Tự dừng khi đủ</span></label>
+      </div>
+
       <section class="input-box" aria-label="Chọn đề bài">
         <div class="tabs" role="tablist" aria-label="Chế độ đầu vào">
           <button role="tab" id="tab-single" aria-controls="panel-single" aria-selected="true" type="button">Một file</button>
@@ -200,6 +205,8 @@
             <button type="button" class="btn btn-quiet btn-xs btn-danger" id="cancel-btn">Hủy</button>
           </div>
           <div class="live-track" id="live-track" role="progressbar" aria-label="Tiến độ"><span id="live-bar"></span></div>
+          <p class="live-phase" id="live-phase" hidden></p>
+          <dl class="fabric-info" id="live-info" hidden></dl>
         </div>
 
         <ul class="violation-list" id="violation-list" hidden aria-label="Danh sách lỗi"></ul>
@@ -236,6 +243,8 @@
               <span class="edited-tag" id="edited-tag" hidden>Đã sửa</span>
             </div>
             <dl class="kpis" id="kpis"></dl>
+            <dl class="fabric-info" id="result-info"></dl>
+            <p class="stopped-note" id="stopped-note" hidden></p>
             <div class="exports">
               <button type="button" class="btn btn-quiet btn-xs" id="dl-json" title="Tải bố cục JSON">JSON</button>
               <button type="button" class="btn btn-quiet btn-xs" id="dl-png" title="Tải ảnh PNG tỉ lệ 1:1">PNG</button>

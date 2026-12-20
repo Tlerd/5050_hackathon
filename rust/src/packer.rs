@@ -1903,6 +1903,7 @@ fn update_best_and_pool(
 ) {
     if candidate.is_better_than(best) {
         *best = candidate.clone();
+        crate::progress::report_layout("search", &candidate.attempt_name, candidate.sets, candidate.used_len, &candidate.output);
     }
     if candidate.sets == 0 {
         return;
@@ -2241,6 +2242,8 @@ pub fn pack_data(data: &InputData, cfg: &SearchConfig, t_start: Instant) -> Pack
         han
     };
 
+    crate::progress::report_layout("base", &base_sol.attempt_name, base_sol.sets, base_sol.used_len, &base_sol.output);
+    crate::progress::report_phase("search", "portfolio");
     let best_mutex = Mutex::new(base_sol.clone());
     let pool_mutex = Mutex::new(vec![base_sol]);
     let attempts_run = AtomicUsize::new(1);
@@ -2358,6 +2361,7 @@ pub fn pack_data(data: &InputData, cfg: &SearchConfig, t_start: Instant) -> Pack
     });
 
     // Phase 2: Tail squeeze and tail repack on top-K best layouts until `rust_deadline`.
+    crate::progress::report_phase("tail", "tail");
     if cfg.enable_tail_squeeze && t_start.elapsed().as_secs_f64() < rust_deadline {
         let depths = if cfg.tail_repack_depths.is_empty() {
             vec![0]
@@ -2438,6 +2442,7 @@ pub fn pack_data(data: &InputData, cfg: &SearchConfig, t_start: Instant) -> Pack
     }
 
     let mut final_best = best_mutex.into_inner().unwrap();
+    crate::progress::report_phase("sparrow", "start");
 
     // Phase 3: Sparrow-style overlap-then-push-out separation for n+1 (and n+2 if time remains).
     if cfg.enable_sparrow_sep && t_start.elapsed().as_secs_f64() < han - 0.3 {
