@@ -64,10 +64,21 @@ Công cụ: `python tools/kiem_btc.py de.json kq.json [url] [--detail]` (cần m
 | set_0003 | 1 | 0 |
 | set_0004 | 0 | không chạy |
 
-Kết luận: bộ kiểm tra trên trang chặt hơn `kiem_tra.py` ở 3 trong 5 đề, dù khoảng cách nhỏ nhất đo bằng shapely là 1,003 mm (set_0003).
-Trang báo "Vi phạm khe dao (< 1 mm)" cho một cặp mảnh. Chưa rõ nguyên nhân. Chưa tìm thấy cặp mảnh cụ thể.
-Chưa biết bộ chấm thật dùng thuật toán nào. Cần hỏi BTC, hoặc chạy hai bộ kiểm tra song song trước giờ nộp.
-Việc nên làm: thử gap 1,1 mm hoặc 1,2 mm cho ngày thi. Đo mất bao nhiêu bộ ở các file chật, rồi chọn.
+### Nguyên nhân (đã tìm ra, 20/12)
+
+Trang báo sai ("false positive"). Khoảng cách thật giữa các cặp bị báo là 1,006–1,045 mm (shapely).
+Lỗi nằm trong hàm giao đoạn thẳng `un` của trang (đa giác không nguyên đi qua hàm float `ln`):
+
+- Hai cạnh song song gần tuyệt đối (|tích có hướng| ≤ 1e-12) bị coi là "cắt nhau" nếu hộp bao của chúng chồng nhau.
+- Hộp bao của một cạnh chéo là hình chữ nhật lớn. Hai cạnh chéo song song cách nhau 1 mm vẫn chồng hộp bao.
+- Điều kiện này xảy ra khi hai mảnh cùng loại có cùng góc xoay (ví dụ hai mảnh `I` ở hai bộ khác nhau, cùng xoay).
+
+Bằng chứng: `tools/btc_clone.py` chép lại hàm của trang bằng Python. Nó cho đúng số cặp lỗi của trang ở 4 trong 5 đề (set_0001: 3, set_0003: 1, set_0000 và set_0004: 0). Ở set_0002 trang báo 1, bản chép báo 0. Cặp đó có tích có hướng 7e-12, sát ngưỡng 1e-12, nên khác biệt làm tròn giữa Python và JavaScript đủ để đổi kết quả.
+Cặp bị báo là cặp cùng loại: R–G (gần), O–O (1,0059 mm), B–B (1,0355 mm), I–I (1,0408 mm).
+
+Cách tránh: `tools/rung_nhe.py de.json kq.json kq_rung.json` xoay mỗi mảnh một góc rất nhỏ khác nhau (1e-5 đến 6e-5 độ) quanh trọng tâm. Công cụ cũng đẩy mảnh sát mép về trong tấm vải. Sau bước này cả set_0001, set_0002, set_0003 có 0 vi phạm trên trang, và `kiem_tra.py` vẫn báo hợp lệ (2, 14, 4 bộ).
+Chưa biết bộ chấm thật có lỗi này không. Nếu chấm bằng đúng mã của trang, nên chạy `rung_nhe.py` trước khi nộp. Bước này không làm hỏng bộ chấm chính xác.
+Việc còn lại: hỏi BTC bộ chấm thật dùng mã nào. Gap 1,5 mm không đủ để tránh lỗi (set_0001 vẫn 1 vi phạm).
 
 Hai phát hiện khác khi đọc mã nguồn của trang:
 
