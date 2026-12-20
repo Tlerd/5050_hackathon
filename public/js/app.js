@@ -27,6 +27,7 @@ const RETRY_MS = 3000;
 const MAX_LIST = 2000;
 const IO_MAX_CHARS = 300000;
 const ACTIVE = new Set(["queued", "running"]);
+let selectPending = false; // a picked dataset is still loading: S.input is the old one
 const LOG_MAX_ZOOM = Math.log(MAX_ZOOM);
 
 const S = {
@@ -465,6 +466,8 @@ let selectSeq = 0;
 async function selectDataset(id, remember = true) {
   const seq = ++selectSeq;
   if (remember) store.set("bancat-ds", id);
+  selectPending = true;
+  refreshRunButton();
   try {
     const problem = await getDatasetProblem(id);
     if (seq !== selectSeq) return;
@@ -474,6 +477,11 @@ async function selectDataset(id, remember = true) {
     if (radio) radio.checked = true;
   } catch (err) {
     toast(`Lỗi tải ${id}: ${err.message}`);
+  } finally {
+    if (seq === selectSeq) {
+      selectPending = false;
+      refreshRunButton();
+    }
   }
 }
 
@@ -502,6 +510,7 @@ async function handleFile(file) {
   if (!v.ok) return showMsg("single-msg", v.errors);
   showMsg("single-msg", [`Đã nạp ${file.name}`], true);
   $("ds-list").querySelectorAll("input:checked").forEach((i) => (i.checked = false));
+  selectSeq++; // drop a slower dataset fetch still in flight
   setInput({ key: `up:${hashText(text)}`, kind: "upload", name: file.name, problem: v.problem });
 }
 
@@ -562,6 +571,7 @@ async function handlePairLoad() {
     const name = `${labelA}+${labelB}`;
     showMsg("pair-msg", [`Đã trộn ${name} (${v.problem.pieces.length} loại)`], true);
     $("ds-list").querySelectorAll("input:checked").forEach((i) => (i.checked = false));
+    selectSeq++;
     setInput({ key: `up:${hashText(JSON.stringify(v.problem))}`, kind: "upload", name, problem: v.problem });
   } finally {
     btn.disabled = false;
@@ -584,6 +594,7 @@ $("btc-run").addEventListener("click", async () => {
       return showMsg("btc-result", [`Không tải được dữ liệu: ${err.message}`]);
     }
     $("ds-list").querySelectorAll("input:checked").forEach((i) => (i.checked = false));
+    selectSeq++;
     setInput({ key: `ds:${id}`, kind: "dataset", id, name: id, problem });
     showMsg("btc-result", ["Đang chạy…"], true);
     const rec = await startRun(S.lang, S.mode);
@@ -608,6 +619,7 @@ $("btc-run").addEventListener("click", async () => {
 // ---------------------------------------------------------------- input selection + preview
 
 function setInput(input) {
+  selectPending = false;
   const changed = S.input?.key !== input.key;
   S.input = input;
   S.inputs.set(input.key, input);
@@ -646,9 +658,9 @@ function renderPreview() {
 function refreshRunButton() {
   const lang = langOf(S.lang);
   const mode = modeOf(S.lang, S.mode);
-  const ready = S.online && lang && mode && S.input;
+  const ready = S.online && lang && mode && S.input && !selectPending;
   $("run-btn").disabled = !ready;
-  $("run-all-btn").disabled = !(S.online && S.input);
+  $("run-all-btn").disabled = !(S.online && S.input && !selectPending);
   $("load-layout-btn").disabled = !S.input;
   if (!S.online) $("run-label").textContent = "Chờ máy chủ…";
   else if (!S.input) $("run-label").textContent = "Chọn đề";
