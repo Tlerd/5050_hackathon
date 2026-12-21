@@ -8,12 +8,33 @@ export class ApiError extends Error {
   }
 }
 
-const API_BASE = (window.APP_CONFIG && window.APP_CONFIG.apiBase) || "/api";
+const PRIMARY = (window.APP_CONFIG && window.APP_CONFIG.apiBase) || "/api";
+const FALLBACK = window.APP_CONFIG && window.APP_CONFIG.fallbackApiBase;
+let apiBase = PRIMARY;
 
-async function request(path, { method = "GET", body, signal } = {}) {
+// Primary back-end gone (network error, 404, 5xx): switch once to the fallback. 429 (rate limit) is reported, never switched.
+function canFallback(err) {
+  return !!FALLBACK && FALLBACK !== apiBase && apiBase === PRIMARY && err.name !== "AbortError"
+    && (err.unreachable || err.status === 404 || err.status >= 500);
+}
+async function withFallback(fn) {
+  try {
+    return await fn();
+  } catch (err) {
+    if (!canFallback(err)) throw err;
+    apiBase = FALLBACK;
+    return fn();
+  }
+}
+
+async function request(path, opts = {}) {
+  return withFallback(() => requestOnce(path, opts));
+}
+
+async function requestOnce(path, { method = "GET", body, signal } = {}) {
   let res;
   try {
-    res = await fetch(`${API_BASE}${path}`, {
+    res = await fetch(`${apiBase}${path}`, {
       method,
       signal,
       headers: body === undefined ? {} : { "Content-Type": "application/json" },
@@ -38,9 +59,13 @@ async function request(path, { method = "GET", body, signal } = {}) {
 
 // Serverless live view: one POST that answers with NDJSON, one frame per line. onFrame gets each parsed frame.
 async function streamRun(payload, onFrame, signal) {
+  return withFallback(() => streamRunOnce(payload, onFrame, signal));
+}
+
+async function streamRunOnce(payload, onFrame, signal) {
   let res;
   try {
-    res = await fetch(`${API_BASE}/runs`, {
+    res = await fetch(`${apiBase}/runs`, {
       method: "POST",
       signal,
       headers: { "Content-Type": "application/json" },
@@ -84,6 +109,7 @@ async function streamRun(payload, onFrame, signal) {
 }
 
 export const api = {
+  usingFallback: () => apiBase !== PRIMARY,
   streamRun,
   config: (signal) => request("/config", { signal }),
   datasets: () => request("/datasets"),
