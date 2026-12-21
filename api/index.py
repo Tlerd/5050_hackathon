@@ -7,6 +7,7 @@ Local check of sync mode: DEMO_RUN_MODE=sync python backend/server/demo_server.p
 import json
 import os
 import sys
+import threading
 from pathlib import Path
 
 os.environ.setdefault("DEMO_RUN_MODE", "sync")
@@ -27,14 +28,25 @@ def _get_demo() -> Demo:
     return _demo
 
 
+_TLS = threading.local()  # the WSGI environ of the request being served (for the CORS headers)
+
+
+def _cors(environ) -> list:
+    """DEMO_ALLOWED_ORIGIN: one origin, or a comma list (the request origin is echoed when it is in the list)."""
+    allowed = [o.strip() for o in os.environ.get("DEMO_ALLOWED_ORIGIN", "").split(",") if o.strip()]
+    if not allowed:
+        return []
+    req = (environ or {}).get("HTTP_ORIGIN", "")
+    origin = req if req in allowed else allowed[0]
+    return [("Access-Control-Allow-Origin", origin), ("Vary", "Origin"), ("Access-Control-Allow-Headers", "Content-Type"),
+            ("Access-Control-Allow-Methods", "GET, POST, OPTIONS")]
+
+
 def _reply(start_response, obj, status="200 OK"):
     data = json.dumps(obj).encode("utf-8")
     headers = [("Content-Type", "application/json; charset=utf-8"), ("Content-Length", str(len(data))),
                ("Cache-Control", "no-store")]
-    origin = os.environ.get("DEMO_ALLOWED_ORIGIN", "")
-    if origin:
-        headers += [("Access-Control-Allow-Origin", origin), ("Access-Control-Allow-Headers", "Content-Type"),
-                    ("Access-Control-Allow-Methods", "GET, POST, OPTIONS")]
+    headers += _cors(getattr(_TLS, "environ", None))
     start_response(status, headers)
     return [data]
 
@@ -42,7 +54,7 @@ def _reply(start_response, obj, status="200 OK"):
 def _ndjson(start_response, frames):
     """Streamed answer: each frame is one line. An error inside the run is sent as a frame, not as a crash."""
     start_response("200 OK", [("Content-Type", "application/x-ndjson; charset=utf-8"), ("Cache-Control", "no-store, no-transform"),
-                              ("X-Accel-Buffering", "no")])
+                              ("X-Accel-Buffering", "no")] + _cors(getattr(_TLS, "environ", None)))
 
     def gen():
         try:
@@ -79,6 +91,7 @@ def _route_parts(environ) -> list[str]:
 
 
 def app(environ, start_response):
+    _TLS.environ = environ
     method = environ["REQUEST_METHOD"]
     parts = _route_parts(environ)
     if method == "OPTIONS":
