@@ -283,7 +283,30 @@ v4 + tròn chính xác:
      -> V4 chấm lại hợp lệ -> V5 chọn nhiều bộ nhất -> JSON
 ```
 
-## 10. Nguồn
+## 10. Phụ thuộc phần cứng
+
+Kết quả (số bộ) gần như không đổi theo phần cứng. Thời gian chạy và lúc dừng thì đổi.
+
+| Chi tiết | Giá trị | Ảnh hưởng |
+|---|---|---|
+| Số lõi của máy | máy 16 luồng cho 4 luồng Sparrow | Chế độ B dùng $\mathrm{clamp}(\lfloor \text{CPU}/2 \rfloor, 1, 4)$ luồng (mục 5.5) |
+| Vercel | 1 lõi (`os.cpu_count() = 1`) | Chế độ B tự rút còn 1 luồng. Chế độ A luôn 1 luồng |
+| Số luồng pha 1 | biến `XEP_THREADS`, mặc định theo số lõi | Ít lõi thì portfolio thử được ít cách xếp hơn trong cùng thời gian |
+| Giới hạn hàm Vercel | `maxDuration` 120 giây | Rust dừng ở 82 giây, cộng khởi động, tổng khoảng 85 đến 95 giây |
+| Bộ nhớ hàm Vercel | 2 GB, đo tối đa khoảng 535 MB | Còn dư |
+
+Số liệu trên `set_000000`, chế độ v4, mục tiêu 30 bộ (đo trên bản Vercel và trên máy 4 luồng):
+
+| Nơi chạy | Luồng Sparrow | Bộ 30 ra lúc | Bộ 31 | Kết thúc |
+|---|---|---|---|---|
+| Máy local, 4 luồng | 4 | khoảng 25 giây | vượt ngưỡng 0,8478, thêm 15 giây rồi bỏ | khoảng 40 giây |
+| Vercel, 1 lõi | 1 | giây 79,8 | không kịp thử | 85,4 giây (82 giây của Rust cộng khởi động) |
+
+Vì sao khác: ở local, 4 luồng cùng thử một mục tiêu nên bộ 30 ra nhanh. Khi bộ 31 vượt ngưỡng mật độ, luật `over_cap_seconds = 15` cho thêm 15 giây rồi dừng. Trên Vercel chỉ có 1 lõi, nên bộ 30 ra sát hạn 82 giây. Luật "thêm 15 giây" không kịp dùng. Số bộ cuối vẫn là 30 ở cả hai nơi. Chỉ thời gian chạy khác nhau.
+
+Trang web có ghi chú ngắn cạnh ô "Chế độ" khi chạy trên Vercel, cho các chế độ Rust nhiều luồng.
+
+## 11. Nguồn
 
 - Gardeyn, Vanden Berghe, Wauters, "Sparrow", 2025: tìm kiếm chồng lấn và hàm phạt (mục 5).
 - Egeblad, Nielsen, Odgaard, 2007; Umetani và cộng sự, 2009: Guided Local Search cho xếp mảnh (mục 5.2).

@@ -240,6 +240,25 @@ Biến môi trường của `tools/giai_v4.py` (đều tùy chọn):
 | `XEP_PAIR`, `XEP_SWAP` | tắt | Hai ý thử nghiệm ở mục 11 |
 | `XEP_EXACT_CIRCLE` | bật khi có hình tròn | Kiểm hình tròn chính xác ở pha 1 và 2 |
 
+### Phụ thuộc phần cứng
+
+Số bộ gần như không đổi theo phần cứng. Thời gian chạy và lúc dừng thì đổi.
+
+- Số luồng Sparrow `sep_threads = 0` chọn $\mathrm{clamp}(\lfloor \text{CPU}/2 \rfloor, 1, 4)$. Máy 16 luồng dùng 4 luồng. Bản Vercel chỉ có 1 lõi nên dùng 1 luồng.
+- Giới hạn hàm Vercel: `maxDuration` 120 giây. Rust dừng ở 82 giây, tổng khoảng 85 đến 95 giây với khởi động. Bộ nhớ đo tối đa khoảng 535 MB trên 2 GB.
+- Số luồng pha 1 theo biến `XEP_THREADS` (mặc định theo số lõi).
+
+Số liệu trên `set_000000`, chế độ v4, mục tiêu 30 bộ (đo trên bản Vercel và trên máy 4 luồng):
+
+| Nơi chạy | Luồng Sparrow | Bộ 30 ra lúc | Bộ 31 | Kết thúc |
+|---|---|---|---|---|
+| Máy local, 4 luồng | 4 | khoảng 25 giây | vượt ngưỡng 0,8478, thêm 15 giây rồi bỏ | khoảng 40 giây |
+| Vercel, 1 lõi | 1 | giây 79,8 | không kịp thử | 85,4 giây (82 giây của Rust cộng khởi động) |
+
+Vì sao khác: ở local, 4 luồng cùng thử một mục tiêu nên bộ 30 ra nhanh. Khi bộ 31 vượt ngưỡng mật độ, luật `over_cap_seconds = 15` cho thêm 15 giây rồi dừng. Trên Vercel chỉ có 1 lõi, nên bộ 30 ra sát hạn 82 giây. Luật "thêm 15 giây" không kịp dùng. Số bộ cuối vẫn là 30 ở cả hai nơi. Chỉ thời gian chạy khác nhau.
+
+Chi tiết đầy đủ ở `docs/mo_ta_ky_thuat_2_che_do.md`, mục 10.
+
 ## 9. Cách chạy, đầu vào và đầu ra
 
 ### Dựng và chạy
