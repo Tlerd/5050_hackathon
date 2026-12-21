@@ -1,0 +1,18 @@
+# Calculation back-end for Google Cloud Run. The web page stays on Vercel and calls this service.
+#   gcloud builds submit --config cloudbuild.cloud.yaml
+# One request = one run, streamed as NDJSON (same API as api/index.py). Cloud Run concurrency must be 1.
+FROM python:3.12-slim
+RUN pip install --no-cache-dir numpy "shapely==2.2.0" gunicorn nodejs-wheel-binaries
+WORKDIR /app
+ENV DEMO_REPO_ROOT=/app DEMO_CONFIG=/app/backend/config/demo.vercel.json PYTHONUNBUFFERED=1
+COPY api/index.py api/index.py
+COPY backend/server backend/server
+COPY backend/config backend/config
+COPY backend/vendor backend/vendor
+COPY python/kiem_tra.py python/xep_hinh.py python/
+COPY tools/giai_v4.py tools/lattice_v2.py tools/ghep_cap.py tools/
+COPY results/best_config.json results/deep_config.json results/deep_sparrow_config.json results/fast_density_config.json results/v4_config.json results/
+COPY ITHackathon/train ITHackathon/train
+RUN chmod +x backend/vendor/v4/xep_rust && rm -f backend/vendor/v4/xep_rust.exe
+# One worker, several threads: the streamed answer holds one thread while the solver runs in child processes.
+CMD exec gunicorn --chdir /app/api --bind 0.0.0.0:${PORT:-8080} --workers 1 --threads 4 --timeout 0 --keep-alive 5 index:app

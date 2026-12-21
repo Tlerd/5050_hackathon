@@ -298,7 +298,7 @@ function renderModeSelect() {
 // The serverless site has one CPU core: the Rust modes that search with several threads run slower there.
 const HARDWARE_MODES = new Set(["deep", "deep_sparrow", "deep_sparrow_fast", "v4"]);
 function updateModeNote() {
-  $("mode-note").hidden = !(S.config?.run_mode === "sync" && S.lang === "rust" && HARDWARE_MODES.has(S.mode));
+  $("mode-note").hidden = !(window.APP_CONFIG?.hardwareNote !== false && S.config?.run_mode === "sync" && S.lang === "rust" && HARDWARE_MODES.has(S.mode));
 }
 
 function selectLang(langId, preferMode) {

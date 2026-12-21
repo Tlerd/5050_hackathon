@@ -304,6 +304,32 @@ Số liệu trên `set_000000`, chế độ v4, mục tiêu 30 bộ (đo trên b
 
 Vì sao khác: ở local, 4 luồng cùng thử một mục tiêu nên bộ 30 ra nhanh. Khi bộ 31 vượt ngưỡng mật độ, luật `over_cap_seconds = 15` cho thêm 15 giây rồi dừng. Trên Vercel chỉ có 1 lõi, nên bộ 30 ra sát hạn 82 giây. Luật "thêm 15 giây" không kịp dùng. Số bộ cuối vẫn là 30 ở cả hai nơi. Chỉ thời gian chạy khác nhau.
 
+**Thử nghiệm Google Cloud Run** (nhánh `cloud-run-backend`, chưa gộp vào `main`). Trang web vẫn ở Vercel. Phần tính chạy ở Cloud Run, dịch vụ `ban-cat-solver`, vùng `asia-southeast1`:
+
+| Cài đặt | Giá trị |
+|---|---|
+| vCPU, bộ nhớ | 4 vCPU, 4 GiB |
+| Đồng thời (`concurrency`) | 1 yêu cầu mỗi bản chạy |
+| Thời gian tối đa | 300 giây (v4 cần khoảng 85 giây) |
+| Số bản chạy | tối thiểu 0, tối đa 5 |
+| Số lõi mà `os.cpu_count()` thấy | 8 (máy chủ thật), nhưng giới hạn là 4 vCPU |
+| Gọi không cần đăng nhập | có, CORS mở cho trang Vercel |
+| Bộ nhớ đo tối đa | khoảng 200 MB (v4, set_000000) |
+
+Đo v4 trên `set_000000`: một lượt cho 29 bộ trong 82,5 giây (bộ 29 lúc 12,7 giây). Hai lượt cùng lúc cho 30 bộ trong khoảng 55 giây mỗi lượt. Một lượt khác cho 30 bộ trong 81,7 giây. Kết quả dao động theo hạt giống và tải. Chi phí ước tính theo giá công bố (chưa xem hóa đơn thật): khoảng 0,009 USD mỗi lượt 85 giây, và nằm trong mức miễn phí hàng tháng (khoảng 500 lượt).
+
+**Đo 4 vCPU so với 8 vCPU trên Cloud Run** (v4, `set_000000`, mỗi cấu hình 4 đến 5 lượt):
+
+| Cấu hình | Số bộ | Thời gian mỗi lượt | Ghi chú |
+|---|---|---|---|
+| 4 vCPU, 4 GiB | 30, 30, 29 | 53,8 / 58,3 / 82,5 giây | `set_000005`: 21 bộ trong khoảng 29 giây |
+| 8 vCPU, 8 GiB (tự chọn luồng) | 30, 30, 30, 30, 30 | 41,7 / 51,2 / 52,9 / 53,5 / 58,1 giây | `set_000005`: 21 bộ trong khoảng 29 giây |
+| 8 vCPU, `XEP_SEP_THREADS=8` | 30, 30, 29 | 58,3 / 71,4 / 82,7 giây | Không nhanh hơn, có phần chậm hơn |
+
+`os.cpu_count()` báo 8 ở cả hai cấu hình, nên số luồng tự chọn $\mathrm{clamp}(\lfloor 8/2 \rfloor, 1, 4) = 4$ không đổi. 8 vCPU nhanh hơn không đáng kể, còn giá mỗi giây gấp đôi. Giữ **4 vCPU, 4 GiB**. Máy local (4 luồng, lõi nhanh) ra bộ 30 lúc khoảng 25 giây, Cloud Run lúc 28 đến 58 giây. Chênh nhau do tốc độ mỗi lõi và dao động hạt giống.
+
+**Hạn mức và giới hạn chi phí** (vùng `asia-southeast1`): hạn mức CPU 200 vCPU, bộ nhớ 400 GiB cho cả vùng. 5 bản chạy × 4 vCPU = 20 vCPU (hoặc × 8 vCPU = 40 vCPU), đều đủ. Dịch vụ đặt `max-instances 5`, `concurrency 1`, nên tối đa 5 người chạy cùng lúc. Biến `RATE_LIMIT_PER_HOUR=20`: mỗi địa chỉ IP chạy tối đa 20 lượt mỗi giờ (đếm trong bộ nhớ của từng bản chạy, nên không chính xác tuyệt đối. Giới hạn cứng là `max-instances`). Quá giới hạn thì trả mã 429.
+
 Trang web có ghi chú ngắn cạnh ô "Chế độ" khi chạy trên Vercel, cho các chế độ Rust nhiều luồng.
 
 ## 11. Nguồn
