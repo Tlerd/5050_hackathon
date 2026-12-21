@@ -29,7 +29,7 @@
       "label": "Python",
       "modes": {
         "normal": {
-          "label": "Chạy thường",
+          "label": "Thường",
           "description": "Bản baseline: 8 góc xoay, xếp theo diện tích giảm dần.",
           "cwd": ".",
           "command": [
@@ -165,7 +165,7 @@
       "label": "TypeScript",
       "modes": {
         "normal": {
-          "label": "Chạy thường",
+          "label": "Thường",
           "description": "Bản port TypeScript của baseline, khoảng nửa giây.",
           "cwd": "backend/vendor/ts",
           "command": [
@@ -177,7 +177,7 @@
           "uses_time_limit": false
         },
         "deep": {
-          "label": "Deep",
+          "label": "Lâu",
           "description": "Tìm kiếm sâu port từ Rust, không dùng Sparrow.",
           "cwd": "backend/vendor/ts",
           "command": [
@@ -197,7 +197,7 @@
           "fixed_time_limit": 85
         },
         "deep_sparrow": {
-          "label": "Deep + Sparrow",
+          "label": "Sâu+",
           "description": "Tìm kiếm sâu rồi tách chồng kiểu Sparrow để ép thêm bộ.",
           "cwd": "backend/vendor/ts",
           "command": [
