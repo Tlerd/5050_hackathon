@@ -304,6 +304,20 @@ Số liệu trên `set_000000`, chế độ v4, mục tiêu 30 bộ (đo trên b
 
 Vì sao khác: ở local, 4 luồng cùng thử một mục tiêu nên bộ 30 ra nhanh. Khi bộ 31 vượt ngưỡng mật độ, luật `over_cap_seconds = 15` cho thêm 15 giây rồi dừng. Trên Vercel chỉ có 1 lõi, nên bộ 30 ra sát hạn 82 giây. Luật "thêm 15 giây" không kịp dùng. Số bộ cuối vẫn là 30 ở cả hai nơi. Chỉ thời gian chạy khác nhau.
 
+**Thử nghiệm Google Cloud Run** (nhánh `cloud-run-backend`, chưa gộp vào `main`). Trang web vẫn ở Vercel. Phần tính chạy ở Cloud Run, dịch vụ `ban-cat-solver`, vùng `asia-southeast1`:
+
+| Cài đặt | Giá trị |
+|---|---|
+| vCPU, bộ nhớ | 4 vCPU, 4 GiB |
+| Đồng thời (`concurrency`) | 1 yêu cầu mỗi bản chạy |
+| Thời gian tối đa | 300 giây (v4 cần khoảng 85 giây) |
+| Số bản chạy | tối thiểu 0, tối đa 2 |
+| Số lõi mà `os.cpu_count()` thấy | 8 (máy chủ thật), nhưng giới hạn là 4 vCPU |
+| Gọi không cần đăng nhập | có, CORS mở cho trang Vercel |
+| Bộ nhớ đo tối đa | khoảng 200 MB (v4, set_000000) |
+
+Đo v4 trên `set_000000`: một lượt cho 29 bộ trong 82,5 giây (bộ 29 lúc 12,7 giây). Hai lượt cùng lúc cho 30 bộ trong khoảng 55 giây mỗi lượt. Một lượt khác cho 30 bộ trong 81,7 giây. Kết quả dao động theo hạt giống và tải. Chi phí ước tính theo giá công bố (chưa xem hóa đơn thật): khoảng 0,009 USD mỗi lượt 85 giây, và nằm trong mức miễn phí hàng tháng (khoảng 500 lượt).
+
 Trang web có ghi chú ngắn cạnh ô "Chế độ" khi chạy trên Vercel, cho các chế độ Rust nhiều luồng.
 
 ## 11. Nguồn
