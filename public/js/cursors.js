@@ -86,7 +86,7 @@ export function initShow({ cover, button, onChange = () => {} }) {
     const saved = new Map(items.map((it) => [it.el, { transform: it.el.style.transform, opacity: it.el.style.opacity, willChange: it.el.style.willChange, transition: it.el.style.transition, boxShadow: it.el.style.boxShadow }]));
     for (const it of items) { it.el.style.opacity = "0"; it.el.style.willChange = "transform"; it.el.style.transition = "none"; }
     const savedOverflow = docEl.style.overflowX;
-    docEl.style.overflowX = "clip";
+    docEl.style.overflowX = CSS.supports("overflow-x", "clip") ? "clip" : "hidden"; // no sideways scrolling from the off-screen starts
     const layer = document.createElement("div"); // cursors, in page coordinates
     layer.className = "swarm-layer show-ui";
     layer.style.height = `${docEl.scrollHeight}px`;
