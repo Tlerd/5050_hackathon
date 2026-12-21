@@ -16,7 +16,7 @@ import { toBtcLayout, jitterPlacements, btcCheck } from "./btc.js";
 import { HistoryStack } from "./history.js";
 import { FabricView, MAX_ZOOM, escapeHtml, svgToPng } from "./fabric.js";
 import { ReplayController } from "./replay.js";
-import { initCursors } from "./cursors.js";
+import { initShow } from "./cursors.js";
 
 const $ = (id) => document.getElementById(id);
 const nf = new Intl.NumberFormat("vi-VN");
@@ -1003,7 +1003,6 @@ function renderStreamStage(job) {
   const prev = job.lastFrame;
   const same = prev && prev.key === key && prev.list.length === placements.length && viewA.pieceEls.length === placements.length;
   if (same && prev.list === placements) return; // nothing new
-  const changed = []; // pieces this frame added or moved (for the decorative cursors)
   if (same) {
     // Like the search animation in a path-finding demo: only the pieces that moved are redrawn and flash.
     placements.forEach((m, i) => {
@@ -1013,7 +1012,6 @@ function renderStreamStage(job) {
       if (!moved) return;
       viewA.updatePiece(i, m);
       const el = viewA.pieceEls[i];
-      if (el) changed.push(el);
       if (el) {
         el.classList.remove("is-moving");
         void el.getBoundingClientRect();
@@ -1028,11 +1026,6 @@ function renderStreamStage(job) {
       label: `${job.langLabel} · ${job.modeLabel} (${job.showWork ? "đang đẩy mảnh ra" : "tốt nhất hiện có"})`,
     });
   }
-  if (!same) {
-    const from = prev && prev.key === key ? prev.list.length : 0; // same job and layer: only the tail is new
-    for (let i = from; i < viewA.pieceEls.length; i++) if (viewA.pieceEls[i]) changed.push(viewA.pieceEls[i]);
-  }
-  cursors.pieces(changed);
   job.lastFrame = { key, list: placements };
   if (job.showWork) {
     // pieces that still overlap or cross the fabric edge are shown in red; they turn normal as Sparrow separates them
@@ -1821,7 +1814,7 @@ $("theme-toggle").addEventListener("click", () => {
   $("theme-toggle").setAttribute("aria-label", next === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối");
 });
 
-// Settings popup: theme toggle and the decorative cursors (on by default, remembered).
+// Settings popup: theme toggle and the display mode (Demo, or Làm màu with a Play button that runs a decorative show).
 const settingsBtn = $("settings-btn");
 const settingsPop = $("settings-pop");
 function setSettingsOpen(open) {
@@ -1836,13 +1829,26 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !settingsPop.hidden) { setSettingsOpen(false); settingsBtn.focus(); }
 });
 $(store.get("bancat-view") === "show" ? "view-show" : "view-demo").checked = true;
-const cursors = initCursors({ canvas: $("mat-a").querySelector("[data-canvas]"), live: $("live"), enabled: () => $("view-show").checked });
+const show = initShow({ button: $("show-play"), isBusy: () => !$("live").hidden });
+function applyViewMode() {
+  const on = $("view-show").checked;
+  document.body.dataset.view = on ? "show" : "demo";
+  if (!on) show.stop();
+}
+applyViewMode();
 for (const id of ["view-demo", "view-show"]) {
   $(id).addEventListener("change", () => {
     store.set("bancat-view", $("view-show").checked ? "show" : "demo");
-    cursors.refresh();
+    applyViewMode();
   });
 }
+// The show never runs while a solver job is active: Play is greyed out and stops any show that is on.
+new MutationObserver(() => {
+  const busy = !$("live").hidden;
+  $("show-play").disabled = busy;
+  $("show-play").title = busy ? "Chờ chạy xong rồi hãy phát" : "Phát màn trình diễn trang trí";
+  if (busy) show.stop();
+}).observe($("live"), { attributes: true, attributeFilter: ["hidden"] });
 
 $("retry-btn").addEventListener("click", connect);
 
