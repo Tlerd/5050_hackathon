@@ -749,6 +749,24 @@ async function startRun(langId, modeId, { focus = true } = {}) {
         renderStage();
       }, 500);
       try {
+        if (streamOn) {
+          rec.ndjson = true;
+          rec.abort = new AbortController();
+          rec.status = "running";
+          const t1 = performance.now();
+          await api.streamRun(payload, (d) => {
+            if (rec.status === "cancelled") return;
+            d.status = d.status === "queued" ? "running" : d.status;
+            applyUpdate(rec, d);
+            if (d.status === "running") rec.elapsed = d.elapsed ?? (performance.now() - t1) / 1000;
+          }, rec.abort.signal);
+          if (ACTIVE.has(rec.status)) {
+            rec.status = "error";
+            rec.error = "Máy chủ ngắt kết nối giữa chừng (quá giới hạn thời gian của hàm?).";
+          }
+          if (rec.status === "error" || rec.status === "cancelled") { renderStage(); renderCompare(); }
+          return rec; // applyUpdate already drew the end state
+        }
         const { job } = await api.startRun(payload);
         rec.status = job.status;
         rec.elapsed = job.elapsed ?? rec.elapsed;
@@ -756,8 +774,12 @@ async function startRun(langId, modeId, { focus = true } = {}) {
         if (job.status === "done") rec.result = job.result;
         else rec.error = job.error || "Lần chạy lỗi.";
       } catch (err) {
-        rec.status = "error";
-        rec.error = err.unreachable ? "Mất kết nối máy chủ." : err.message;
+        if (err.name === "AbortError") rec.status = "cancelled";
+        else {
+          rec.status = "error";
+          rec.error = err.unreachable ? "Mất kết nối máy chủ." : err.message;
+        }
+        rec.abort = null;
       } finally {
         clearInterval(tick);
       }
@@ -804,6 +826,13 @@ $("run-all-btn").addEventListener("click", async () => {
 $("cancel-btn").addEventListener("click", async () => {
   const job = S.jobs.get(S.focusA);
   if (!job || !ACTIVE.has(job.status)) return;
+  if (job.abort) {  // serverless live view: closing the stream stops the solver
+    job.abort.abort();
+    job.status = "cancelled";
+    renderStage();
+    renderCompare();
+    return;
+  }
   if (S.config.run_mode === "sync") {
     toast("Chế độ này không hủy được.");
     return;
@@ -840,13 +869,31 @@ async function pollOnce() {
       const d = await api.run(job.id, job.streaming
         ? { rev: job.progressRev ?? "", log: job.logSeq, work: job.workSeq ?? "" }
         : null);
+      applyUpdate(job, d);
+      if (!S.online) regained();
+    } catch (err) {
+      if (err.unreachable) lostConnection();
+      else if (err.status === 404) {
+        job.status = "error";
+        job.error = "Máy chủ không còn giữ lần chạy này.";
+        renderStage();
+        renderCompare();
+      }
+    } finally {
+      inFlight.delete(job.id);
+    }
+  }));
+}
+
+// Apply one server answer (a poll answer or a frame of the NDJSON stream) to a job record.
+function applyUpdate(job, d) {
       const was = job.status;
       if (job.streaming && d.log_gen !== undefined && d.log_gen !== job.logGen) {
         job.logGen = d.log_gen; // the log source changed (plain log -> solver log): start again
         if (job.logGen === 1 && job.logLines.length) {
           job.logLines = [];
           job.logSeq = 0;
-          return; // next poll returns the whole solver log
+          if (!job.ndjson) return; // next poll returns the whole solver log (a stream frame already holds it)
         }
       }
       if (job.streaming && d.log?.length) {
@@ -884,19 +931,6 @@ async function pollOnce() {
         renderCompare();
         if (job.status === "done" && job.id === S.focusA) startReplay();
       }
-      if (!S.online) regained();
-    } catch (err) {
-      if (err.unreachable) lostConnection();
-      else if (err.status === 404) {
-        job.status = "error";
-        job.error = "Máy chủ không còn giữ lần chạy này.";
-        renderStage();
-        renderCompare();
-      }
-    } finally {
-      inFlight.delete(job.id);
-    }
-  }));
 }
 
 function onJobFinished(job) {

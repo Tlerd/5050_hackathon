@@ -39,6 +39,22 @@ def _reply(start_response, obj, status="200 OK"):
     return [data]
 
 
+def _ndjson(start_response, frames):
+    """Streamed answer: each frame is one line. An error inside the run is sent as a frame, not as a crash."""
+    start_response("200 OK", [("Content-Type", "application/x-ndjson; charset=utf-8"), ("Cache-Control", "no-store, no-transform"),
+                              ("X-Accel-Buffering", "no")])
+
+    def gen():
+        try:
+            for f in frames:
+                yield (json.dumps(f, separators=(",", ":")) + "\n").encode("utf-8")
+        except Exception as e:  # noqa: BLE001
+            yield (json.dumps({"status": "error", "error": f"{type(e).__name__}: {e}"}) + "\n").encode("utf-8")
+        finally:
+            frames.close()
+    return gen()
+
+
 KNOWN = {"config", "datasets", "runs", "validate"}
 
 
@@ -88,6 +104,8 @@ def app(environ, start_response):
             if n > demo.cfg["server"]["max_upload_bytes"] + 4096:
                 return _reply(start_response, {"error": "file quá lớn"}, "413 Payload Too Large")
             body = json.loads(environ["wsgi.input"].read(n) or b"{}")
+            if body.get("stream") and body.get("ndjson"):  # live view: one JSON line per poll, the run happens inside this request
+                return _ndjson(start_response, demo.stream_frames(body))
             jid = demo.create_job(body)
             return _reply(start_response, {"job_id": jid, "job": demo.view(demo.jobs[jid])}, "200 OK")
     except (ValueError, TypeError, KeyError) as e:
