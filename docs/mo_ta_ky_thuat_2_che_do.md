@@ -311,7 +311,7 @@ Vì sao khác: ở local, 4 luồng cùng thử một mục tiêu nên bộ 30 r
 | vCPU, bộ nhớ | 4 vCPU, 4 GiB |
 | Đồng thời (`concurrency`) | 1 yêu cầu mỗi bản chạy |
 | Thời gian tối đa | 300 giây (v4 cần khoảng 85 giây) |
-| Số bản chạy | tối thiểu 0, tối đa 2 |
+| Số bản chạy | tối thiểu 0, tối đa 5 |
 | Số lõi mà `os.cpu_count()` thấy | 8 (máy chủ thật), nhưng giới hạn là 4 vCPU |
 | Gọi không cần đăng nhập | có, CORS mở cho trang Vercel |
 | Bộ nhớ đo tối đa | khoảng 200 MB (v4, set_000000) |
@@ -328,7 +328,7 @@ Vì sao khác: ở local, 4 luồng cùng thử một mục tiêu nên bộ 30 r
 
 `os.cpu_count()` báo 8 ở cả hai cấu hình, nên số luồng tự chọn $\mathrm{clamp}(\lfloor 8/2 \rfloor, 1, 4) = 4$ không đổi. 8 vCPU nhanh hơn không đáng kể, còn giá mỗi giây gấp đôi. Giữ **4 vCPU, 4 GiB**. Máy local (4 luồng, lõi nhanh) ra bộ 30 lúc khoảng 25 giây, Cloud Run lúc 28 đến 58 giây. Chênh nhau do tốc độ mỗi lõi và dao động hạt giống.
 
-**Hạn mức và giới hạn chi phí** (vùng `asia-southeast1`): hạn mức CPU 200 vCPU, bộ nhớ 400 GiB cho cả vùng. 10 bản chạy × 4 vCPU = 40 vCPU, đủ. Dịch vụ đặt `max-instances 10`, `concurrency 1`, nên tối đa 10 người chạy cùng lúc. Biến `RATE_LIMIT_PER_HOUR=20`: mỗi địa chỉ IP chạy tối đa 20 lượt mỗi giờ (đếm trong bộ nhớ của từng bản chạy, nên không chính xác tuyệt đối. Giới hạn cứng là `max-instances`). Quá giới hạn thì trả mã 429.
+**Hạn mức và giới hạn chi phí** (vùng `asia-southeast1`): hạn mức CPU 200 vCPU, bộ nhớ 400 GiB cho cả vùng. 5 bản chạy × 4 vCPU = 20 vCPU (hoặc × 8 vCPU = 40 vCPU), đều đủ. Dịch vụ đặt `max-instances 5`, `concurrency 1`, nên tối đa 5 người chạy cùng lúc. Biến `RATE_LIMIT_PER_HOUR=20`: mỗi địa chỉ IP chạy tối đa 20 lượt mỗi giờ (đếm trong bộ nhớ của từng bản chạy, nên không chính xác tuyệt đối. Giới hạn cứng là `max-instances`). Quá giới hạn thì trả mã 429.
 
 Trang web có ghi chú ngắn cạnh ô "Chế độ" khi chạy trên Vercel, cho các chế độ Rust nhiều luồng.
 
