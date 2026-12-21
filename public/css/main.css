@@ -210,7 +210,9 @@ p { margin: 0; }
 .settings-pop[hidden] { display: none; }
 .settings-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px; font-size: 13px; color: var(--ink); cursor: default; }
 label.settings-row { cursor: pointer; }
-.settings-row input[type="checkbox"] { width: 16px; height: 16px; flex: none; }
+.settings-row input[type="radio"] { width: 16px; height: 16px; flex: none; }
+.settings-group { margin: 0; padding: 0; border: 0; border-top: 1px solid var(--border); }
+.settings-group legend { padding: 6px 8px 0; font-size: 11px; color: var(--ink-2); }
 
 /* Decoration: fake multiplayer cursors over the fabric. Overlay is out of flow, clipped, never takes pointer events. */
 .swarm-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; contain: strict; z-index: 5; }

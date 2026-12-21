@@ -36,10 +36,11 @@
             <span>Giao diện</span>
             <button id="theme-toggle" class="btn btn-sm" type="button" aria-label="Đổi giao diện sáng tối" title="Sáng / Tối">Sáng / Tối</button>
           </div>
-          <label class="settings-row" title="Chỉ để trang trí khi đang chạy có Stream: vài con trỏ kéo thả mảnh trên tấm vải. Không ảnh hưởng kết quả.">
-            <span>Con trỏ kéo thả khi chạy</span>
-            <input type="checkbox" id="swarm-on">
-          </label>
+          <fieldset class="settings-group" title="Làm màu chỉ để trang trí khi chạy có Stream: vài con trỏ kéo thả mảnh trên tấm vải. Không ảnh hưởng kết quả.">
+            <legend>Chế độ hiển thị</legend>
+            <label class="settings-row"><span>Demo</span><input type="radio" name="view-mode" id="view-demo" value="demo"></label>
+            <label class="settings-row"><span>Làm màu (con trỏ kéo thả)</span><input type="radio" name="view-mode" id="view-show" value="show"></label>
+          </fieldset>
         </div>
       </div>
     </div>

@@ -1828,12 +1828,14 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !settingsPop.hidden) { setSettingsOpen(false); settingsBtn.focus(); }
 });
-$("swarm-on").checked = store.get("bancat-swarm") !== "0";
-const cursors = initCursors({ canvas: $("mat-a").querySelector("[data-canvas]"), live: $("live"), enabled: () => $("swarm-on").checked });
-$("swarm-on").addEventListener("change", () => {
-  store.set("bancat-swarm", $("swarm-on").checked ? "1" : "0");
-  cursors.refresh();
-});
+$(store.get("bancat-view") === "show" ? "view-show" : "view-demo").checked = true;
+const cursors = initCursors({ canvas: $("mat-a").querySelector("[data-canvas]"), live: $("live"), enabled: () => $("view-show").checked });
+for (const id of ["view-demo", "view-show"]) {
+  $(id).addEventListener("change", () => {
+    store.set("bancat-view", $("view-show").checked ? "show" : "demo");
+    cursors.refresh();
+  });
+}
 
 $("retry-btn").addEventListener("click", connect);
 
