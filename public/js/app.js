@@ -1035,6 +1035,7 @@ function renderStreamStage(job) {
   $("stage-sub").textContent = job.showWork
     ? `Bố cục đang làm việc (mảnh có thể còn chồng nhau): ${job.work.label}, mức chồng lấn ${nf1.format(job.work.loss)}`
     : "Bố cục tốt nhất hiện có";
+  $("stage-sub").title = $("stage-sub").textContent; // the line is cut with "…" when it is long
 }
 
 function renderSpark(job) {
@@ -1049,22 +1050,26 @@ function renderSpark(job) {
     `<text x="2" y="9" font-size="8" fill="currentColor">mức chồng lấn (giảm = tốt)</text>`;
 }
 
-let showLog = false; // the log is hidden until the user opens it with the "Nhật ký" button
-
-$("log-toggle").addEventListener("click", () => {
-  showLog = !showLog;
+// The log lives in a floating window (non-modal dialog) opened by the "Nhật ký" button: it never moves the page.
+const logDlg = $("log-dialog");
+function setLogOpen(open) {
+  if (open && !logDlg.open) logDlg.show();
+  if (!open && logDlg.open) logDlg.close();
   const job = S.jobs.get(S.focusA);
   if (job) renderLogConsole(job);
-});
+  else $("log-toggle").setAttribute("aria-pressed", String(logDlg.open));
+}
+$("log-toggle").addEventListener("click", () => setLogOpen(!logDlg.open));
+$("log-close").addEventListener("click", () => setLogOpen(false));
+logDlg.addEventListener("keydown", (e) => { if (e.key === "Escape") setLogOpen(false); });
 
 function renderLogConsole(job) {
   const box = $("live-log");
   const btn = $("log-toggle");
   btn.hidden = !job.streaming;
-  btn.setAttribute("aria-pressed", String(showLog));
-  btn.classList.toggle("is-on", showLog);
-  box.hidden = !job.streaming || !showLog;
-  if (box.hidden) return;
+  btn.setAttribute("aria-pressed", String(logDlg.open));
+  btn.classList.toggle("is-on", logDlg.open);
+  if (!logDlg.open || !job.streaming) return;
   const stick = box.scrollTop + box.clientHeight >= box.scrollHeight - 8;
   box.textContent = job.logLines.map(([, t, tx]) => `[${nf1.format(t)}s] ${tx}`).join("\n");
   if (stick) box.scrollTop = box.scrollHeight;
@@ -1101,6 +1106,7 @@ function renderLive(job) {
   const t = liveElapsed(job);
   const queued = job.status === "queued";
   live.dataset.state = job.status;
+  live.dataset.stream = job.streaming ? "1" : "0";
   renderLiveStream(job);
   $("live-text").innerHTML = queued
     ? `<b>${escapeHtml(job.langLabel)} · ${escapeHtml(job.modeLabel)}</b> đang chờ lượt`
