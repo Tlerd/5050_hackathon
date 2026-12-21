@@ -1003,6 +1003,7 @@ function renderStreamStage(job) {
   const prev = job.lastFrame;
   const same = prev && prev.key === key && prev.list.length === placements.length && viewA.pieceEls.length === placements.length;
   if (same && prev.list === placements) return; // nothing new
+  const changed = []; // pieces this frame added or moved (for the decorative cursors)
   if (same) {
     // Like the search animation in a path-finding demo: only the pieces that moved are redrawn and flash.
     placements.forEach((m, i) => {
@@ -1012,6 +1013,7 @@ function renderStreamStage(job) {
       if (!moved) return;
       viewA.updatePiece(i, m);
       const el = viewA.pieceEls[i];
+      if (el) changed.push(el);
       if (el) {
         el.classList.remove("is-moving");
         void el.getBoundingClientRect();
@@ -1026,6 +1028,11 @@ function renderStreamStage(job) {
       label: `${job.langLabel} · ${job.modeLabel} (${job.showWork ? "đang đẩy mảnh ra" : "tốt nhất hiện có"})`,
     });
   }
+  if (!same) {
+    const from = prev && prev.key === key ? prev.list.length : 0; // same job and layer: only the tail is new
+    for (let i = from; i < viewA.pieceEls.length; i++) if (viewA.pieceEls[i]) changed.push(viewA.pieceEls[i]);
+  }
+  cursors.pieces(changed);
   job.lastFrame = { key, list: placements };
   if (job.showWork) {
     // pieces that still overlap or cross the fabric edge are shown in red; they turn normal as Sparrow separates them
