@@ -8,6 +8,7 @@ import json
 import os
 import sys
 import threading
+import time
 from pathlib import Path
 
 os.environ.setdefault("DEMO_RUN_MODE", "sync")
@@ -26,6 +27,36 @@ def _get_demo() -> Demo:
     if _demo is None:
         _demo = Demo(_CFG)
     return _demo
+
+
+_HITS: dict[str, list[float]] = {}  # client IP -> start times of its runs in the last hour (per instance)
+_HITS_LOCK = threading.Lock()
+
+
+def _client_ip(environ) -> str:
+    """Cloud Run appends the real client address to X-Forwarded-For: the last entry is the one to trust."""
+    xff = (environ.get("HTTP_X_FORWARDED_FOR") or "").split(",")
+    return (xff[-1].strip() if xff and xff[-1].strip() else environ.get("REMOTE_ADDR", "?"))
+
+
+def _rate_limited(environ) -> bool:
+    """RATE_LIMIT_PER_HOUR runs per client IP (0 or unset = off). Memory is per instance, so this bounds abuse
+    together with the max-instances cap of the service; it is not an exact global limit."""
+    limit = int(os.environ.get("RATE_LIMIT_PER_HOUR") or 0)
+    if limit <= 0:
+        return False
+    now = time.time()
+    ip = _client_ip(environ)
+    with _HITS_LOCK:
+        for k in [k for k, v in _HITS.items() if not v or now - v[-1] > 3600]:
+            _HITS.pop(k, None)
+        hits = [t for t in _HITS.get(ip, []) if now - t < 3600]
+        if len(hits) >= limit:
+            _HITS[ip] = hits
+            return True
+        hits.append(now)
+        _HITS[ip] = hits
+    return False
 
 
 _TLS = threading.local()  # the WSGI environ of the request being served (for the CORS headers)
@@ -117,6 +148,8 @@ def app(environ, start_response):
             if n > demo.cfg["server"]["max_upload_bytes"] + 4096:
                 return _reply(start_response, {"error": "file quá lớn"}, "413 Payload Too Large")
             body = json.loads(environ["wsgi.input"].read(n) or b"{}")
+            if _rate_limited(environ):
+                return _reply(start_response, {"error": "Bạn đã chạy quá nhiều lần trong 1 giờ. Thử lại sau."}, "429 Too Many Requests")
             if body.get("stream") and body.get("ndjson"):  # live view: one JSON line per poll, the run happens inside this request
                 return _ndjson(start_response, demo.stream_frames(body))
             jid = demo.create_job(body)
