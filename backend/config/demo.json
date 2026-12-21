@@ -46,7 +46,7 @@
       "label": "Rust",
       "modes": {
         "normal": {
-          "label": "Chạy thường",
+          "label": "Thường",
           "description": "Baseline Rust, một lần xếp, dưới 2 giây.",
           "cwd": "@root",
           "command": [
@@ -59,7 +59,7 @@
           "uses_time_limit": false
         },
         "deep": {
-          "label": "Chạy lâu",
+          "label": "Lâu",
           "description": "Tìm kiếm sâu, không dùng Sparrow: nhiều cấu hình, thử lại nhiều lần, ép đuôi bộ cuối. Chạy một lần, tự dừng.",
           "cwd": "@root",
           "command": [
@@ -83,7 +83,7 @@
           "upper_bound": true
         },
         "deep_sparrow": {
-          "label": "Chạy sâu nâng cấp",
+          "label": "Sâu+",
           "description": "Deep, rồi dùng Sparrow tách chồng để ép thêm bộ.",
           "cwd": "@root",
           "command": [
@@ -111,7 +111,7 @@
           }
         },
         "deep_sparrow_fast": {
-          "label": "Chạy nhanh",
+          "label": "Nhanh",
           "description": "Deep + Sparrow có luật dừng theo mật độ (max_density 0.8478): bỏ thử n+1 vô vọng, thường xong trong 20-40 s.",
           "cwd": "@root",
           "command": [
@@ -135,7 +135,7 @@
           "upper_bound": true
         },
         "v4": {
-          "label": "Chạy nhanh + tròn chính xác",
+          "label": "Nhanh+ (tròn)",
           "description": "Thuật toán hiện tại: Rust + Sparrow chạy song song với lưới, giữ bộ tốt hơn; file có hình tròn dùng tròn chính xác.",
           "cwd": "@root",
           "command": [
