@@ -361,15 +361,15 @@ function updateTimeVisibility() {
   $("auto-stop-opt").hidden = !$("stream-on").checked;
 }
 
-// Stream is on by default; the choice is remembered.
-$("stream-on").checked = store.get("bancat-stream") !== "0";
-$("auto-stop").checked = store.get("bancat-autostop") === "1";
+// Stream and auto-stop are on by default; the choice is remembered (v2 keys reset old saved choices).
+$("stream-on").checked = store.get("bancat-stream2") !== "0";
+$("auto-stop").checked = store.get("bancat-autostop2") !== "0";
 updateTimeVisibility();
 $("stream-on").addEventListener("change", () => {
-  store.set("bancat-stream", $("stream-on").checked ? "1" : "0");
+  store.set("bancat-stream2", $("stream-on").checked ? "1" : "0");
   updateTimeVisibility();
 });
-$("auto-stop").addEventListener("change", () => store.set("bancat-autostop", $("auto-stop").checked ? "1" : "0"));
+$("auto-stop").addEventListener("change", () => store.set("bancat-autostop2", $("auto-stop").checked ? "1" : "0"));
 
 $("time-range").addEventListener("input", (e) => {
   S.timeLimit = clampTime(Number(e.target.value));
