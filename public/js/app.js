@@ -258,8 +258,8 @@ function applyConfig() {
   S.timeLimit = clampTime(Number(store.get("bancat-time")) || tl.default);
   $("dz-text").textContent = `Tải JSON (≤ ${nf.format(Math.round(cfg.limits.max_upload_bytes / 1000))} kB)`;
 
-  const savedLang = store.get("bancat-lang");
-  selectLang(langOf(savedLang) ? savedLang : cfg.languages[0]?.id, store.get("bancat-mode"));
+  const savedLang = store.get("bancat-lang2");
+  selectLang(langOf(savedLang) ? savedLang : (langOf("rust") ? "rust" : cfg.languages[0]?.id), store.get("bancat-mode"));
   buildTimeControl();
 }
 
@@ -305,7 +305,7 @@ function selectLang(langId, preferMode) {
   const lang = langOf(langId);
   if (!lang) return;
   S.lang = langId;
-  store.set("bancat-lang", langId);
+  store.set("bancat-lang2", langId);
   const keep = [preferMode, S.mode].find((m) => m && lang.modes.some((x) => x.id === m));
   S.mode = keep ?? lang.modes[0]?.id ?? null;
   store.set("bancat-mode", S.mode ?? "");
