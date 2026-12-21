@@ -204,6 +204,31 @@ p { margin: 0; }
 .icon-btn:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface-2); color: var(--ink); }
 .icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .icon-btn-sm { width: 26px; height: 26px; }
+
+.settings-wrap { position: relative; }
+.settings-pop { position: absolute; top: calc(100% + 8px); right: 0; z-index: 70; width: 264px; padding: 6px; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface); box-shadow: 0 8px 28px rgba(0,0,0,.2); }
+.settings-pop[hidden] { display: none; }
+.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px; font-size: 13px; color: var(--ink); cursor: default; }
+label.settings-row { cursor: pointer; }
+.settings-row input[type="radio"] { width: 16px; height: 16px; flex: none; }
+.settings-group { margin: 0; padding: 0; border: 0; border-top: 1px solid var(--border); }
+.settings-group legend { padding: 6px 8px 0; font-size: 11px; color: var(--ink-2); }
+
+/* "Làm màu" show: fake multiplayer cursors in a fixed, pointer-less layer. Elements move with transform only. */
+.swarm-layer { position: absolute; left: 0; top: 0; width: 100%; overflow: hidden; pointer-events: none; z-index: 90; }
+.show-blocker { position: fixed; inset: 0; z-index: 89; }
+body.is-assembling .topbar { background: transparent; border-bottom-color: transparent; }
+.swarm-cursor { position: absolute; left: 0; top: 0; will-change: transform; display: flex; align-items: flex-start; }
+.swarm-cursor svg { display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+.swarm-tag { margin: 12px 0 0 -2px; padding: 1px 6px; border-radius: 8px; color: #fff; font-size: 10px; line-height: 14px; white-space: nowrap; }
+.show-cover { position: fixed; inset: 0; z-index: 85; display: grid; place-items: center; background: var(--surface, #fff); }
+.show-cover[hidden] { display: none; }
+.show-play { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--ink); font: 600 16px/1 var(--f-sans); cursor: pointer; box-shadow: 0 6px 24px rgba(0,0,0,.14); }
+.show-play svg { width: 18px; height: 18px; fill: currentColor; }
+.show-play:hover { background: var(--surface-2); }
+/* Blank page before the show: only the gear stays on top of the cover so the user can go back to Demo. */
+body.is-covered .topbar { z-index: 120; background: transparent; border-bottom-color: transparent; }
+body.is-covered .topbar .brand, body.is-covered .topbar .server-status { visibility: hidden; }
 .icon-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .icon-btn svg .fill { fill: currentColor; stroke: none; }
 
