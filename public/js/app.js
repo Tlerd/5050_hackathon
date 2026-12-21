@@ -292,6 +292,13 @@ function renderModeSelect() {
   sel.value = S.mode ?? "";
   const active = modeOf(S.lang, S.mode);
   sel.title = active?.description || "Chế độ chạy";
+  updateModeNote();
+}
+
+// The serverless site has one CPU core: the Rust modes that search with several threads run slower there.
+const HARDWARE_MODES = new Set(["deep", "deep_sparrow", "deep_sparrow_fast", "v4"]);
+function updateModeNote() {
+  $("mode-note").hidden = !(S.config?.run_mode === "sync" && S.lang === "rust" && HARDWARE_MODES.has(S.mode));
 }
 
 function selectLang(langId, preferMode) {
@@ -313,6 +320,7 @@ function selectMode(modeId) {
   store.set("bancat-mode", modeId);
   const active = modeOf(S.lang, S.mode);
   $("mode-select").title = active?.description || "Chế độ chạy";
+  updateModeNote();
   updateTimeVisibility();
   refreshRunButton();
 }
