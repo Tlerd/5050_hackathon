@@ -221,6 +221,8 @@ class Demo:
                 if done:
                     v["result"] = self.view(job)["result"]  # the finished layout is sent once, at the end
                 v["job_id"] = jid
+                if body.get("diag"):
+                    v["diag"] = _diag(self.procs.get(jid))
                 yield v
                 if done:
                     return
@@ -503,6 +505,35 @@ class Demo:
         if v["result"] and not with_layout:
             v["result"] = {k: x for k, x in v["result"].items() if k != "layout"}
         return v
+
+
+def _diag(proc) -> dict:
+    """Linux only: memory, CPU throttling and child states, to see why a serverless run stalls (opt-in: body.diag)."""
+    d: dict = {"t": round(time.time(), 2), "threads": threading.active_count()}
+    def rd(path):
+        try:
+            return Path(path).read_text().strip()
+        except OSError:
+            return None
+    d["load"] = rd("/proc/loadavg")
+    d["rss_kb"] = next((int(l.split()[1]) for l in (rd("/proc/self/status") or "").splitlines() if l.startswith("VmRSS")), None)
+    for k, f in (("mem_cur", "/sys/fs/cgroup/memory.current"), ("mem_max", "/sys/fs/cgroup/memory.max"), ("cpu_max", "/sys/fs/cgroup/cpu.max")):
+        d[k] = rd(f)
+    d["cpu_stat"] = (rd("/sys/fs/cgroup/cpu.stat") or "").replace("\n", " ")[:200]
+    d["ncpu"] = os.cpu_count()
+    kids = []
+    try:
+        me = os.getpid()
+        for pid in os.listdir("/proc"):
+            if pid.isdigit():
+                st = (rd(f"/proc/{pid}/stat") or "").split(") ")
+                if len(st) > 1 and st[1].split()[1] == str(me):
+                    kids.append({"pid": int(pid), "cmd": (rd(f"/proc/{pid}/comm") or "")[:20], "state": st[1].split()[0],
+                                 "threads": (rd(f"/proc/{pid}/status") or "").split("Threads:")[-1].split()[:1]})
+    except OSError:
+        pass
+    d["children"] = kids
+    return d
 
 
 DEMO: Demo
