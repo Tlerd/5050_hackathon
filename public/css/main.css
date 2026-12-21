@@ -204,6 +204,21 @@ p { margin: 0; }
 .icon-btn:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface-2); color: var(--ink); }
 .icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .icon-btn-sm { width: 26px; height: 26px; }
+
+.settings-wrap { position: relative; }
+.settings-pop { position: absolute; top: calc(100% + 8px); right: 0; z-index: 70; width: 264px; padding: 6px; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface); box-shadow: 0 8px 28px rgba(0,0,0,.2); }
+.settings-pop[hidden] { display: none; }
+.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px; font-size: 13px; color: var(--ink); cursor: default; }
+label.settings-row { cursor: pointer; }
+.settings-row input[type="checkbox"] { width: 16px; height: 16px; flex: none; }
+
+/* Decoration: fake multiplayer cursors over the fabric. Overlay is out of flow, clipped, never takes pointer events. */
+.swarm-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; contain: strict; z-index: 5; }
+.swarm-cursor { position: absolute; left: 0; top: 0; will-change: transform; display: flex; align-items: flex-start; }
+.swarm-cursor svg { display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+.swarm-tag { margin: 12px 0 0 -2px; padding: 1px 6px; border-radius: 8px; color: #fff; font-size: 10px; line-height: 14px; white-space: nowrap; }
+.swarm-piece { position: absolute; left: 0; top: 0; opacity: 0; border: 1.5px dashed; background: rgba(120,140,255,.12); will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .swarm-layer { display: none; } }
 .icon-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .icon-btn svg .fill { fill: currentColor; stroke: none; }
 

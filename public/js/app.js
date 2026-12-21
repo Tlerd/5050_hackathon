@@ -16,6 +16,7 @@ import { toBtcLayout, jitterPlacements, btcCheck } from "./btc.js";
 import { HistoryStack } from "./history.js";
 import { FabricView, MAX_ZOOM, escapeHtml, svgToPng } from "./fabric.js";
 import { ReplayController } from "./replay.js";
+import { initCursors } from "./cursors.js";
 
 const $ = (id) => document.getElementById(id);
 const nf = new Intl.NumberFormat("vi-VN");
@@ -1811,6 +1812,27 @@ $("theme-toggle").addEventListener("click", () => {
   root.dataset.theme = next;
   store.set("bancat-theme", next);
   $("theme-toggle").setAttribute("aria-label", next === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối");
+});
+
+// Settings popup: theme toggle and the decorative cursors (on by default, remembered).
+const settingsBtn = $("settings-btn");
+const settingsPop = $("settings-pop");
+function setSettingsOpen(open) {
+  settingsPop.hidden = !open;
+  settingsBtn.setAttribute("aria-expanded", String(open));
+}
+settingsBtn.addEventListener("click", () => setSettingsOpen(settingsPop.hidden));
+document.addEventListener("click", (e) => {
+  if (!settingsPop.hidden && !e.target.closest(".settings-wrap")) setSettingsOpen(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !settingsPop.hidden) { setSettingsOpen(false); settingsBtn.focus(); }
+});
+$("swarm-on").checked = store.get("bancat-swarm") !== "0";
+const cursors = initCursors({ canvas: $("mat-a").querySelector("[data-canvas]"), live: $("live"), enabled: () => $("swarm-on").checked });
+$("swarm-on").addEventListener("change", () => {
+  store.set("bancat-swarm", $("swarm-on").checked ? "1" : "0");
+  cursors.refresh();
 });
 
 $("retry-btn").addEventListener("click", connect);
