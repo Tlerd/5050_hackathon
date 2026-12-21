@@ -454,9 +454,10 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   padding: 8px 10px;
   border-bottom: 1px solid var(--border);
 }
-.tb-title-group { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+.tb-title-group { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 160px; flex-wrap: nowrap; overflow: hidden; }
 .stage-title { font-size: 15px; font-weight: 700; font-family: var(--f-mono); line-height: 1.1; }
-.stage-sub { font-size: 12px; color: var(--ink-2); }
+.stage-sub { font-size: 12px; color: var(--ink-2); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* one line: a changing text must not change the toolbar height */
+.stage-title { white-space: nowrap; }
 
 .v-badge {
   height: 22px; padding: 0 8px; border-radius: 999px; cursor: pointer;
@@ -508,10 +509,16 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .mode-note { margin: 6px 2px 0; font-size: 11.5px; line-height: 1.4; color: var(--ink-3); }
 .stream-bar { display: flex; gap: 14px; flex-wrap: wrap; padding: 6px 2px 0; font-size: 12px; }
 .stream-opt { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-.live-phase { margin: 6px 0 0; font-size: 12px; color: var(--ink-2, inherit); }
-.fabric-info { display: flex; gap: 14px; flex-wrap: wrap; margin: 6px 0 0; }
+.live-phase { margin: 6px 0 0; font-size: 12px; line-height: 16px; height: 16px; color: var(--ink-2, inherit); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fabric-info { display: flex; gap: 14px; flex-wrap: nowrap; margin: 6px 0 0; height: 14px; overflow: hidden; white-space: nowrap; }
+/* While a stream run is live the three rows keep their height even when empty, so the fabric below does not move. */
+.live[data-stream="1"] .live-phase[hidden], .live[data-stream="1"] .fabric-info[hidden], .live[data-stream="1"] .live-spark[hidden] { display: block; visibility: hidden; }
 .fabric-info .kpi dd { font: 700 12px/1 var(--f-mono); color: inherit; }
-.live-log { margin: 6px 0 0; padding: 6px 8px; max-height: 150px; overflow: auto; background: #10191f; color: #cfe3d6; font: 11px/1.45 var(--f-mono); border-radius: 4px; white-space: pre-wrap; }
+.live-log { margin: 0; padding: 8px 10px; height: 260px; overflow: auto; background: #10191f; color: #cfe3d6; font: 11px/1.45 var(--f-mono); white-space: pre-wrap; }
+.log-dialog { position: fixed; inset: auto 16px 16px auto; margin: 0; width: min(460px, 92vw); padding: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #10191f; color: #cfe3d6; box-shadow: 0 8px 28px rgba(0,0,0,.35); z-index: 60; }
+.log-dialog:not([open]) { display: none; }
+.log-dialog-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 10px; background: #1a262e; font-size: 12px; }
+.log-dialog-head .btn { color: #cfe3d6; background: transparent; border-color: #3a4a55; }
 .live-spark { display: block; width: 100%; height: 30px; margin-top: 6px; color: var(--chalk, #d4a017); background: rgba(0,0,0,.04); border-radius: 3px; }
 .fabric-pieces > .is-moving { stroke: #ffd24a; stroke-width: 3px; animation: moving-flash 700ms ease-out; }
 @keyframes moving-flash { from { stroke: #fff; stroke-width: 5px; } to { stroke: #ffd24a00; stroke-width: 1px; } }

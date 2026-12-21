@@ -210,8 +210,11 @@
           <p class="live-phase" id="live-phase" hidden></p>
           <dl class="fabric-info" id="live-info" hidden></dl>
           <svg class="live-spark" id="live-spark" viewBox="0 0 200 30" preserveAspectRatio="none" hidden aria-hidden="true"></svg>
-          <pre class="live-log" id="live-log" hidden aria-label="Nhật ký tính toán" aria-live="off"></pre>
         </div>
+        <dialog class="log-dialog" id="log-dialog" aria-label="Nhật ký tính toán">
+          <div class="log-dialog-head"><b>Nhật ký tính toán</b><button type="button" class="btn btn-quiet btn-xs" id="log-close">Đóng</button></div>
+          <pre class="live-log" id="live-log" aria-live="off"></pre>
+        </dialog>
 
         <ul class="violation-list" id="violation-list" hidden aria-label="Danh sách lỗi"></ul>
 
