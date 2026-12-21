@@ -1814,7 +1814,7 @@ $("theme-toggle").addEventListener("click", () => {
   $("theme-toggle").setAttribute("aria-label", next === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối");
 });
 
-// Settings popup: theme toggle and the display mode (Demo, or Làm màu with a Play button that runs a decorative show).
+// Settings popup: theme toggle and the display mode (Demo, or Làm màu: blank page, Play runs a decorative intro once).
 const settingsBtn = $("settings-btn");
 const settingsPop = $("settings-pop");
 function setSettingsOpen(open) {
@@ -1829,11 +1829,12 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !settingsPop.hidden) { setSettingsOpen(false); settingsBtn.focus(); }
 });
 $(store.get("bancat-view") === "show" ? "view-show" : "view-demo").checked = true;
-const show = initShow({ button: $("show-play"), isBusy: () => !$("live").hidden });
+const show = initShow({ cover: $("show-cover"), button: $("show-play"), onChange: () => document.body.classList.toggle("is-covered", show.state() === "armed") });
 function applyViewMode() {
   const on = $("view-show").checked;
   document.body.dataset.view = on ? "show" : "demo";
-  if (!on) show.stop();
+  if (on) show.arm(); else show.reset();
+  document.body.classList.toggle("is-covered", show.state() === "armed");
 }
 applyViewMode();
 for (const id of ["view-demo", "view-show"]) {
@@ -1842,13 +1843,7 @@ for (const id of ["view-demo", "view-show"]) {
     applyViewMode();
   });
 }
-// The show never runs while a solver job is active: Play is greyed out and stops any show that is on.
-new MutationObserver(() => {
-  const busy = !$("live").hidden;
-  $("show-play").disabled = busy;
-  $("show-play").title = busy ? "Chờ chạy xong rồi hãy phát" : "Phát màn trình diễn trang trí";
-  if (busy) show.stop();
-}).observe($("live"), { attributes: true, attributeFilter: ["hidden"] });
+
 
 $("retry-btn").addEventListener("click", connect);
 
